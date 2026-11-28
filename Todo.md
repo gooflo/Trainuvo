@@ -8,7 +8,7 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 - Status: Validierung ausstehend.
 - Die korrigierte Datei `Trainuvo_Import_korrigiert.csv` mit Florians eigenen Trainingsdaten im Simulator importieren; nicht nur Beispieldaten verwenden.
-- Dateiaustausch zwischen Mac und Simulator für Import und Export einrichten und praktisch testen.
+- Dateiaustausch: Mac → Simulator per Finder am 28.11.2026 von Florian erfolgreich bestätigt. Allgemeine Dateien-Ablage über group.com.apple.FileProvider.LocalStorage und deren Unterordner File Provider Storage verwenden; Anleitung in DeveloperDocu.md. Trainuvo-App-Ordner in dieser Simulatorinstallation nicht zugänglich. Export-/Roundtrip-Prüfung weiterhin ausstehend.
 - Importvorschau, Übungszuordnung, Datumsfolge, Satzgruppen einschließlich 0 kg, Arbeitsgruppen und Bewertungen mit der korrigierten Excel abgleichen.
 - CSV wieder exportieren und den Roundtrip sowie erneuten Import ohne unbeabsichtigte Duplikate prüfen. Ergebnisse bei t49 dokumentieren.
 - Persönliche Trainingsdateien bleiben außerhalb des Repositorys.

@@ -648,3 +648,25 @@ Tests in TrainingProgressTests.swift: Maximum trotz höherem Aufwärmgewicht, al
 Sichtabnahme in Xcode: importierte t50-Daten nutzen, Kraftübung öffnen, Zeiträume bis Alles wechseln, historischen Verlauf und aktuelle Trainings prüfen. Tage mit mehreren Trainings antippen, Tagesmaximum und alle Detailzeilen mit CSV abgleichen. Hohes/niedriges/fehlendes Zielgewicht, leere Zeiträume, eine einzelne Einheit, iPhone/iPad, Hell/Dunkel, große Schrift und VoiceOver-Tageswechsel testen. t50 bleibt als eigene ausstehende Import-/Export-Abnahme erhalten.
 
 Apple-Referenzen: https://developer.apple.com/documentation/charts/chartproxy und https://developer.apple.com/documentation/charts/rulemark .
+
+## Dateiaustausch mit dem Simulator – bestätigter Weg
+
+Stand 28.11.2026: Florian hat das Kopieren einer CSV vom Mac per Finder in die allgemeine lokale Ablage der Dateien-App erfolgreich bestätigt. Künftig diesen Weg zuerst verwenden. Der in „Auf meinem iPhone“ angezeigte Trainuvo-App-Ordner ließ sich in dieser Simulatorinstallation trotz aktivierter Dateifreigabe nicht öffnen („Inhalt nicht verfügbar“); auch Dateien-App- und Simulator-Neustart lösten es nicht. Die Ursache ist nicht geklärt.
+
+1. Gewünschten Simulator laufen lassen; bei Verwendung von booted nur einen Simulator starten. Falls simctl nicht gefunden wird: Xcode → Settings → Locations → Command Line Tools auf die installierte Xcode-Version setzen.
+2. App-Gruppen der Dateien-App anzeigen:
+
+   ```bash
+   xcrun simctl get_app_container booted com.apple.DocumentsApp groups
+   ```
+
+3. Den zurückgegebenen Pfad für group.com.apple.FileProvider.LocalStorage verwenden, NICHT group.com.apple.DocumentManager. An diesen Pfad /File Provider Storage anhängen. Beispiel mit Platzhalter:
+
+   ```bash
+   open "/ermittelter/AppGroup-Pfad/File Provider Storage"
+   ```
+
+4. CSV im Finder in genau diesen Ordner kopieren. Im Simulator erscheint sie direkt unter Dateien → Durchsuchen → Auf meinem iPhone. Beim Gesamtimport diese Datei dort auswählen. Dateiname frei wählbar; Inhalt muss dem unterstützten CSV-Format entsprechen.
+5. Für Exporte direkt Auf meinem iPhone als Speicherort wählen und die Datei über denselben Finder-Ordner auf den Mac kopieren. Die Export-/Roundtrip-Abnahme bleibt Teil von t50 und wurde durch den erfolgreichen Dateitransfer noch nicht bestätigt.
+
+Die Pfade enthalten gerätespezifische UUIDs: bei anderem Simulator oder zurückgesetztem Gerät erneut ermitteln, keine feste UUID als allgemeine Anleitung speichern. Der direkte get_app_container-Aufruf mit der Gruppenkennung als letztem Argument gab auf Florians System nur die Usage aus; stattdessen die Ausgabe von groups verwenden. Finder-Kopieren ist hier nachweislich möglich, rsync ist nur eine Alternative bei Kopierproblemen. Beide App-Info-Schlüssel UIFileSharingEnabled und LSSupportsOpeningDocumentsInPlace sind für diesen direkten Zugriff auf die allgemeine Dateien-Ablage nicht erforderlich; sie betreffen die Freigabe des App-Documents-Ordners.
