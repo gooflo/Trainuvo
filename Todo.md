@@ -12,6 +12,8 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Importvorschau, Übungszuordnung, Datumsfolge, Satzgruppen einschließlich 0 kg, Arbeitsgruppen und Bewertungen mit der korrigierten Excel abgleichen.
 - CSV wieder exportieren und den Roundtrip sowie erneuten Import ohne unbeabsichtigte Duplikate prüfen. Ergebnisse bei t49 dokumentieren.
 - Persönliche Trainingsdateien bleiben außerhalb des Repositorys.
+- Stand 28.11.2026 laut Florian: Ein erster Import war erfolgreich. Bei eindeutig passenden Übungsnamen erfolgt die Zuordnung automatisch; eine gesonderte Zuordnungsabfrage ist dann nicht erforderlich. Daraus keine vollständige Datensatz-/Export-/Wiederholungsimport-Abnahme ableiten.
+- Nächster Test auf Florians iPhone vorgesehen: neuen Build zunächst ausschließlich Florian über TestFlight bereitstellen; noch keine Freigabe für andere Tester oder öffentliche Veröffentlichung.
 
 ### t45 – Öffentliche App-Store-Veröffentlichung (Prio 3)
 
