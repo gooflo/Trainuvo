@@ -24,6 +24,8 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Gesamtexport am 28.11.2026 gegen die korrigierte Importdatei geprüft: 791 von 794 historischen Trainings einschließlich IDs und sämtlicher Gruppen/Werte unverändert enthalten; Formatnormalisierung berücksichtigt. Drei zusätzliche Einträge an einem bereits belegten Übungstag fehlen; mögliche abgewählte Konflikte, Auswahlabsicht noch zu klären. Export enthält außerdem 13 zusätzliche Trainings, insgesamt 804 Trainings mit 1.730 Satzgruppen. Keine ungültige Gruppierung und keine neu entstandenen inhaltsgleichen Duplikate festgestellt. Wiederholungsimport und Export-Wiederimport noch nicht bestätigt; t50 bleibt offen.
 - Nächster Test auf Florians iPhone vorgesehen: neuen Build zunächst ausschließlich Florian über TestFlight bereitstellen; noch keine Freigabe für andere Tester oder öffentliche Veröffentlichung.
 
+- Florian bestätigt nach dem Gesamtexport-Test: Beim erneuten Import werden alle Trainings als identisch erkannt; kein Training ist auswählbar und Importieren bleibt deaktiviert. Wiederimport-/Duplikaterkennung für diesen vollständig identischen Datenbestand damit bestanden. Kein tatsächlicher Save erforderlich. Die zuvor dokumentierte fehlende Bestätigung dieses Tests ist damit überholt; Absicht der drei fehlenden historischen Zusatzeinträge und übrige nicht bestätigte Prüfungen bleiben offen.
+
 ### t53 – Trainings in einem Datumsbereich löschen (Prio 2)
 
 - Status: noch zu bearbeiten.
