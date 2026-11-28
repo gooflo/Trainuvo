@@ -23,6 +23,15 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Öffentlichen Versions-/Buildstand mit interner Version, Tag/Commit und Datum in AppStoreRelease.md dokumentieren. Bisher keine öffentliche Veröffentlichung bestätigt.
 - Dieser Eintrag ist eine Planungsaufgabe, noch kein Auftrag zum Einreichen oder Veröffentlichen.
 
+### t52 – Tagesnotizen per CSV exportieren und importieren (Prio 3)
+
+- Status: noch zu bearbeiten.
+- Gemeinsames CSV-Format um Tagesnotizen erweitern. Semikolons, Anführungszeichen und Zeilenumbrüche durch korrektes CSV-Quoting verlustfrei erhalten.
+- Tagesnotizen gehören zum gesamten Kalendertag. Gleiche Notiz bei allen Trainingszeilen dieses Tages exportieren, beim Import nur einmal übernehmen; keine Vervielfachung je Übung oder Satzgruppe.
+- Abweichende Notizen innerhalb der Datei oder gegenüber bestehenden Tagesnotizen als Konflikt behandeln und ausdrücklich entscheiden lassen; vorhandene Notizen niemals still überschreiben.
+- Tage mit Notiz ohne Training durch reine Notizzeilen unterstützen; genaue Darstellung vor der Umsetzung festlegen.
+- Bisherige CSV-Dateien ohne Notizspalte weiterhin importieren. Roundtrip, wiederholten Import, Sonderzeichen, reine Notiztage und Konflikt-/Abbruchfälle testen.
+
 ### t24 – Zweisprachigkeit Deutsch und Englisch (Prio 9, zurückgestellt)
 
 - Auf Wunsch von Florian zurückgestellt. App-Oberfläche, Hilfe und Fehlermeldungen später auf Deutsch und Englisch bereitstellen.
