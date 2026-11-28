@@ -6,6 +6,7 @@ struct TrainingCSVImportView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     var exercise: Exercise? = nil
+    var onImportCompleted: (String) -> Void = { _ in }
     @State private var choosingFile = false
     @State private var document: TrainingCSV.Document?
     @State private var preview: [TrainingCSVImport.PreviewRow] = []
@@ -16,7 +17,6 @@ struct TrainingCSVImportView: View {
     @State private var allowNameMismatch = false
     @State private var errorMessage: String?
     @State private var showingConfirmation = false
-    @State private var summary: String?
 
     private struct ExerciseOption: Identifiable { let id: UUID; let name: String; let label: String }
     private var sourceNames: [String] { Array(Set(document?.trainings.map { $0.exerciseName ?? "" } ?? [])).sorted() }
@@ -38,61 +38,55 @@ struct TrainingCSVImportView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                     if let exercise { LabeledContent("Zielübung", value: exercise.name) }
-                    Button("CSV-Datei auswählen", systemImage: "doc.badge.plus") { choosingFile = true }.disabled(summary != nil)
+                    Button("CSV-Datei auswählen", systemImage: "doc.badge.plus") { choosingFile = true }
                     if !fileName.isEmpty { Text(fileName).font(.caption).foregroundStyle(.secondary) }
                     Text("Vorhandene Trainings, Ziele und Vorlagen werden nicht überschrieben.").font(.caption)
                 }
-                if let summary {
-                    Section("Import abgeschlossen") { Text(summary); Button("Fertig") { dismiss() } }
-                } else {
-                    Section("CSV-Format") {
-                        Text(TrainingCSV.header).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
-                        Text("Eine Zeile je Satzgruppe, gleiche Training-ID für zusammengehörige Gruppen. Nummerierung ab 1, genau eine Arbeitsgruppe mit ja; alle anderen nein. Name, Datum und Bewertung müssen je Training gleich sein. Aufwärmsätze einschließlich 0 kg bleiben erhalten.")
-                        Text("Datum TT.MM.JJJJ, Gewicht ohne kg mit Komma oder Punkt, Bewertung leer oder --, -, o, +, ++. UTF-8/UTF-16 mit BOM, maximal 2 MB und 10.000 Satzgruppen. Das bisherige Vier-Spalten-Format bleibt erlaubt; dort ist jede Zeile eine Arbeitsgruppe.").font(.caption).foregroundStyle(.secondary)
+                Section("CSV-Format") {
+                    Text(TrainingCSV.header).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
+                    Text("Eine Zeile je Satzgruppe, gleiche Training-ID für zusammengehörige Gruppen. Nummerierung ab 1, genau eine Arbeitsgruppe mit ja; alle anderen nein. Name, Datum und Bewertung müssen je Training gleich sein. Aufwärmsätze einschließlich 0 kg bleiben erhalten.")
+                    Text("Datum TT.MM.JJJJ, Gewicht ohne kg mit Komma oder Punkt, Bewertung leer oder --, -, o, +, ++. UTF-8/UTF-16 mit BOM, maximal 2 MB und 10.000 Satzgruppen. Das bisherige Vier-Spalten-Format bleibt erlaubt; dort ist jede Zeile eine Arbeitsgruppe.").font(.caption).foregroundStyle(.secondary)
+                }
+                if let document {
+                    mappingSection
+                    if !document.issues.isEmpty {
+                        Section("Dateifehler – Import gesperrt") {
+                            Text("Datei korrigieren und erneut auswählen. Es wurde nichts gespeichert.")
+                            ForEach(document.issues) { Text("Zeile \($0.line): \($0.message)").foregroundStyle(.red) }
+                        }
                     }
-                    if let document {
-                        mappingSection
-                        if !document.issues.isEmpty {
-                            Section("Dateifehler – Import gesperrt") {
-                                Text("Datei korrigieren und erneut auswählen. Es wurde nichts gespeichert.")
-                                ForEach(document.issues) { Text("Zeile \($0.line): \($0.message)").foregroundStyle(.red) }
+                    Section {
+                        ForEach(preview) { item in
+                            if item.status == .duplicate || item.status == .unassigned { rowLabel(item).foregroundStyle(.secondary) }
+                            else {
+                                Toggle(isOn: Binding(get: { selected.contains(item.id) }, set: { value in
+                                    if value { selected.insert(item.id) } else { selected.remove(item.id) }
+                                })) { rowLabel(item) }
                             }
                         }
-                        Section {
-                            ForEach(preview) { item in
-                                if item.status == .duplicate || item.status == .unassigned { rowLabel(item).foregroundStyle(.secondary) }
-                                else {
-                                    Toggle(isOn: Binding(get: { selected.contains(item.id) }, set: { value in
-                                        if value { selected.insert(item.id) } else { selected.remove(item.id) }
-                                    })) { rowLabel(item) }
-                                }
-                            }
-                        } header: { Text("Vorschau: \(selected.count) ausgewählt, \(preview.filter { $0.status == .duplicate }.count) identisch") } footer: { Text("Abweichende oder weitere Trainings am selben Tag sind zunächst abgewählt. Nur ausdrücklich ausgewählte Trainings werden zusätzlich angelegt. Bei gleicher ID und geändertem Inhalt wird niemals überschrieben. Die Prüfung berücksichtigt alle Satzgruppen, Reihenfolge, Arbeitsgruppe und Bewertung.") }
-                        Button("Vorschau aktualisieren", systemImage: "arrow.clockwise") { refresh() }
-                    }
+                    } header: { Text("Vorschau: \(selected.count) ausgewählt, \(preview.filter { $0.status == .duplicate }.count) identisch") } footer: { Text("Abweichende oder weitere Trainings am selben Tag sind zunächst abgewählt. Nur ausdrücklich ausgewählte Trainings werden zusätzlich angelegt. Bei gleicher ID und geändertem Inhalt wird niemals überschrieben. Die Prüfung berücksichtigt alle Satzgruppen, Reihenfolge, Arbeitsgruppe und Bewertung.") }
+                    Button("Vorschau aktualisieren", systemImage: "arrow.clockwise") { refresh() }
                 }
             }
             .navigationTitle("CSV-Import")
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) {
-                if summary == nil {
-                    Button {
-                        showingConfirmation = true
-                    } label: {
-                        Text("Importieren")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .disabled(!canImport)
-                    .accessibilityIdentifier("trainingCSVImportAction")
-                    .padding()
-                    .background(.bar)
+                Button {
+                    showingConfirmation = true
+                } label: {
+                    Text("Importieren")
+                        .frame(maxWidth: .infinity)
                 }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(!canImport)
+                .accessibilityIdentifier("trainingCSVImportAction")
+                .padding()
+                .background(.bar)
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(summary == nil ? "Abbrechen" : "Schließen") { dismiss() }
+                    Button("Abbrechen") { dismiss() }
                         .accessibilityIdentifier("trainingCSVImportCancel")
                 }
             }
@@ -194,8 +188,10 @@ struct TrainingCSVImportView: View {
             let result = try TrainingCSVImport.save(document, selected: selected, approvedConflicts: approved,
                 destinations: destinations, fixedExerciseID: exercise?.id, allowNameMismatch: allowNameMismatch,
                 container: modelContext.container)
-            summary = "\(result.imported) Trainings importiert, \(result.exercisesCreated) Übungen angelegt. \(result.duplicates) identisch, \(result.omitted) nicht ausgewählt."
+            let summary = "\(result.imported) Trainings importiert, \(result.exercisesCreated) Übungen angelegt. \(result.duplicates) identisch, \(result.omitted) nicht ausgewählt."
             selected = []
+            onImportCompleted(summary)
+            dismiss()
         } catch { errorMessage = error.localizedDescription }
     }
 }

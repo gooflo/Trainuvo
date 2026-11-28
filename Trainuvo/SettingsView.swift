@@ -7,6 +7,8 @@ struct SettingsView: View {
     @State private var activeAlert: SettingsAlert?
     @State private var importingTrainings = false
     @State private var exportingTrainings = false
+    @State private var deletingTrainings = false
+    @State private var pendingResult: String?
 
     var body: some View {
         NavigationStack {
@@ -36,6 +38,13 @@ struct SettingsView: View {
                     Text("Krafttrainings aus einer CSV-Datei mit allen Satzgruppen importieren. Prüfe die Übungszuordnung und wähle neue Übungen in der Vorschau ausdrücklich aus.")
                 }
                 Section {
+                    Button("Trainings nach Zeitraum löschen", systemImage: "calendar.badge.minus", role: .destructive) {
+                        deletingTrainings = true
+                    }
+                } footer: {
+                    Text("Trainings aller Übungen mit Von–Bis-Auswahl und Bestätigung löschen. Übungen, Ziele, Vorlagen und Tagesnotizen bleiben erhalten.")
+                }
+                Section {
                     Button("Beispieldaten anlegen", systemImage: "dumbbell") { createExamples() }
                 } footer: {
                     Text("Vier Übungen mit Standardsätzen und Trainings vom 14. und 17.11.2026. Gleichnamige Übungen werden wiederverwendet, fehlende Beispieltrainings ergänzt.")
@@ -52,7 +61,12 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Einstellungen")
-            .sheet(isPresented: $importingTrainings) { TrainingCSVImportView() }
+            .sheet(isPresented: $importingTrainings, onDismiss: showPendingResult) {
+                TrainingCSVImportView { pendingResult = $0 }
+            }
+            .sheet(isPresented: $deletingTrainings, onDismiss: showPendingResult) {
+                TrainingRangeDeletionView { pendingResult = $0 }
+            }
             .sheet(isPresented: $exportingTrainings) { TrainingExportView() }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -74,6 +88,12 @@ struct SettingsView: View {
                 Text(alert.message)
             }
         }
+    }
+
+    private func showPendingResult() {
+        guard let result = pendingResult else { return }
+        pendingResult = nil
+        activeAlert = .result(result)
     }
 
     private enum SettingsAlert {

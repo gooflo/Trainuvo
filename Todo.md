@@ -4,13 +4,6 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Open
 
-### t54 – Importdialoge nach erfolgreichem Import schließen (Prio 1)
-
-- Status: noch zu bearbeiten; von Florian am 28.11.2026 gemeldeter Testbefund.
-- Nach dem Importieren bleiben Dialoge geöffnet. Laut Florian trat ein ähnliches Verhalten bereits früher auf.
-- Nach erfolgreich gespeichertem Import das Importfenster und die zugehörigen Bestätigungsdialoge zuverlässig schließen und zur aufrufenden Ansicht zurückkehren. Einmalige verständliche Erfolgsrückmeldung erhalten.
-- Gilt für Gesamtimport aus Einstellungen und Einzelimport aus der Übungsansicht. Fehler lassen den Import zur Korrektur offen; kein Schließen vor erfolgreichem Save.
-- Auf iPhone und iPad prüfen: Erfolg, Fehler, Abbrechen und erneutes Öffnen/Importieren; keine doppelte Speicherung oder automatische Schließung einer unbeteiligten Ansicht.
 
 ### t50 – Simulator-Test mit Florians eigenen Trainingsdaten (Prio 1)
 
@@ -28,13 +21,6 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 - Florian akzeptiert die drei im Export fehlenden historischen Zusatzeinträge als unerhebliche Abweichung (28.11.2026). Keine Nachbearbeitung oder erneute Importauswahl dafür erforderlich; dieser Klärungspunkt ist erledigt. CSV-Erhalt der 791 übernommenen historischen Trainings, Gesamtexport und Erkennung des vollständig identischen Wiederimports sind für den geprüften Bestand bestätigt. Nicht separat bestätigte Bedien-/Neustarttests bleiben davon unberührt.
 
-### t53 – Trainings in einem Datumsbereich löschen (Prio 2)
-
-- Status: noch zu bearbeiten.
-- Auswahl Von–Bis mit einschließlich beider Kalendertage anbieten, um einen Testzeitraum vor erneutem CSV-Import gezielt entfernen zu können.
-- Vor dem Löschen Zeitraum und Anzahl betroffener Trainings anzeigen; explizite Löschbestätigung mit sichtbarem Abbrechen / Cancel auch auf dem iPad.
-- Nur Trainings und ihre zugehörigen Satzgruppen im gewählten Bereich entfernen. Übungen, Ziele, Vorlagen, Tagesnotizen und Trainings außerhalb des Bereichs erhalten.
-- Leeren und ungültigen Bereich, Tagesgrenzen, mehrere Übungen, Abbrechen, Fehler beim Speichern und anschließenden Wiederimport testen. Auf synchronisierten Geräten wird die Löschung über iCloud weitergegeben.
 
 ### t45 – Öffentliche App-Store-Veröffentlichung (Prio 3)
 
@@ -59,13 +45,27 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Done
 
+### t54 – Importdialoge nach erfolgreichem Import schließen (0.22.0; Validierung ausstehend)
+
+- Gesamt-/Einzelimport schließen ihr Sheet nach erfolgreichem Save automatisch. Zusammenfassung per Callback an Einstellungen/Übungsansicht und einmalige Rückmeldung erst nach onDismiss; bisherige zusätzliche Abschlussansicht entfernt. Aufrufende Ansicht bleibt geöffnet.
+- Abbrechen setzt kein Ergebnis, Fehler lassen den Import zur Korrektur offen; kein zusätzlicher Save durch die Rückmeldung. Keine Änderung am CSV-Format oder Modell.
+- Status: Validierung ausstehend. Xcode ⌘ B/⌘ U und iPhone/iPad: Erfolg, Fehler, Abbrechen, erneutes Öffnen/Importieren und genau eine Zusammenfassung aus beiden Einstiegen prüfen. Hier kein Xcode-/Gerätetest möglich.
+
+### t53 – Trainings in einem Datumsbereich löschen (0.22.0; Validierung ausstehend)
+
+- Einstellungen → Trainings nach Zeitraum löschen: Von–Bis einschließlich beider lokalen Kalendertage, alle Übungen/Typen, Anzahl in Vorschau und Zeitraum/Anzahl in ausdrücklicher Löschbestätigung mit sichtbarem Abbrechen. Leere/ungültige Bereiche gesperrt. iCloud-Löschwirkung angezeigt.
+- Isolierter Kontext ohne Autosave, vor Mutation erneuter ID-Vergleich mit Vorschau; bei geändertem Bestand aktualisieren/erneut bestätigen. Ein atomarer Save, Rollback bei Fehler. Trainings/Gruppen entfernen, Übungen, Ziele, Vorlagen, Sichtbarkeit, Reihenfolge, Tagesnotizen und Trainings außerhalb erhalten. Erfolg schließt nur Lösch-Sheet und meldet Anzahl in Einstellungen.
+- Synthetische Tests ergänzt: Kalender-/Tagesgrenzen und Sommerzeit, mehrere Übungen/alle Typen, letzte Trainings/Elternerhalt, leere/ungültige Bereiche, Vorschau ohne Mutation, veraltete Vorschau bei gleicher Anzahl, Savefehler und CSV-Wiederimport samt Duplikaterkennung.
+- Status: Validierung ausstehend. Auf Mac ⌘ B/⌘ U, dann iPhone/iPad mit kleinem zuvor exportiertem Testzeitraum: Abbrechen, bestätigte Anzahl, Löschung, Notiz-/Übungserhalt, Wiederimport und iCloud-Abgleich prüfen. Tests hier mangels Swift/Xcode nicht ausgeführt.
+
+
 ### t55 – Import-/Exportbeschriftungen und sichtbare Aktionen (0.20.1; Validierung ausstehend)
 
 - Nachbesserung 0.21.0: Florian bestätigt den manuell vorhandenen Import-Button trotz fehlgeschlagenem Großschrift-UI-Test. Test sucht jetzt vor dem Existenz-/Erreichbarkeitsfehler durch bis zu sechs Scrollschritte mit Warteprüfung, auch nach Abbrechen. Beide Layouttests erneut in Xcode ausführen; automatische Validierung bleibt ausstehend.
 
 - Krafttrainings exportieren (CSV), Krafttrainings importieren (CSV) und Krafttrainings (CSV) als gewünschte Beschriftungen in Einstellungen/Übungsmenü/Formatwahl. Export- und Importhinweise jeweils direkt bei der Aktion; andere Exportformate erhalten.
 - Dateinamendialog: Sichern/Exportieren unten, Abbrechen oben. CSV-Import: vollständige Inhaltsüberschrift Krafttrainings aus einer CSV-Datei importieren, kurzer Navigationstitel und feste Importieren-Aktion unten; Abbrechen statt Abbrechen / Cancel. Gültigkeitsprüfung bleibt unverändert, identische Wiederimporte weiterhin gesperrt.
-- Punkt 7 geprüft: keine öffentliche API für eine vorgegebene Listenansicht in Apples iOS-Dateiauswahl; Systemdialog beibehalten, Liste kann dort vom Nutzer gewählt werden. Automatisches Schließen nach Erfolg (t54) bleibt separat offen.
+- Punkt 7 geprüft: keine öffentliche API für eine vorgegebene Listenansicht in Apples iOS-Dateiauswahl; Systemdialog beibehalten, Liste kann dort vom Nutzer gewählt werden. Automatisches Schließen nach Erfolg (t54) ist seit 0.22.0 umgesetzt; Gerätevalidierung ausstehend.
 - Status: Validierung ausstehend. UI-Tests für normale/sehr große Schrift, sichtbare Importaktion nach Scrollen, Abbrechen und erneutes Öffnen ergänzt. Xcode ⌘ B/⌘ U, iPhone/iPad inklusive großer Schrift und Tastatur sowie Datei speichern/Import bestätigen/abbrechen prüfen.
 - Build 14 laut Florian bereits erfolgreich hochgeladen; nächste Zuordnung intern 0.20.1 / extern 1.0.0 (15), noch kein Upload bestätigt.
 

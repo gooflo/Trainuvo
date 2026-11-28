@@ -388,6 +388,7 @@ struct ExerciseDetailView: View {
     @State private var addingTraining = false
     @State private var editingEntry: TrainingEntry?
     @State private var importingTrainings = false
+    @State private var pendingImportResult: String?
     @State private var exportingTrainings = false
     @State private var activeAlert: DetailAlert?
 
@@ -481,7 +482,13 @@ struct ExerciseDetailView: View {
             }
         }
         .sheet(isPresented: $editingExercise) { ExerciseEditor(exercise: exercise) }
-        .sheet(isPresented: $importingTrainings) { TrainingCSVImportView(exercise: exercise) }
+        .sheet(isPresented: $importingTrainings, onDismiss: {
+            guard let result = pendingImportResult else { return }
+            pendingImportResult = nil
+            activeAlert = .importResult(result)
+        }) {
+            TrainingCSVImportView(exercise: exercise) { pendingImportResult = $0 }
+        }
         .sheet(isPresented: $exportingTrainings) { TrainingExportView(exercise: exercise) }
         .sheet(isPresented: $addingTraining) { TrainingEditor(exercise: exercise) }
         .sheet(item: $editingEntry) { entry in TrainingEditor(exercise: exercise, entry: entry) }
@@ -497,7 +504,7 @@ struct ExerciseDetailView: View {
                 Button("Abbrechen", role: .cancel) {}
                 Button("Nur auf Startseite ausblenden") { changeHomeVisibility(true, closeAfterSave: true) }
                 Button("Übung und alle Trainings löschen", role: .destructive) { deleteExercise() }
-            case .error:
+            case .error, .importResult:
                 Button("OK", role: .cancel) {}
             }
         } message: { alert in
@@ -509,12 +516,14 @@ struct ExerciseDetailView: View {
         case deleteTraining(TrainingEntry)
         case deleteExercise
         case error(String)
+        case importResult(String)
 
         var title: String {
             switch self {
             case .deleteTraining: "Training löschen?"
             case .deleteExercise: "Übung löschen oder ausblenden?"
             case .error: "Speichern fehlgeschlagen"
+            case .importResult: "Import abgeschlossen"
             }
         }
 
@@ -522,7 +531,7 @@ struct ExerciseDetailView: View {
             switch self {
             case .deleteTraining: "Der Trainingseintrag mit seinen Sätzen wird gelöscht. Die Übung und ihre Standardsätze bleiben erhalten."
             case .deleteExercise: "Beim Löschen werden die Übung, alle zugehörigen Trainings und Standardsätze dauerhaft entfernt. Beim Ausblenden bleibt alles erhalten; nur die Karte verschwindet von der Startseite."
-            case .error(let message): message
+            case .error(let message), .importResult(let message): message
             }
         }
     }
