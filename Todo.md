@@ -55,6 +55,8 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ### t56 – Exportdialoge nach erfolgreichem Export schließen (0.22.0; Validierung ausstehend)
 
+- Gemeldeten Test-Compilerfehler Cannot use mutating member on immutable value korrigiert: alle mutierenden Zustandsaufrufe aus #expect herausgezogen, Rückgabewerte separat geprüft. Prüfungsumfang/Exportablauf unverändert; ⌘ B/⌘ U erneut ausführen. Hier kein Swift/Xcode, Kompilierung und Tests weiter unbestätigt.
+
 - Florian meldet nach erfolgreichem Datei-Export zwei verbleibende Dialoge. UIActivityViewController lieferte bisher keine Abschlussrückmeldung an die App.
 - completionWithItemsHandler auswerten: nur completed ohne Fehler beendet die Kette. Nach Schließen des Teilen-Menüs schließt sich der Dateinamendialog; erst nach dessen onDismiss schließt die Exportansicht. Einstellungen bzw. aufrufende Übungsansicht bleiben geöffnet. Abbrechen behält die Exportbearbeitung, Fehler werden angezeigt.
 - Trainingsdaten/Dateiformate unverändert. Reine Zustandslogik berücksichtigt beide Reihenfolgen von Ergebnis und Sheet-Ende, einmaligen Verbrauch sowie alte/doppelte Rückmeldungen. Tests dafür ergänzt.

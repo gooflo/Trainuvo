@@ -2,6 +2,8 @@
 
 ## 0.22.0 – Trainings nach Zeitraum löschen und Import abschließen
 
+- Compilerkorrektur in TrainingExportShareStateTests: mutierende complete-/takeResultAfterDismissal-Aufrufe vor #expect ausführen und den gespeicherten Rückgabewert prüfen. Vermeidet Cannot use mutating member on immutable value bei der Makroexpansion; Reihenfolge und sämtliche Prüfungen bleiben erhalten. Keine Änderung am Exportverhalten. Xcode-Neulauf ausstehend, weiterhin 0.22.0.
+
 - Auf Florians Wunsch die langsame Import-Testsuche zurückgenommen und den Großschrift-UI-Test vorerst entfernt. Normaler Test bleibt mit kurzer Suche und höchstens einem Einstiegsswipe erhalten; zusätzliche Scroll-/Viewport-/Diagnosehelfer entfernt. Unbenutzte settingsForm-Testkennung entfernt. Überprüfung der UI-Tests als t57 mit Prio 5 aufgenommen. Version 0.22.0 in der laufenden Abnahme beibehalten; Xcode-Laufzeitprüfung ausstehend.
 
 - t56: Nach erfolgreichem Datei-Export auch Dateinamendialog und Exportansicht automatisch schließen. Native Abschlussrückmeldung des Teilen-Menüs auswerten; nur Erfolg ohne Fehler schließt die Kette nacheinander bis zu Einstellungen/Übung. Abbrechen und Fehler behalten die Bearbeitung. Tests für vertauschte Rückmeldungsreihenfolge, Wiederholung, Abbruch/Fehler und alte/doppelte Rückmeldungen ergänzt; Xcode-/Geräteprüfung ausstehend. Nachbesserung innerhalb 0.22.0.
