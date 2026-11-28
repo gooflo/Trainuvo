@@ -73,6 +73,8 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Antippen zeigt Datum, Arbeitsgewicht, Satzvorgabe und Bewertung aller Trainings des Tages. Mehrere Einträge bleiben getrennt erhalten; keine numerische Auswertung freier Angaben bei Satzübung/Andere.
 - Leerer Zeitraum, einzelner Tag, 0 kg und VoiceOver-Tagesauswahl berücksichtigt. Keine Änderung an Trainingsdaten, Modell V4 oder CloudKit-Schema.
 - Berechnungstests ergänzt. Ausstehend: Xcode ⌘ B/⌘ U, iPhone-/iPad-Sichtprüfung mit t50-Daten, Punktwahl bei mehreren Trainings am Tag, Zielwert ober-/unterhalb des Verlaufs, alle Zeiträume, Hell/Dunkel, große Schrift und VoiceOver. Status: Validierung ausstehend.
+- Darstellung in 0.20.2 angepasst: Überschrift Trainingsverlauf, erklärenden Diagrammhinweis entfernt, doppelte Listenüberschrift bei Krafttraining vermieden. Zielwert und Tagesdetails erhalten; Xcode-/Sichtprüfung ausstehend.
+- Wischen/Pinch-Zoom auf Wunsch technisch geprüft: horizontales Scrollen wird von Swift Charts unterstützt, Pinch über MagnifyGesture erfordert eigene Zeitfensterlogik. Vorschlag zur Abstimmung, Gesten noch nicht umgesetzt.
 
 ### t49 – Gemeinsamer CSV-Import/-Export mit allen Satzgruppen (0.19.0; Bedienung 0.19.1, Buildkorrektur 0.19.2)
 

@@ -1,6 +1,6 @@
 # Trainuvo – Entwicklerdokumentation
 
-Interne Version **0.20.1**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+Interne Version **0.20.2**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
 
 ## Einrichtung und Build
 
@@ -24,7 +24,7 @@ Das vorhandene Projekt nutzt das Xcode-27.2-Format `project.xcproj` und Ordner m
 | TrainingEditors.swift | Eingabeentwürfe, Validierung und explizites Speichern |
 | Item.swift / TrainingDayNote.swift | Verweise auf die in TrainingModels.swift versionierten Modelle |
 
-Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.20.1) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (15), v0.20.1. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (15) geplant; Florian bestätigt den Upload von 1.0.0 (14), intern 0.20.0. Buildnummer vor Upload prüfen.
+Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.20.2) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (15), v0.20.2. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (15) geplant; Florian bestätigt den Upload von 1.0.0 (14), intern 0.20.0. Buildnummer vor Upload prüfen.
 
 ## Übungstypen und Einheiten in 0.9.0
 
@@ -684,3 +684,9 @@ Listenansicht des iOS-Dateidialogs: UIDocumentPickerViewController und SwiftUI F
 Zwei Tests in TrainuvoUITests/TrainingImportLayoutUITests.swift öffnen den Import aus den Einstellungen bei normaler und sehr großer Schrift (Accessibility XXXL), prüfen den sichtbaren unteren Aktionsbereich vor/nach Scrollen, deaktivierten Save ohne Dateiauswahl, Abbrechen und erneutes Öffnen. Keine Trainingsdaten werden angelegt/geändert/gelöscht. Test auf kleinem iPhone und iPad ausführen. Zusätzlich manuell: gültige CSV auswählen (Importieren aktiv), identischen Export wählen (deaktiviert), Bestätigung abbrechen, Dateinamendialog mit Tastatur, leeren/ungültigen Namen und Sichern/Exportieren testen. Diese Umgebung enthält weder Swift noch Apple-SDK/Xcode; Typprüfung, UI-Tests und Geräteabnahme stehen aus.
 
 Florian bestätigt den erfolgreichen Upload von Build 14. Neue interne Patchversion 0.20.1 mit extern 1.0.0 (15) vorbereitet; vor Upload freie Buildnummer prüfen. Upload/weitere Tester/App Store nicht eigenständig freigeben. Keine Schemaänderung und kein Production-Deployment nötig.
+
+## Trainingsverlauf-Überschrift – 0.20.2
+
+In ExerciseDetailView heißt die Diagrammsektion bei Krafttraining Trainingsverlauf. Die separate Liste erhält nur bei anderen Übungstypen einen Trainingsverlauf-Header, damit die Überschrift bei Krafttraining nicht doppelt erscheint. TrainingProgressView entfernt ausschließlich den Hinweis Höchstes Arbeitsgewicht je Tag. Tippe auf das Diagramm für die Tagesdetails. Funktionale Zielwertanzeige und Tagesdetails bleiben erhalten, VoiceOver nennt Trainingsverlauf. Keine Änderungen an Aggregation, Punktwahl oder Datenmodell; keine zusätzlichen Tests für reine Beschriftung. Auf dem Mac ⌘ B und Sichtprüfung mit Krafttraining sowie Satzübung/Andere durchführen; hier kein Apple-SDK.
+
+Machbarkeit weiterer Diagrammgesten geprüft, noch keine Umsetzung: Swift Charts bietet chartScrollableAxes(.horizontal), chartXVisibleDomain und chartScrollPosition für die Navigation. Dazu müsste die bisherige Vorfilterung durch ein sichtbares Zeitfenster über allen historischen Tagespunkten ersetzt werden. SwiftUI liefert MagnifyGesture für die Zwei-Finger-Geste; eine Anpassung des sichtbaren Datumsbereichs, Zoomgrenzen und Zusammenspiel mit Scrollen/Punktwahl müssen eigens implementiert und getestet werden. Kein fertiger Chart-Pinch-Zoom-Schalter. Quellen: https://developer.apple.com/documentation/swiftui/view/chartscrollableaxes(_:) und https://developer.apple.com/documentation/swiftui/magnifygesture .

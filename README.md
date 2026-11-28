@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.20.1 – Vorabversion**
+**Interner Entwicklungsstand: 0.20.2 – Vorabversion**
 
 ## Übungstypen
 
@@ -48,7 +48,7 @@ Seit 0.16.0 trennt die Startseite „Trainings“ durch horizontale Linien von d
 
 Bei Krafttraining und Satzübungen kannst du in der Trainingserfassung einzelne Sätze direkt in der Zeile abhaken: 1×5 zeigt ein Kästchen, 3×5 drei und 5×5 oder 5×3 fünf. Erneutes Antippen entfernt das Häkchen. Speichern übernimmt den Status, Abbrechen verwirft Änderungen. Neue Trainings starten leer; alte Trainings werden nicht automatisch abgehakt. Bei mehr als fünf Sätzen seitlich durch die Kästchen scrollen. Freitext ohne eindeutige Sätze×Wiederholungen und Andere zeigen keine Checkboxen. Der Abhakstatus ändert keine Gewichte oder Fortschrittsberechnungen.
 
-Die Hilfe unter **?** zeigt externe Version, Buildnummer und interne Version als eine dezente Textzeile in einem eigenen Abschnitt: **Version 1.0.0 (15), v0.20.1**.
+Die Hilfe unter **?** zeigt externe Version, Buildnummer und interne Version als eine dezente Textzeile in einem eigenen Abschnitt: **Version 1.0.0 (15), v0.20.2**.
 
 Nach „Text kopieren“ bestätigt die App „Text in die Zwischenablage kopiert“.
 
@@ -145,7 +145,7 @@ Der nach Tagen gruppierte Verlauf auf der Startseite trägt die Überschrift „
 
 Vor dem Teilen von Textdatei, Excel und JSON erscheint die Dateinamen-Eingabe analog Cashuvo. Standard ist Trainuvo_Export.txt, Trainuvo_Export.xlsx bzw. Trainuvo_Export.json. Der Name ist frei änderbar; die feste Dateiendung steht rechts daneben und wird automatisch ergänzt. Eine bereits eingegebene passende Endung wird nicht doppelt angehängt. Abbrechen verwirft den Dialog. Leere Namen, Pfadtrenner, Doppelpunkte und Steuerzeichen sind nicht erlaubt. Text kopieren benötigt keinen Dateinamen.
 
-Nächster Upload vorbereitet: extern **1.0.0 (15)**, intern **0.20.1**. Florian hat den erfolgreichen Upload von **1.0.0 (14)**, intern **0.20.0**, bestätigt; zunächst nur eigener iPhone-Test vorgesehen. Verfügbarkeit für weitere Tester und eine öffentliche App-Store-Veröffentlichung sind nicht bestätigt. Vor Build 14 war **1.0.0 (13)** / intern **0.17.0**, Tag `v0.17.0-build13`, bestätigt. Externe Version unverändert, Build 15 vor Upload auf Verfügbarkeit prüfen. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
+Nächster Upload vorbereitet: extern **1.0.0 (15)**, intern **0.20.2**. Florian hat den erfolgreichen Upload von **1.0.0 (14)**, intern **0.20.0**, bestätigt; zunächst nur eigener iPhone-Test vorgesehen. Verfügbarkeit für weitere Tester und eine öffentliche App-Store-Veröffentlichung sind nicht bestätigt. Vor Build 14 war **1.0.0 (13)** / intern **0.17.0**, Tag `v0.17.0-build13`, bestätigt. Externe Version unverändert, Build 15 vor Upload auf Verfügbarkeit prüfen. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
 
 
 ## iCloud ab 0.13.0
@@ -217,3 +217,5 @@ CSV ist ein Trainingsaustauschformat: Ziele, Vorlagen, Tagesnotizen, Satzhäkche
 Die Einstellungen zeigen Krafttrainings exportieren (CSV) und Krafttrainings importieren (CSV), jeweils mit dem zugehörigen Hinweis direkt unter der Aktion. Text, Excel und JSON bleiben in der Exportansicht verfügbar; die CSV-Aktion heißt Krafttrainings (CSV).
 
 Der Dateinamendialog bietet unten Sichern/Exportieren und oben Abbrechen. Danach öffnet sich wie bisher das iOS-Systemmenü mit In Dateien sichern. Im CSV-Import steht die vollständige Überschrift im Inhalt, die Navigation ist kurz als CSV-Import beschriftet. Importieren bleibt unten sichtbar, auch bei großer Schrift; ohne auswählbare neue Trainings bleibt es deaktiviert. Die Listenansicht des Dateidialogs lässt sich auf iOS nicht durch die App erzwingen; dort über das Darstellungsmenü selbst Liste wählen. Das Schließen nach erfolgreichem Import (t54) ist weiterhin separat offen.
+
+Seit 0.20.2 heißt die Diagrammüberschrift in der Kraftübungsansicht Trainingsverlauf. Der erklärende Satz unter dem Diagramm entfällt; Zielgewicht und auswählbare Tagesdetails bleiben sichtbar. Der darunterliegende Listenabschnitt wiederholt die Überschrift nicht. Bei anderen Übungstypen behält die Liste ihre Überschrift.

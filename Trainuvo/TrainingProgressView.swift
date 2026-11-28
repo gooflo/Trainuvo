@@ -38,9 +38,6 @@ struct TrainingProgressView: View {
                     .foregroundStyle(.secondary)
             } else {
                 weightChart(points)
-                Text("Höchstes Arbeitsgewicht je Tag. Tippe auf das Diagramm für die Tagesdetails.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
                 if let target {
                     LabeledContent("Zielgewicht (gestrichelte Linie)", value: TrainingFormat.weight(target))
                         .font(.caption)
@@ -111,7 +108,7 @@ struct TrainingProgressView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Gewichtsverlauf, höchstes Arbeitsgewicht je Tag")
+        .accessibilityLabel("Trainingsverlauf, höchstes Arbeitsgewicht je Tag")
         .accessibilityValue(selected.map {
             "\($0.date.formatted(date: .long, time: .omitted)), \(TrainingFormat.weight($0.weight))"
         } ?? "")

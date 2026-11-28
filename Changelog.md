@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.2 – Trainingsverlauf übersichtlich beschriften
+
+- Diagrammüberschrift in der Kraftübungsansicht von Gewichtsverlauf in Trainingsverlauf geändert. Der darunterliegende Listenabschnitt wiederholt die Überschrift nicht; andere Übungstypen behalten ihre Listenüberschrift.
+- Erklärenden Satz unter dem Diagramm entfernt. Zielgewicht, Tagesdetails, Datum, Satzvorgaben und Bewertungen bleiben erhalten; VoiceOver-Bezeichnung folgt der neuen Überschrift.
+- Reine Darstellungsänderung, keine Änderung an Berechnung, Gesten, Daten oder Schema. Wischen/Zoom technisch geprüft; eigenständiger Vorschlag, noch nicht umgesetzt.
+- Intern 0.20.2 / extern 1.0.0 (15) weiter vorbereitet, kein Upload von Build 15 bestätigt. Letzter bestätigter Upload 1.0.0 (14), intern 0.20.0. Statisch geprüft; Xcode-Build und Sichtprüfung ausstehend.
+
 ## 0.20.1 – Import und Export klarer beschriften
 
 - Einstellungen und Kraftübungsmenü: Krafttrainings exportieren (CSV) / Krafttrainings importieren (CSV); CSV-Formataktion Krafttrainings (CSV). Separate Hinweise direkt unter Export und Import; bestehende Text-/Excel-/JSON-Exporte erhalten.

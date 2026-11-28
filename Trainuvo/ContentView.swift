@@ -429,11 +429,11 @@ struct ExerciseDetailView: View {
                 Button("Training erfassen", systemImage: "plus.circle.fill") { addingTraining = true }
             }
             if exercise.activityType == .strength {
-                Section("Gewichtsverlauf") {
+                Section("Trainingsverlauf") {
                     TrainingProgressView(exercise: exercise)
                 }
             }
-            Section("Trainingsverlauf") {
+            Section {
                 if exercise.trainingEntries.isEmpty {
                     Text("Erfasse dein erstes Training.").foregroundStyle(.secondary)
                 }
@@ -458,6 +458,10 @@ struct ExerciseDetailView: View {
                     .swipeActions(allowsFullSwipe: false) {
                         Button("Training löschen", role: .destructive) { activeAlert = .deleteTraining(entry) }
                     }
+                }
+            } header: {
+                if exercise.activityType != .strength {
+                    Text("Trainingsverlauf")
                 }
             }
         }
