@@ -7,7 +7,7 @@
 
 ## Aktuelle TestFlight-Versionszuordnung
 
-- Nächster Upload vorbereitet: extern 1.0.0 (15), intern 0.20.2 (Import-/Exportbedienung und angepasste Trainingsverlauf-Überschrift). Build 15 noch nicht hochgeladen oder für Tester freigegeben; Verfügbarkeit vor Upload prüfen.
+- Nächster Upload vorbereitet: extern 1.0.0 (15), intern 0.21.0 (Import-/Exportbedienung und Trainingsverlauf mit Wischen/Pinch-Zoom). Build 15 noch nicht hochgeladen oder für Tester freigegeben; Verfügbarkeit vor Upload prüfen.
 
 - Letzter bestätigter Upload: extern 1.0.0 (14), intern 0.20.0. Florian bestätigt den erfolgreichen Upload am 28.11.2026. Zunächst nur eigener iPhone-Test vorgesehen; Verfügbarkeit für weitere Tester nicht bestätigt. Zugehöriger Release-Tag/Commit wurde nicht separat geprüft.
 

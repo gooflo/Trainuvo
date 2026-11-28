@@ -67,14 +67,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Status: Validierung ausstehend. UI-Tests für normale/sehr große Schrift, sichtbare Importaktion nach Scrollen, Abbrechen und erneutes Öffnen ergänzt. Xcode ⌘ B/⌘ U, iPhone/iPad inklusive großer Schrift und Tastatur sowie Datei speichern/Import bestätigen/abbrechen prüfen.
 - Build 14 laut Florian bereits erfolgreich hochgeladen; nächste Zuordnung intern 0.20.1 / extern 1.0.0 (15), noch kein Upload bestätigt.
 
-### t51 – Trainingsdaten visualisieren (0.20.0; Validierung ausstehend)
+### t51 – Trainingsdaten visualisieren (0.20.0; Gesten 0.21.0; Validierung ausstehend)
 
 - Bestätigter Umfang umgesetzt: Gewichtsdiagramm oberhalb des Verlaufs je Kraftübung, blaue Linie, höchstes Arbeitsgewicht je Tag, aktuelle Ziellinie gestrichelt. 1/3/6 Monate, 1 Jahr oder Alles bis heute; Standard 6 Monate.
 - Antippen zeigt Datum, Arbeitsgewicht, Satzvorgabe und Bewertung aller Trainings des Tages. Mehrere Einträge bleiben getrennt erhalten; keine numerische Auswertung freier Angaben bei Satzübung/Andere.
 - Leerer Zeitraum, einzelner Tag, 0 kg und VoiceOver-Tagesauswahl berücksichtigt. Keine Änderung an Trainingsdaten, Modell V4 oder CloudKit-Schema.
 - Berechnungstests ergänzt. Ausstehend: Xcode ⌘ B/⌘ U, iPhone-/iPad-Sichtprüfung mit t50-Daten, Punktwahl bei mehreren Trainings am Tag, Zielwert ober-/unterhalb des Verlaufs, alle Zeiträume, Hell/Dunkel, große Schrift und VoiceOver. Status: Validierung ausstehend.
 - Darstellung in 0.20.2 angepasst: Überschrift Trainingsverlauf, erklärenden Diagrammhinweis entfernt, doppelte Listenüberschrift bei Krafttraining vermieden. Zielwert und Tagesdetails erhalten; Xcode-/Sichtprüfung ausstehend.
-- Wischen/Pinch-Zoom auf Wunsch technisch geprüft: horizontales Scrollen wird von Swift Charts unterstützt, Pinch über MagnifyGesture erfordert eigene Zeitfensterlogik. Vorschlag zur Abstimmung, Gesten noch nicht umgesetzt.
+- 0.21.0 nach Zustimmung umgesetzt: horizontales Wischen über gesamte Historie, Pinch-Zoom um die Ausschnittmitte, mindestens sieben Tage; Datumsbereich sichtbar, Zeitraummenü setzt auch dieselbe Voreinstellung erneut zurück. Punktwahl/VoiceOver auf sichtbare Tage begrenzt, Gewichtsskala beim Navigieren stabil. Reine Zeitfensterlogik mit Grenz-/Kalender-/Zoomtests ergänzt. Ausstehend: ⌘ B/⌘ U und iPhone-Test mit eigenen importierten Daten: Wischen in alte Monate, Pinch hinein/heraus, Grenzen, Punktwahl nach Navigation, wiederholter Zoom/Abbruch und vertikales Scrollen direkt über dem Chart.
 
 ### t49 – Gemeinsamer CSV-Import/-Export mit allen Satzgruppen (0.19.0; Bedienung 0.19.1, Buildkorrektur 0.19.2)
 

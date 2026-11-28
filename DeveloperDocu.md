@@ -1,6 +1,6 @@
 # Trainuvo – Entwicklerdokumentation
 
-Interne Version **0.20.2**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+Interne Version **0.21.0**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
 
 ## Einrichtung und Build
 
@@ -24,7 +24,7 @@ Das vorhandene Projekt nutzt das Xcode-27.2-Format `project.xcproj` und Ordner m
 | TrainingEditors.swift | Eingabeentwürfe, Validierung und explizites Speichern |
 | Item.swift / TrainingDayNote.swift | Verweise auf die in TrainingModels.swift versionierten Modelle |
 
-Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.20.2) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (15), v0.20.2. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (15) geplant; Florian bestätigt den Upload von 1.0.0 (14), intern 0.20.0. Buildnummer vor Upload prüfen.
+Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.21.0) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (15), v0.21.0. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (15) geplant; Florian bestätigt den Upload von 1.0.0 (14), intern 0.20.0. Buildnummer vor Upload prüfen.
 
 ## Übungstypen und Einheiten in 0.9.0
 
@@ -689,4 +689,12 @@ Florian bestätigt den erfolgreichen Upload von Build 14. Neue interne Patchvers
 
 In ExerciseDetailView heißt die Diagrammsektion bei Krafttraining Trainingsverlauf. Die separate Liste erhält nur bei anderen Übungstypen einen Trainingsverlauf-Header, damit die Überschrift bei Krafttraining nicht doppelt erscheint. TrainingProgressView entfernt ausschließlich den Hinweis Höchstes Arbeitsgewicht je Tag. Tippe auf das Diagramm für die Tagesdetails. Funktionale Zielwertanzeige und Tagesdetails bleiben erhalten, VoiceOver nennt Trainingsverlauf. Keine Änderungen an Aggregation, Punktwahl oder Datenmodell; keine zusätzlichen Tests für reine Beschriftung. Auf dem Mac ⌘ B und Sichtprüfung mit Krafttraining sowie Satzübung/Andere durchführen; hier kein Apple-SDK.
 
-Machbarkeit weiterer Diagrammgesten geprüft, noch keine Umsetzung: Swift Charts bietet chartScrollableAxes(.horizontal), chartXVisibleDomain und chartScrollPosition für die Navigation. Dazu müsste die bisherige Vorfilterung durch ein sichtbares Zeitfenster über allen historischen Tagespunkten ersetzt werden. SwiftUI liefert MagnifyGesture für die Zwei-Finger-Geste; eine Anpassung des sichtbaren Datumsbereichs, Zoomgrenzen und Zusammenspiel mit Scrollen/Punktwahl müssen eigens implementiert und getestet werden. Kein fertiger Chart-Pinch-Zoom-Schalter. Quellen: https://developer.apple.com/documentation/swiftui/view/chartscrollableaxes(_:) und https://developer.apple.com/documentation/swiftui/magnifygesture .
+## Interaktiver Trainingsverlauf – 0.21.0 (t51)
+
+Alle gültigen historischen Tagespunkte bleiben im Chart; die Vorfilterung für die Anzeige entfällt. Swift Charts übernimmt horizontales Scrollen über chartScrollableAxes(.horizontal), chartXVisibleDomain(length:) und die Date-Bindung chartScrollPosition(x:). TrainingProgressWindow trennt reine Kalender-/Grenz-/Zoomlogik von der Ansicht. Kalenderbasierte Voreinstellungen reichen bis zum Ende des heutigen lokalen Tages; die gesamte Achse reicht vom ältesten Training (mit Rand) bzw. mindestens einem Jahr bis heute. Alles startet am ältesten Training, mindestens sieben Tage. Jeder Menüknopf setzt den Ausschnitt erneut zurück, auch bei wiederholter Wahl desselben Zeitraums. Der tatsächliche Datumsbereich steht oberhalb des Charts.
+
+MagnifyGesture wird gleichzeitig erkannt und verändert die Zeitlänge relativ zum beim Gestenbeginn gespeicherten Fenster; die Mitte bleibt erhalten, soweit Achsengrenzen das zulassen. Minimum sieben verstrichene Tage, Maximum gesamte Achse. Gestenende und Abbruch löschen die Zoom-Ausgangslage. Keine eigene Drag-Geste: horizontale Navigation verbleibt bei Swift Charts, vertikales Scrollen bei der umgebenden Liste. Die Gewichtsskala wird automatisch aus allen Tagesmaxima und Zielwert gebildet und bleibt beim Navigieren stabil. Tagesdetails und VoiceOver-Tagesauswahl berücksichtigen nur sichtbare Tage. Leere Ausschnitte bleiben verschiebbar. Tap-Prüfung mit plotContainerFrame (sichtbarer Bereich), Koordinatenumrechnung mit plotFrame (gesamter Plot) vermeidet falsche Datumsauswahl nach dem Scrollen. Kein erklärender Absatz unter dem Diagramm.
+
+TrainingProgressWindowTests prüfen Kalendergrenzen einschließlich Sommerzeit, Erreichbarkeit alter Daten, Alles, leere/einzelne Historie, zentrierten Zoom, Rückzoom, minimale/maximale Länge, ungültige Zoomwerte und Begrenzung verschobener Fenster. Statisch geprüft; Swift/Xcode hier nicht verfügbar, daher weder kompiliert noch Unit-/Gerätetests ausgeführt. Auf dem Mac ⌘ B/⌘ U, dann mit Florians importierter Historie auf iPhone/iPad Wischen, wiederholten Pinch, Gestenabbruch, Punktwahl nach Scrollen/Zoom, erneute Zeitraumwahl und vertikales Scrollen über dem Chart prüfen. V4 und CloudKit unverändert.
+
+Apple-Referenzen: https://developer.apple.com/videos/play/wwdc2023/10037/ (Scrolling); https://developer.apple.com/documentation/charts/chartproxy/plotcontainerframe ; https://developer.apple.com/documentation/swiftui/magnifygesture .

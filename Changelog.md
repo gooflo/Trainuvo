@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.0 – Trainingsverlauf verschieben und zoomen
+
+- Horizontales Wischen navigiert durch die gesamte Trainingshistorie. Zwei-Finger-Zoom verändert den zeitlichen Ausschnitt um seine Mitte; mindestens sieben Tage, höchstens die gesamte Achse bis heute. Der tatsächliche Datumsbereich bleibt sichtbar.
+- Zeitraummenü setzt auf die jüngsten 1/3/6 Monate, ein Jahr oder Alles zurück. Tagesdetails und VoiceOver berücksichtigen sichtbare Trainings; automatische Gewichtsskala beim Navigieren stabil. Überschrift Trainingsverlauf und entfernter Erklärungstext aus 0.20.2 bleiben erhalten.
+- Zeitfenster-/Zoomlogik und synthetische Tests ergänzt. Statische Prüfung durchgeführt; Xcode-Build, automatisierte Tests und Gesten-/Scrollprüfung auf iPhone/iPad ausstehend. Keine Modell-/CloudKit-Änderung.
+- Intern 0.21.0, extern 1.0.0 (15) vorbereitet; letzter bestätigter Upload 1.0.0 (14), intern 0.20.0. Noch keine öffentliche App-Store-Version bestätigt.
+
 ## 0.20.2 – Trainingsverlauf übersichtlich beschriften
 
 - Diagrammüberschrift in der Kraftübungsansicht von Gewichtsverlauf in Trainingsverlauf geändert. Der darunterliegende Listenabschnitt wiederholt die Überschrift nicht; andere Übungstypen behalten ihre Listenüberschrift.

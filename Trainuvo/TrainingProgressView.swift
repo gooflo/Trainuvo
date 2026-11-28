@@ -7,9 +7,13 @@ struct TrainingProgressView: View {
     @ScaledMetric(relativeTo: .body) private var chartHeight = 220.0
     @State private var period: TrainingProgressPeriod = .sixMonths
     @State private var selectedDate: Date?
+    @State private var scrollPosition = Date()
+    @State private var visibleLength: TimeInterval = 180 * 86400
+    @State private var zoomStart: TrainingProgressWindow?
+    @GestureState private var isMagnifying = false
 
     private var days: [TrainingProgressDay] {
-        TrainingProgressDay.grouped(exercise.trainingEntries, period: period, calendar: calendar)
+        TrainingProgressDay.grouped(exercise.trainingEntries, period: .all, calendar: calendar)
     }
 
     private var target: Double? {
@@ -24,14 +28,19 @@ struct TrainingProgressView: View {
 
     var body: some View {
         let points = days
+        let visible = visibleDays(points)
         VStack(alignment: .leading, spacing: 16) {
-            Picker("Zeitraum", selection: $period) {
+            Menu {
                 ForEach(TrainingProgressPeriod.allCases) { value in
-                    Text(value.title).tag(value)
+                    Button(value.title) { resetWindow(value, points: points) }
                 }
+            } label: {
+                Label("Zeitraum", systemImage: "calendar")
             }
-            .pickerStyle(.menu)
-            .onChange(of: period) { _, _ in selectedDate = nil }
+            Text(scrollPosition, format: .dateTime.day().month(.abbreviated).year())
+                + Text(" – ")
+                + Text(scrollPosition.addingTimeInterval(visibleLength - 1),
+                       format: .dateTime.day().month(.abbreviated).year())
 
             if points.isEmpty {
                 Text("Keine Krafttrainings im gewählten Zeitraum.")
@@ -42,25 +51,51 @@ struct TrainingProgressView: View {
                     LabeledContent("Zielgewicht (gestrichelte Linie)", value: TrainingFormat.weight(target))
                         .font(.caption)
                 }
-                if let day = selectedDay(in: points) {
+                if let day = selectedDay(in: visible) {
                     dailyDetails(day)
+                } else {
+                    Text("Keine Krafttrainings im gewählten Zeitraum.")
+                        .foregroundStyle(.secondary)
                 }
             }
         }
         .padding(.vertical, 4)
+        .onAppear { resetWindow(period, points: points) }
+        .onChange(of: points.map(\.id)) { _, _ in
+            applyWindow(window.clamped(to: xDomain(points)))
+        }
+        .onChange(of: isMagnifying) { _, active in
+            if !active { zoomStart = nil }
+        }
+    }
+
+    private var window: TrainingProgressWindow {
+        TrainingProgressWindow(start: scrollPosition, length: visibleLength)
+    }
+
+    private func visibleDays(_ points: [TrainingProgressDay]) -> [TrainingProgressDay] {
+        points.filter { $0.date >= scrollPosition && $0.date < window.end }
     }
 
     private func xDomain(_ points: [TrainingProgressDay]) -> ClosedRange<Date> {
-        let first = points.first?.date ?? Date()
-        let last = points.last?.date ?? first
-        // Pad even a single training day so it remains visible and selectable.
-        let lower = calendar.date(byAdding: .day, value: -1, to: first) ?? first.addingTimeInterval(-86400)
-        let upper = calendar.date(byAdding: .day, value: 1, to: last) ?? last.addingTimeInterval(86400)
-        return lower...upper
+        TrainingProgressWindow.domain(firstDay: points.first?.date, now: Date(), calendar: calendar)
+    }
+
+    private func applyWindow(_ value: TrainingProgressWindow) {
+        visibleLength = value.length
+        scrollPosition = value.start
+    }
+
+    private func resetWindow(_ value: TrainingProgressPeriod, points: [TrainingProgressDay]) {
+        period = value
+        selectedDate = nil
+        zoomStart = nil
+        applyWindow(.preset(value, firstDay: points.first?.date, now: Date(), calendar: calendar))
     }
 
     private func weightChart(_ points: [TrainingProgressDay]) -> some View {
-        let selected = selectedDay(in: points)
+        let visible = visibleDays(points)
+        let selected = selectedDay(in: visible)
         let maximum = max(points.map(\.weight).max() ?? 0, target ?? 0)
         return Chart {
             ForEach(points) { day in
@@ -83,6 +118,19 @@ struct TrainingProgressView: View {
             }
         }
         .chartXScale(domain: xDomain(points))
+        .chartScrollableAxes(.horizontal)
+        .chartXVisibleDomain(length: visibleLength)
+        .chartScrollPosition(x: $scrollPosition)
+        .simultaneousGesture(
+            MagnifyGesture()
+                .updating($isMagnifying) { _, active, _ in active = true }
+                .onChanged { value in
+                    if zoomStart == nil { zoomStart = window }
+                    guard let zoomStart else { return }
+                    applyWindow(zoomStart.zoomed(by: Double(value.magnification), in: xDomain(points)))
+                }
+                .onEnded { _ in zoomStart = nil }
+        )
         .chartYScale(domain: 0...max(1, maximum * 1.1))
         .chartXAxis {
             AxisMarks(values: .automatic(desiredCount: 3)) { _ in
@@ -97,12 +145,13 @@ struct TrainingProgressView: View {
             GeometryReader { geometry in
                 Color.clear
                     .contentShape(Rectangle())
-                    .gesture(SpatialTapGesture().onEnded { tap in
-                        guard let anchor = proxy.plotFrame else { return }
+                    .simultaneousGesture(SpatialTapGesture().onEnded { tap in
+                        guard let anchor = proxy.plotFrame,
+                              let containerAnchor = proxy.plotContainerFrame else { return }
                         let frame = geometry[anchor]
-                        guard frame.contains(tap.location),
+                        guard geometry[containerAnchor].contains(tap.location),
                               let date: Date = proxy.value(atX: tap.location.x - frame.minX) else { return }
-                        selectedDate = TrainingProgressDay.nearest(to: date, in: points)?.date
+                        selectedDate = TrainingProgressDay.nearest(to: date, in: visible)?.date
                     })
                     .accessibilityHidden(true)
             }
@@ -114,10 +163,10 @@ struct TrainingProgressView: View {
         } ?? "")
         .accessibilityHint("Nach oben oder unten streichen, um einen anderen Trainingstag auszuwählen.")
         .accessibilityAdjustableAction { direction in
-            guard let selected, let index = points.firstIndex(where: { $0.id == selected.id }) else { return }
+            guard let selected, let index = visible.firstIndex(where: { $0.id == selected.id }) else { return }
             switch direction {
-            case .increment: selectedDate = points[min(index + 1, points.count - 1)].date
-            case .decrement: selectedDate = points[max(index - 1, 0)].date
+            case .increment: selectedDate = visible[min(index + 1, visible.count - 1)].date
+            case .decrement: selectedDate = visible[max(index - 1, 0)].date
             @unknown default: break
             }
         }
