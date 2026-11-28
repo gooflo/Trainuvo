@@ -32,8 +32,20 @@ struct SettingsView: View {
                     Text("Krafttrainings mit allen Satzgruppen als CSV exportieren. In der Exportansicht stehen außerdem Text, Excel und JSON zur Verfügung.")
                 }
                 Section {
-                    Button("Krafttrainings importieren (CSV)", systemImage: "square.and.arrow.down") { importingTrainings = true }
-                        .accessibilityIdentifier("trainingCSVImportEntry")
+                    Button {
+                        importingTrainings = true
+                    } label: {
+                        Label {
+                            Text("Krafttrainings importieren (CSV)")
+                                .lineLimit(nil)
+                                .fixedSize(horizontal: false, vertical: true)
+                        } icon: {
+                            Image(systemName: "square.and.arrow.down")
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .accessibilityLabel("Krafttrainings importieren (CSV)")
+                    .accessibilityIdentifier("trainingCSVImportEntry")
                 } footer: {
                     Text("Krafttrainings aus einer CSV-Datei mit allen Satzgruppen importieren. Prüfe die Übungszuordnung und wähle neue Übungen in der Vorschau ausdrücklich aus.")
                 }
@@ -60,6 +72,7 @@ struct SettingsView: View {
                     }
                 }
             }
+            .accessibilityIdentifier("settingsForm")
             .navigationTitle("Einstellungen")
             .sheet(isPresented: $importingTrainings, onDismiss: showPendingResult) {
                 TrainingCSVImportView { pendingResult = $0 }

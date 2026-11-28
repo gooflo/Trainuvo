@@ -2,6 +2,8 @@
 
 ## 0.22.0 – Trainings nach Zeitraum löschen und Import abschließen
 
+- Nachbesserung nach erneutem UI-Testbefund, vereinbart ohne Versionswechsel: Import-Layouttests scrollen gezielt in der markierten Einstellungsliste mit kurzen, bei Bedarf umgekehrten Bewegungen. Einstieg erst vollständig im sichtbaren Listenbereich und antippbar akzeptieren; lokalisierte Button-Beschriftung als zusätzliche Suche. Importbeschriftung darf bei großer Schrift mehrzeilig wachsen. Beide Schriftgrößen und Dialogprüfungen bleiben erhalten. Suchfehler speichern Screenshot, Accessibility-Baum und Scrollprotokoll im lokalen Xcode-Testbericht; erneuter Xcode-Testlauf ausstehend.
+
 - t53: Neue Aktion in Einstellungen: Trainings nach Zeitraum löschen. Von–Bis einschließlich beider lokalen Kalendertage für alle Übungen und Typen, Anzahl in der Vorschau und abschließende Löschbestätigung mit Abbrechen. Übungen, Ziele, Vorlagen, Tagesnotizen und Trainings außerhalb des Bereichs bleiben erhalten.
 - Bereichslöschung mit isoliertem Kontext, erneutem Vergleich der bestätigten Datensätze, einem Save und Rollback bei Fehler. Geänderte Auswahl verlangt neue Bestätigung. Sommerzeit durch Kalendergrenzen berücksichtigen; Löschungen werden über iCloud weitergegeben.
 - t54: CSV-Import schließt nach erfolgreichem Save für Gesamt- und Einzelimport automatisch. Einmalige Erfolgsrückmeldung erst nach Sheet-onDismiss in Einstellungen/Übungsansicht; Fehler halten den Import offen, Abbrechen meldet keinen Erfolg. Bisherige zusätzliche Abschlussseite entfällt.

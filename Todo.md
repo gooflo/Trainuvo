@@ -61,6 +61,8 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ### t55 – Import-/Exportbeschriftungen und sichtbare Aktionen (0.20.1; Validierung ausstehend)
 
+- Erneuter Testbefund und Nachbesserung 0.22.0: Beide Layouttests scheiterten am Einstieg; Florian sah den Button mit großer Schrift teilweise abgeschnitten. Ursache ohne Laufzeit-Accessibility-Baum noch nicht abschließend nachgewiesen. Suche jetzt auf settingsForm begrenzt, Identifikator-/Beschriftungssuche, kleine gezielte Scrollschritte mit Gegenrichtung bei überlaufendem oberen Rand, volle Sichtbarkeit und Antippbarkeit verlangen. Importlabel mehrzeilig ohne feste Höhenbegrenzung. Screenshot, Form-Elementbaum und Schrittprotokoll bei Suchfehler im Xcode-Bericht. Große Schrift nicht deaktiviert; beide Tests erneut ausführen und Button vollständig ins Bild scrollen. Version 0.22.0 wie von Florian bestätigt beibehalten.
+
 - Nachbesserung 0.21.0: Florian bestätigt den manuell vorhandenen Import-Button trotz fehlgeschlagenem Großschrift-UI-Test. Test sucht jetzt vor dem Existenz-/Erreichbarkeitsfehler durch bis zu sechs Scrollschritte mit Warteprüfung, auch nach Abbrechen. Beide Layouttests erneut in Xcode ausführen; automatische Validierung bleibt ausstehend.
 
 - Krafttrainings exportieren (CSV), Krafttrainings importieren (CSV) und Krafttrainings (CSV) als gewünschte Beschriftungen in Einstellungen/Übungsmenü/Formatwahl. Export- und Importhinweise jeweils direkt bei der Aktion; andere Exportformate erhalten.
