@@ -21,6 +21,7 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - CSV wieder exportieren und den Roundtrip sowie erneuten Import ohne unbeabsichtigte Duplikate prüfen. Ergebnisse bei t49 dokumentieren.
 - Persönliche Trainingsdateien bleiben außerhalb des Repositorys.
 - Stand 28.11.2026 laut Florian: Ein erster Import war erfolgreich. Bei eindeutig passenden Übungsnamen erfolgt die Zuordnung automatisch; eine gesonderte Zuordnungsabfrage ist dann nicht erforderlich. Daraus keine vollständige Datensatz-/Export-/Wiederholungsimport-Abnahme ableiten.
+- Gesamtexport am 28.11.2026 gegen die korrigierte Importdatei geprüft: 791 von 794 historischen Trainings einschließlich IDs und sämtlicher Gruppen/Werte unverändert enthalten; Formatnormalisierung berücksichtigt. Drei zusätzliche Einträge an einem bereits belegten Übungstag fehlen; mögliche abgewählte Konflikte, Auswahlabsicht noch zu klären. Export enthält außerdem 13 zusätzliche Trainings, insgesamt 804 Trainings mit 1.730 Satzgruppen. Keine ungültige Gruppierung und keine neu entstandenen inhaltsgleichen Duplikate festgestellt. Wiederholungsimport und Export-Wiederimport noch nicht bestätigt; t50 bleibt offen.
 - Nächster Test auf Florians iPhone vorgesehen: neuen Build zunächst ausschließlich Florian über TestFlight bereitstellen; noch keine Freigabe für andere Tester oder öffentliche Veröffentlichung.
 
 ### t53 – Trainings in einem Datumsbereich löschen (Prio 2)
