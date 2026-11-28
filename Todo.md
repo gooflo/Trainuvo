@@ -26,6 +26,8 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 - Florian bestätigt nach dem Gesamtexport-Test: Beim erneuten Import werden alle Trainings als identisch erkannt; kein Training ist auswählbar und Importieren bleibt deaktiviert. Wiederimport-/Duplikaterkennung für diesen vollständig identischen Datenbestand damit bestanden. Kein tatsächlicher Save erforderlich. Die zuvor dokumentierte fehlende Bestätigung dieses Tests ist damit überholt; Absicht der drei fehlenden historischen Zusatzeinträge und übrige nicht bestätigte Prüfungen bleiben offen.
 
+- Florian akzeptiert die drei im Export fehlenden historischen Zusatzeinträge als unerhebliche Abweichung (28.11.2026). Keine Nachbearbeitung oder erneute Importauswahl dafür erforderlich; dieser Klärungspunkt ist erledigt. CSV-Erhalt der 791 übernommenen historischen Trainings, Gesamtexport und Erkennung des vollständig identischen Wiederimports sind für den geprüften Bestand bestätigt. Nicht separat bestätigte Bedien-/Neustarttests bleiben davon unberührt.
+
 ### t53 – Trainings in einem Datumsbereich löschen (Prio 2)
 
 - Status: noch zu bearbeiten.
