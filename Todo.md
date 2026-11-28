@@ -61,6 +61,8 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ### t55 – Import-/Exportbeschriftungen und sichtbare Aktionen (0.20.1; Validierung ausstehend)
 
+- Nachbesserung 0.21.0: Florian bestätigt den manuell vorhandenen Import-Button trotz fehlgeschlagenem Großschrift-UI-Test. Test sucht jetzt vor dem Existenz-/Erreichbarkeitsfehler durch bis zu sechs Scrollschritte mit Warteprüfung, auch nach Abbrechen. Beide Layouttests erneut in Xcode ausführen; automatische Validierung bleibt ausstehend.
+
 - Krafttrainings exportieren (CSV), Krafttrainings importieren (CSV) und Krafttrainings (CSV) als gewünschte Beschriftungen in Einstellungen/Übungsmenü/Formatwahl. Export- und Importhinweise jeweils direkt bei der Aktion; andere Exportformate erhalten.
 - Dateinamendialog: Sichern/Exportieren unten, Abbrechen oben. CSV-Import: vollständige Inhaltsüberschrift Krafttrainings aus einer CSV-Datei importieren, kurzer Navigationstitel und feste Importieren-Aktion unten; Abbrechen statt Abbrechen / Cancel. Gültigkeitsprüfung bleibt unverändert, identische Wiederimporte weiterhin gesperrt.
 - Punkt 7 geprüft: keine öffentliche API für eine vorgegebene Listenansicht in Apples iOS-Dateiauswahl; Systemdialog beibehalten, Liste kann dort vom Nutzer gewählt werden. Automatisches Schließen nach Erfolg (t54) bleibt separat offen.

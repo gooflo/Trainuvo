@@ -2,6 +2,8 @@
 
 ## 0.21.0 – Trainingsverlauf verschieben und zoomen
 
+- Nachbesserung nach Testbefund: Import-Layouttest sucht den Einstieg bei sehr großer Schrift durch begrenztes Scrollen mit Warteprüfung nach jedem Schritt, auch nach Abbrechen. Kein vorzeitiger Existenz-Assert vor dem Scrollen. Florian bestätigt, dass der Button manuell vorhanden war. Vereinbart ohne Versionswechsel; erneuter Xcode-Testlauf ausstehend.
+
 - Horizontales Wischen navigiert durch die gesamte Trainingshistorie. Zwei-Finger-Zoom verändert den zeitlichen Ausschnitt um seine Mitte; mindestens sieben Tage, höchstens die gesamte Achse bis heute. Der tatsächliche Datumsbereich bleibt sichtbar.
 - Zeitraummenü setzt auf die jüngsten 1/3/6 Monate, ein Jahr oder Alles zurück. Tagesdetails und VoiceOver berücksichtigen sichtbare Trainings; automatische Gewichtsskala beim Navigieren stabil. Überschrift Trainingsverlauf und entfernter Erklärungstext aus 0.20.2 bleiben erhalten.
 - Zeitfenster-/Zoomlogik und synthetische Tests ergänzt. Statische Prüfung durchgeführt; Xcode-Build, automatisierte Tests und Gesten-/Scrollprüfung auf iPhone/iPad ausstehend. Keine Modell-/CloudKit-Änderung.

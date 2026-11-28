@@ -31,9 +31,10 @@ final class TrainingImportLayoutUITests: XCTestCase {
         settings.tap()
 
         let entry = app.buttons["trainingCSVImportEntry"]
-        XCTAssertTrue(entry.waitForExistence(timeout: 5))
-        for _ in 0..<6 where !entry.isHittable { app.swipeUp() }
-        XCTAssertTrue(entry.isHittable)
+        guard revealImportEntry(entry, in: app) else {
+            XCTFail("CSV-Import-Einstieg nach sechs Scrollversuchen nicht erreichbar.")
+            return
+        }
 
         // No file selection or data changes: test both the first and repeated presentation.
         for _ in 0..<2 {
@@ -53,7 +54,25 @@ final class TrainingImportLayoutUITests: XCTestCase {
             let cancel = app.buttons["trainingCSVImportCancel"]
             XCTAssertTrue(cancel.isHittable)
             cancel.tap()
-            XCTAssertTrue(entry.waitForExistence(timeout: 5))
+            guard revealImportEntry(entry, in: app) else {
+                XCTFail("CSV-Import-Einstieg nach Abbrechen nicht erneut erreichbar.")
+                return
+            }
         }
+    }
+
+    @MainActor
+    private func revealImportEntry(_ entry: XCUIElement, in app: XCUIApplication) -> Bool {
+        // Form rows can be absent from the accessibility tree until scrolled into view.
+        // Wait for transitions after each swipe, without requiring existence beforehand.
+        for attempt in 0...6 {
+            let reachable = XCTNSPredicateExpectation(
+                predicate: NSPredicate { _, _ in entry.exists && entry.isHittable },
+                object: entry
+            )
+            if XCTWaiter.wait(for: [reachable], timeout: 1) == .completed { return true }
+            if attempt < 6 { app.swipeUp() }
+        }
+        return false
     }
 }
