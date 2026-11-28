@@ -59,6 +59,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Done
 
+### t55 – Import-/Exportbeschriftungen und sichtbare Aktionen (0.20.1; Validierung ausstehend)
+
+- Krafttrainings exportieren (CSV), Krafttrainings importieren (CSV) und Krafttrainings (CSV) als gewünschte Beschriftungen in Einstellungen/Übungsmenü/Formatwahl. Export- und Importhinweise jeweils direkt bei der Aktion; andere Exportformate erhalten.
+- Dateinamendialog: Sichern/Exportieren unten, Abbrechen oben. CSV-Import: vollständige Inhaltsüberschrift Krafttrainings aus einer CSV-Datei importieren, kurzer Navigationstitel und feste Importieren-Aktion unten; Abbrechen statt Abbrechen / Cancel. Gültigkeitsprüfung bleibt unverändert, identische Wiederimporte weiterhin gesperrt.
+- Punkt 7 geprüft: keine öffentliche API für eine vorgegebene Listenansicht in Apples iOS-Dateiauswahl; Systemdialog beibehalten, Liste kann dort vom Nutzer gewählt werden. Automatisches Schließen nach Erfolg (t54) bleibt separat offen.
+- Status: Validierung ausstehend. UI-Tests für normale/sehr große Schrift, sichtbare Importaktion nach Scrollen, Abbrechen und erneutes Öffnen ergänzt. Xcode ⌘ B/⌘ U, iPhone/iPad inklusive großer Schrift und Tastatur sowie Datei speichern/Import bestätigen/abbrechen prüfen.
+- Build 14 laut Florian bereits erfolgreich hochgeladen; nächste Zuordnung intern 0.20.1 / extern 1.0.0 (15), noch kein Upload bestätigt.
+
 ### t51 – Trainingsdaten visualisieren (0.20.0; Validierung ausstehend)
 
 - Bestätigter Umfang umgesetzt: Gewichtsdiagramm oberhalb des Verlaufs je Kraftübung, blaue Linie, höchstes Arbeitsgewicht je Tag, aktuelle Ziellinie gestrichelt. 1/3/6 Monate, 1 Jahr oder Alles bis heute; Standard 6 Monate.

@@ -49,13 +49,20 @@ struct TrainingExportFileNameView: View {
             }
             .navigationTitle("Datei exportieren")
             .navigationBarTitleDisplayMode(.inline)
+            .safeAreaInset(edge: .bottom) {
+                Button(action: shareFile) {
+                    Text("Sichern/Exportieren")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(!validName)
+                .padding()
+                .background(.bar)
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Abbrechen / Cancel", role: .cancel) { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Teilen", action: shareFile)
-                        .disabled(!validName)
+                    Button("Abbrechen", role: .cancel) { dismiss() }
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()

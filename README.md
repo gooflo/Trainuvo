@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.20.0 – Vorabversion**
+**Interner Entwicklungsstand: 0.20.1 – Vorabversion**
 
 ## Übungstypen
 
@@ -48,7 +48,7 @@ Seit 0.16.0 trennt die Startseite „Trainings“ durch horizontale Linien von d
 
 Bei Krafttraining und Satzübungen kannst du in der Trainingserfassung einzelne Sätze direkt in der Zeile abhaken: 1×5 zeigt ein Kästchen, 3×5 drei und 5×5 oder 5×3 fünf. Erneutes Antippen entfernt das Häkchen. Speichern übernimmt den Status, Abbrechen verwirft Änderungen. Neue Trainings starten leer; alte Trainings werden nicht automatisch abgehakt. Bei mehr als fünf Sätzen seitlich durch die Kästchen scrollen. Freitext ohne eindeutige Sätze×Wiederholungen und Andere zeigen keine Checkboxen. Der Abhakstatus ändert keine Gewichte oder Fortschrittsberechnungen.
 
-Die Hilfe unter **?** zeigt externe Version, Buildnummer und interne Version als eine dezente Textzeile in einem eigenen Abschnitt: **Version 1.0.0 (14), v0.20.0**.
+Die Hilfe unter **?** zeigt externe Version, Buildnummer und interne Version als eine dezente Textzeile in einem eigenen Abschnitt: **Version 1.0.0 (15), v0.20.1**.
 
 Nach „Text kopieren“ bestätigt die App „Text in die Zwischenablage kopiert“.
 
@@ -119,7 +119,7 @@ Gleichnamige Übungen werden wiederverwendet. Vorhandene Ziele und vorhandene St
 
 ## Export
 
-Unter **Einstellungen → Trainings exportieren** den Export öffnen. Die Auswahl „Monat“ mit Monat/Jahr oder „Von–Bis“ entspricht Cashuvo. Beide Randtage sind vollständig enthalten. Ohne passende Einträge bzw. bei ungültigem Zeitraum sind Exporte deaktiviert.
+Unter **Einstellungen → Krafttrainings exportieren (CSV)** den Export öffnen. Die Auswahl „Monat“ mit Monat/Jahr oder „Von–Bis“ entspricht Cashuvo. Beide Randtage sind vollständig enthalten. Ohne passende Einträge bzw. bei ungültigem Zeitraum sind Exporte deaktiviert.
 
 „Text kopieren“ überträgt die Vorschau direkt für OneNote. Ein Absatz pro Trainingstag, neueste Tage zuerst, Übungen in der gespeicherten Reihenfolge. Krafttraining und Satzübung zeigen nur die Arbeitsgruppe; Andere zeigt alle Einheiten mit „links / rechts“, mehrere Einheiten mit Semikolon. Bewertungen stehen als Zeichen davor. Zeilenumbrüche innerhalb freier Angaben werden für diesen kompakten Export zu Leerzeichen. Mehrere Einträge derselben Übung bleiben erhalten.
 
@@ -145,7 +145,7 @@ Der nach Tagen gruppierte Verlauf auf der Startseite trägt die Überschrift „
 
 Vor dem Teilen von Textdatei, Excel und JSON erscheint die Dateinamen-Eingabe analog Cashuvo. Standard ist Trainuvo_Export.txt, Trainuvo_Export.xlsx bzw. Trainuvo_Export.json. Der Name ist frei änderbar; die feste Dateiendung steht rechts daneben und wird automatisch ergänzt. Eine bereits eingegebene passende Endung wird nicht doppelt angehängt. Abbrechen verwirft den Dialog. Leere Namen, Pfadtrenner, Doppelpunkte und Steuerzeichen sind nicht erlaubt. Text kopieren benötigt keinen Dateinamen.
 
-Nächster Upload vorbereitet: extern **1.0.0 (14)**, intern **0.20.0**. Zuletzt abgeschlossene Uploadrunde laut Florian: **1.0.0 (13)**, intern **0.17.0**, Tag `v0.17.0-build13`. Externe und interne Versionen werden dreiteilig geführt. Vorheriger Upload: **1.0 (12)**, Tag `v0.17.0-build12`. Die zweistellige Versionierung wurde auf Florians Wunsch zurückgenommen; bestehende Builds und Tags bleiben erhalten. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
+Nächster Upload vorbereitet: extern **1.0.0 (15)**, intern **0.20.1**. Florian hat den erfolgreichen Upload von **1.0.0 (14)**, intern **0.20.0**, bestätigt; zunächst nur eigener iPhone-Test vorgesehen. Verfügbarkeit für weitere Tester und eine öffentliche App-Store-Veröffentlichung sind nicht bestätigt. Vor Build 14 war **1.0.0 (13)** / intern **0.17.0**, Tag `v0.17.0-build13`, bestätigt. Externe Version unverändert, Build 15 vor Upload auf Verfügbarkeit prüfen. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
 
 
 ## iCloud ab 0.13.0
@@ -189,9 +189,9 @@ Wenn du ausgeblendete Übungen über das Stift-Menü anzeigst, tragen nur diese 
 
 ## CSV-Import und -Export ab 0.19.0
 
-**Gesamtexport:** Einstellungen → Trainings exportieren → Zeitraum wählen → CSV (Krafttraining). **Einzelexport:** Kraftübung → … → Trainings exportieren → Zeitraum → CSV (Krafttraining). Standardname Trainuvo_Export.csv, vor dem Teilen änderbar. Andere Exportformate bleiben verfügbar. CSV enthält ausschließlich Krafttraining, auch bei ausgeblendeten Übungen; neueste Tage zuerst, Übungsreihenfolge wie auf der Startseite. Alle Satzgruppen einschließlich 0 kg werden ausgegeben.
+**Gesamtexport:** Einstellungen → Krafttrainings exportieren (CSV) → Zeitraum wählen → Krafttrainings (CSV). **Einzelexport:** Kraftübung → … → Krafttrainings exportieren (CSV) → Zeitraum → Krafttrainings (CSV). Standardname Trainuvo_Export.csv, vor dem Teilen änderbar. Andere Exportformate bleiben verfügbar. CSV enthält ausschließlich Krafttraining, auch bei ausgeblendeten Übungen; neueste Tage zuerst, Übungsreihenfolge wie auf der Startseite. Alle Satzgruppen einschließlich 0 kg werden ausgegeben.
 
-**Gesamtimport:** Einstellungen → Trainings aus CSV importieren. **Einzelimport:** Kraftübung → … → Trainings importieren. Gemeinsames Format, eine Zeile pro Satzgruppe:
+**Gesamtimport:** Einstellungen → Krafttrainings importieren (CSV). **Einzelimport:** Kraftübung → … → Krafttrainings importieren (CSV). Gemeinsames Format, eine Zeile pro Satzgruppe:
 
 ```csv
 Training-ID;Übung;Datum;Satzgruppe;Sätze;Gewicht;Arbeitsgruppe;Bewertung
@@ -206,8 +206,14 @@ Zusammengehörige Gruppen haben dieselbe Training-ID, denselben Übungsnamen, Ta
 
 Die Vorschau zeigt komplette Trainings. Eindeutige bestehende Kraftübungen werden nach Namen vorbelegt; bei mehreren gleichnamigen Übungen selbst auswählen. **Neue Kraftübung anlegen** muss ausdrücklich gewählt werden; neue Übungen erhalten weder Ziel noch Vorlage. Das alte Vier-Spalten-Format Datum;Sätze;Gewicht;Bewertung bleibt importierbar: jede Zeile ist eine Arbeitsgruppe, bei Gesamtimport Übung selbst zuordnen. Beim Einzelimport wird der Name in der Datei geprüft; abweichenden Namen ausdrücklich bestätigen. Mehrübungsdateien bitte über Einstellungen importieren.
 
-Duplikate werden anhand des vollständigen Trainings mit allen Gruppen, Reihenfolge, Arbeitsgruppe, Tag und Bewertung geprüft. Gleiche exportierte UUID plus gleiche Werte → überspringen. Gleiche UUID mit abweichenden Werten → Konflikt, niemals überschreiben. Unterschiedliche UUIDs können echte zusätzliche Trainings darstellen; am gleichen Tag sind sie zunächst abgewählt. Ohne UUID werden identische Inhalte ebenfalls übersprungen. Abweichende oder weitere Trainings nur ausdrücklich zusätzlich auswählen. Bei einer bestätigten ID-Kollision erhält das zusätzliche Training eine neue UUID. Vor dem atomaren Speichern wird mit dem aktuellen Datenbestand erneut geprüft. Dateifehler sperren den gesamten Import. Abbrechen / Cancel speichert nichts.
+Duplikate werden anhand des vollständigen Trainings mit allen Gruppen, Reihenfolge, Arbeitsgruppe, Tag und Bewertung geprüft. Gleiche exportierte UUID plus gleiche Werte → überspringen. Gleiche UUID mit abweichenden Werten → Konflikt, niemals überschreiben. Unterschiedliche UUIDs können echte zusätzliche Trainings darstellen; am gleichen Tag sind sie zunächst abgewählt. Ohne UUID werden identische Inhalte ebenfalls übersprungen. Abweichende oder weitere Trainings nur ausdrücklich zusätzlich auswählen. Bei einer bestätigten ID-Kollision erhält das zusätzliche Training eine neue UUID. Vor dem atomaren Speichern wird mit dem aktuellen Datenbestand erneut geprüft. Dateifehler sperren den gesamten Import. Abbrechen speichert nichts.
 
 CSV ist ein Trainingsaustauschformat: Ziele, Vorlagen, Tagesnotizen, Satzhäkchen und Uhrzeiten sind nicht enthalten; keine vollständige Wiederherstellung des JSON-Exports. Datum bleibt erhalten, Uhrzeit wird beim Import lokal auf 12 Uhr gesetzt. Bestehende Daten werden nicht überschrieben. Kein neues Datenmodell/CloudKit-Schema.
 
 [Examples/Trainuvo_Krafttraining.csv](Examples/Trainuvo_Krafttraining.csv) enthält ausschließlich fiktive Daten für zwei Testübungen mit Aufwärmgruppen. Die ältere [Trainuvo_Import_Beispiel.csv](Examples/Trainuvo_Import_Beispiel.csv) demonstriert weiter das einfache Format. Die Konvertierung persönlicher OneNote-Daten ist nicht Teil der App. Gewichtsdiagramme sind seit 0.20.0 verfügbar.
+
+## Import-/Exportbedienung seit 0.20.1
+
+Die Einstellungen zeigen Krafttrainings exportieren (CSV) und Krafttrainings importieren (CSV), jeweils mit dem zugehörigen Hinweis direkt unter der Aktion. Text, Excel und JSON bleiben in der Exportansicht verfügbar; die CSV-Aktion heißt Krafttrainings (CSV).
+
+Der Dateinamendialog bietet unten Sichern/Exportieren und oben Abbrechen. Danach öffnet sich wie bisher das iOS-Systemmenü mit In Dateien sichern. Im CSV-Import steht die vollständige Überschrift im Inhalt, die Navigation ist kurz als CSV-Import beschriftet. Importieren bleibt unten sichtbar, auch bei großer Schrift; ohne auswählbare neue Trainings bleibt es deaktiviert. Die Listenansicht des Dateidialogs lässt sich auf iOS nicht durch die App erzwingen; dort über das Darstellungsmenü selbst Liste wählen. Das Schließen nach erfolgreichem Import (t54) ist weiterhin separat offen.

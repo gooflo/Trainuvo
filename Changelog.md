@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.20.1 – Import und Export klarer beschriften
+
+- Einstellungen und Kraftübungsmenü: Krafttrainings exportieren (CSV) / Krafttrainings importieren (CSV); CSV-Formataktion Krafttrainings (CSV). Separate Hinweise direkt unter Export und Import; bestehende Text-/Excel-/JSON-Exporte erhalten.
+- Dateinamendialog mit sichtbarem Sichern/Exportieren am unteren Rand und kurzem Abbrechen. Bestehendes iOS-Systemmenü mit In Dateien sichern unverändert.
+- Import mit vollständiger Inhaltsüberschrift, kurzem Navigationstitel CSV-Import und dauerhaft sichtbarem Importieren am unteren Rand. Verhindert das Ausweichen der primären Aktion ins Toolbar-Überlaufmenü. Ohne gültige Auswahl weiterhin deaktiviert.
+- Apple bietet im iOS-System-Dateidialog keine öffentliche Vorgabe für Listen-/Symbolansicht; vorhandenen Systemdialog beibehalten. t54 (nach Erfolg schließen) weiterhin offen.
+- UI-Tests für sichtbare Importaktion, Scrollen, Abbrechen und erneutes Öffnen bei normaler und sehr großer Schrift ergänzt. Statische Prüfung erfolgt; Xcode-Build/Tests und iPhone-/iPad-Sichtprüfung ausstehend.
+- Intern 0.20.1 / extern 1.0.0 (15) vorbereitet. Erfolgreicher Upload von 1.0.0 (14), intern 0.20.0, durch Florian bestätigt. Kein Modell-/CloudKit-Schemawechsel; Freigabe für weitere Tester oder öffentliche Veröffentlichung nicht bestätigt.
+
 ## 0.20.0 – Gewichtsverlauf je Kraftübung
 
 - t51: Blaues Liniendiagramm oberhalb des Trainingsverlaufs mit dem höchsten Arbeitsgewicht je lokalem Kalendertag. Alle zugehörigen Trainings bleiben in den Tagesdetails mit Arbeits-Satzvorgabe und Bewertung sichtbar. Aufwärmgruppen werden nicht ausgewertet.

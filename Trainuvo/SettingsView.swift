@@ -23,12 +23,17 @@ struct SettingsView: View {
                         .accessibilityHidden(true)
                 }
                 Section {
-                    Button("Trainings exportieren", systemImage: "square.and.arrow.up") { exportingTrainings = true }
-                    Button("Trainings aus CSV importieren", systemImage: "square.and.arrow.down") { importingTrainings = true }
+                    Button("Krafttrainings exportieren (CSV)", systemImage: "square.and.arrow.up") { exportingTrainings = true }
                 } header: {
                     Text("Import und Export")
                 } footer: {
-                    Text("Trainings als Text, Excel, CSV oder JSON exportieren. Der CSV-Import übernimmt mehrere Kraftübungen mit allen Satzgruppen; die Zuordnung und neue Übungen bestätigst du in der Vorschau.")
+                    Text("Krafttrainings mit allen Satzgruppen als CSV exportieren. In der Exportansicht stehen außerdem Text, Excel und JSON zur Verfügung.")
+                }
+                Section {
+                    Button("Krafttrainings importieren (CSV)", systemImage: "square.and.arrow.down") { importingTrainings = true }
+                        .accessibilityIdentifier("trainingCSVImportEntry")
+                } footer: {
+                    Text("Krafttrainings aus einer CSV-Datei mit allen Satzgruppen importieren. Prüfe die Übungszuordnung und wähle neue Übungen in der Vorschau ausdrücklich aus.")
                 }
                 Section {
                     Button("Beispieldaten anlegen", systemImage: "dumbbell") { createExamples() }

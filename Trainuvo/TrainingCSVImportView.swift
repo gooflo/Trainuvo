@@ -33,8 +33,11 @@ struct TrainingCSVImportView: View {
         NavigationStack {
             List {
                 Section {
+                    Text("Krafttrainings aus einer CSV-Datei importieren")
+                        .font(.title3.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
                     if let exercise { LabeledContent("Zielübung", value: exercise.name) }
-                    else { Text("Kraftübungen aus einer gemeinsamen CSV importieren.") }
                     Button("CSV-Datei auswählen", systemImage: "doc.badge.plus") { choosingFile = true }.disabled(summary != nil)
                     if !fileName.isEmpty { Text(fileName).font(.caption).foregroundStyle(.secondary) }
                     Text("Vorhandene Trainings, Ziele und Vorlagen werden nicht überschrieben.").font(.caption)
@@ -69,17 +72,33 @@ struct TrainingCSVImportView: View {
                     }
                 }
             }
-            .navigationTitle("Trainings importieren")
+            .navigationTitle("CSV-Import")
             .navigationBarTitleDisplayMode(.inline)
+            .safeAreaInset(edge: .bottom) {
+                if summary == nil {
+                    Button {
+                        showingConfirmation = true
+                    } label: {
+                        Text("Importieren")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .disabled(!canImport)
+                    .accessibilityIdentifier("trainingCSVImportAction")
+                    .padding()
+                    .background(.bar)
+                }
+            }
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(summary == nil ? "Abbrechen / Cancel" : "Schließen") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    if summary == nil { Button("Importieren") { showingConfirmation = true }.disabled(!canImport) }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(summary == nil ? "Abbrechen" : "Schließen") { dismiss() }
+                        .accessibilityIdentifier("trainingCSVImportCancel")
                 }
             }
             .fileImporter(isPresented: $choosingFile, allowedContentTypes: [.commaSeparatedText, .plainText]) { load($0) }
             .alert("Trainings importieren?", isPresented: $showingConfirmation) {
-                Button("Abbrechen / Cancel", role: .cancel) {}
+                Button("Abbrechen", role: .cancel) {}
                 Button("Importieren") { save() }
             } message: {
                 Text("\(selected.count) ausgewählte Trainings mit allen Satzgruppen hinzufügen? Ausdrücklich ausgewählte neue Übungen werden dabei angelegt. Vorhandene Daten werden nicht überschrieben.")

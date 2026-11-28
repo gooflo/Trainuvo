@@ -71,7 +71,7 @@ struct TrainingExportView: View {
                     }
                     Button("Textdatei", systemImage: "doc.text") { export("txt") }
                     Button("Excel", systemImage: "tablecells") { export("xlsx") }
-                    Button("CSV (Krafttraining)", systemImage: "tablecells") { export("csv") }
+                    Button("Krafttrainings (CSV)", systemImage: "tablecells") { export("csv") }
                         .disabled(!selected.contains { $0.activityType == .strength })
                     Button("JSON", systemImage: "curlybraces") { export("json") }
                 } header: {

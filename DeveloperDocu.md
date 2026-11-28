@@ -1,6 +1,6 @@
 # Trainuvo – Entwicklerdokumentation
 
-Interne Version **0.20.0**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+Interne Version **0.20.1**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
 
 ## Einrichtung und Build
 
@@ -24,7 +24,7 @@ Das vorhandene Projekt nutzt das Xcode-27.2-Format `project.xcproj` und Ordner m
 | TrainingEditors.swift | Eingabeentwürfe, Validierung und explizites Speichern |
 | Item.swift / TrainingDayNote.swift | Verweise auf die in TrainingModels.swift versionierten Modelle |
 
-Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.20.0) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (14), v0.20.0. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (14) geplant; Buildnummer vor Upload prüfen.
+Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.20.1) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (15), v0.20.1. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (15) geplant; Florian bestätigt den Upload von 1.0.0 (14), intern 0.20.0. Buildnummer vor Upload prüfen.
 
 ## Übungstypen und Einheiten in 0.9.0
 
@@ -670,3 +670,17 @@ Stand 28.11.2026: Florian hat das Kopieren einer CSV vom Mac per Finder in die a
 5. Für Exporte direkt Auf meinem iPhone als Speicherort wählen und die Datei über denselben Finder-Ordner auf den Mac kopieren. Die Export-/Roundtrip-Abnahme bleibt Teil von t50 und wurde durch den erfolgreichen Dateitransfer noch nicht bestätigt.
 
 Die Pfade enthalten gerätespezifische UUIDs: bei anderem Simulator oder zurückgesetztem Gerät erneut ermitteln, keine feste UUID als allgemeine Anleitung speichern. Der direkte get_app_container-Aufruf mit der Gruppenkennung als letztem Argument gab auf Florians System nur die Usage aus; stattdessen die Ausgabe von groups verwenden. Finder-Kopieren ist hier nachweislich möglich, rsync ist nur eine Alternative bei Kopierproblemen. Beide App-Info-Schlüssel UIFileSharingEnabled und LSSupportsOpeningDocumentsInPlace sind für diesen direkten Zugriff auf die allgemeine Dateien-Ablage nicht erforderlich; sie betreffen die Freigabe des App-Documents-Ordners.
+
+## Import-/Exportbedienung – 0.20.1 (t55)
+
+SettingsView trennt Export und Import in eigene Sections mit jeweils direkt zugeordnetem Footer. Einstiege und Kraftübungsmenü heißen Krafttrainings exportieren (CSV) und Krafttrainings importieren (CSV). Die bestehende Exportansicht mit Zeitraumwahl und Text, Excel, JSON bleibt erhalten; die CSV-Aktion heißt Krafttrainings (CSV). CSV-Dateiformat, Parser, UUID-/Duplikatprüfung, Namenszuordnung, Persistenz und V4-Modell bleiben unverändert.
+
+TrainingExportFileNameView zeigt Sichern/Exportieren als volle Schaltfläche in safeAreaInset(edge: .bottom). Sie verwendet dieselbe validierte Dateinamenkopie und UIActivityViewController-Strecke wie zuvor. Abbrechen oben verwirft weiterhin den Dialog, Tastatur-Fertig bleibt erhalten. Sichern ist die anschließende iOS-Systemaktion; das eigene Exportlabel ändert den Systemdialog nicht.
+
+TrainingCSVImportView: Überschrift Krafttrainings aus einer CSV-Datei importieren als mehrzeiliger Text mit Header-Trait im Listeninhalt, kurzer Navigationstitel CSV-Import. Importieren steht in einem unteren safeAreaInset außerhalb der Toolbar und bleibt beim Scrollen sichtbar. canImport und Save/Bestätigungsablauf unverändert; ohne gültige ausgewählte neue Trainings disabled. Abbrechen oben und in der Bestätigung jetzt ohne angehängtes Cancel. Die Erfolgszusammenfassung/Fertig-Strecke bleibt bestehen; automatisches Schließen t54 ist nicht Teil dieser Änderung.
+
+Listenansicht des iOS-Dateidialogs: UIDocumentPickerViewController und SwiftUI FileDialogBrowserOptions bieten keine öffentliche Option zum Erzwingen von Liste statt Symbolen. Kein Zugriff auf private Views oder Einstellungen. Nutzer kann im Systemdialog über dessen Darstellungsmenü Liste wählen; ein dauerhaftes Merken durch alle iOS-Versionen wird nicht versprochen. Referenzen: https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller und https://developer.apple.com/documentation/swiftui/filedialogbrowseroptions .
+
+Zwei Tests in TrainuvoUITests/TrainingImportLayoutUITests.swift öffnen den Import aus den Einstellungen bei normaler und sehr großer Schrift (Accessibility XXXL), prüfen den sichtbaren unteren Aktionsbereich vor/nach Scrollen, deaktivierten Save ohne Dateiauswahl, Abbrechen und erneutes Öffnen. Keine Trainingsdaten werden angelegt/geändert/gelöscht. Test auf kleinem iPhone und iPad ausführen. Zusätzlich manuell: gültige CSV auswählen (Importieren aktiv), identischen Export wählen (deaktiviert), Bestätigung abbrechen, Dateinamendialog mit Tastatur, leeren/ungültigen Namen und Sichern/Exportieren testen. Diese Umgebung enthält weder Swift noch Apple-SDK/Xcode; Typprüfung, UI-Tests und Geräteabnahme stehen aus.
+
+Florian bestätigt den erfolgreichen Upload von Build 14. Neue interne Patchversion 0.20.1 mit extern 1.0.0 (15) vorbereitet; vor Upload freie Buildnummer prüfen. Upload/weitere Tester/App Store nicht eigenständig freigeben. Keine Schemaänderung und kein Production-Deployment nötig.
