@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.19.2 – Vorabversion**
+**Interner Entwicklungsstand: 0.20.0 – Vorabversion**
 
 ## Übungstypen
 
@@ -21,6 +21,8 @@ Bei Andere lassen sich pro Trainingseinheit zwei freie Angaben speichern. Mindes
 Jeder Eintrag speichert seinen Typ. Beim Wechsel des Übungstyps bleiben bestehende Trainings in ihrer ursprünglichen Form bearbeitbar. Vorlagen werden je Typ erhalten. Frühere Typen Ergometer, Schwimmen und Joggen erscheinen als **Andere**, einschließlich ihrer bisherigen Texte und Vorlagen. Es werden dabei keine gespeicherten Trainings gelöscht.
 
 ## Funktionen
+
+- Gewichtsdiagramm in der Kraftübungsansicht: höchstes Arbeitsgewicht je lokalem Kalendertag, Zeitraum 1/3/6 Monate, 1 Jahr oder Alles (Standard 6 Monate), Zielgewicht als gestrichelte Linie. Antippen zeigt alle Trainings des Tages mit Satzvorgabe und Bewertung.
 
 - Übungen mit optionalem Zielgewicht und geordneten Standardsatzgruppen anlegen, bearbeiten und löschen.
 - Zielkarten auf der Startseite in einer selbst festgelegten Reihenfolge anzeigen.
@@ -46,7 +48,7 @@ Seit 0.16.0 trennt die Startseite „Trainings“ durch horizontale Linien von d
 
 Bei Krafttraining und Satzübungen kannst du in der Trainingserfassung einzelne Sätze direkt in der Zeile abhaken: 1×5 zeigt ein Kästchen, 3×5 drei und 5×5 oder 5×3 fünf. Erneutes Antippen entfernt das Häkchen. Speichern übernimmt den Status, Abbrechen verwirft Änderungen. Neue Trainings starten leer; alte Trainings werden nicht automatisch abgehakt. Bei mehr als fünf Sätzen seitlich durch die Kästchen scrollen. Freitext ohne eindeutige Sätze×Wiederholungen und Andere zeigen keine Checkboxen. Der Abhakstatus ändert keine Gewichte oder Fortschrittsberechnungen.
 
-Die Hilfe unter **?** zeigt externe Version, Buildnummer und interne Version als eine dezente Textzeile in einem eigenen Abschnitt: **Version 1.0.0 (14), v0.19.2**.
+Die Hilfe unter **?** zeigt externe Version, Buildnummer und interne Version als eine dezente Textzeile in einem eigenen Abschnitt: **Version 1.0.0 (14), v0.20.0**.
 
 Nach „Text kopieren“ bestätigt die App „Text in die Zwischenablage kopiert“.
 
@@ -143,7 +145,7 @@ Der nach Tagen gruppierte Verlauf auf der Startseite trägt die Überschrift „
 
 Vor dem Teilen von Textdatei, Excel und JSON erscheint die Dateinamen-Eingabe analog Cashuvo. Standard ist Trainuvo_Export.txt, Trainuvo_Export.xlsx bzw. Trainuvo_Export.json. Der Name ist frei änderbar; die feste Dateiendung steht rechts daneben und wird automatisch ergänzt. Eine bereits eingegebene passende Endung wird nicht doppelt angehängt. Abbrechen verwirft den Dialog. Leere Namen, Pfadtrenner, Doppelpunkte und Steuerzeichen sind nicht erlaubt. Text kopieren benötigt keinen Dateinamen.
 
-Nächster Upload vorbereitet: extern **1.0.0 (14)**, intern **0.19.2**. Zuletzt abgeschlossene Uploadrunde laut Florian: **1.0.0 (13)**, intern **0.17.0**, Tag `v0.17.0-build13`. Externe und interne Versionen werden dreiteilig geführt. Vorheriger Upload: **1.0 (12)**, Tag `v0.17.0-build12`. Die zweistellige Versionierung wurde auf Florians Wunsch zurückgenommen; bestehende Builds und Tags bleiben erhalten. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
+Nächster Upload vorbereitet: extern **1.0.0 (14)**, intern **0.20.0**. Zuletzt abgeschlossene Uploadrunde laut Florian: **1.0.0 (13)**, intern **0.17.0**, Tag `v0.17.0-build13`. Externe und interne Versionen werden dreiteilig geführt. Vorheriger Upload: **1.0 (12)**, Tag `v0.17.0-build12`. Die zweistellige Versionierung wurde auf Florians Wunsch zurückgenommen; bestehende Builds und Tags bleiben erhalten. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
 
 
 ## iCloud ab 0.13.0
@@ -208,4 +210,4 @@ Duplikate werden anhand des vollständigen Trainings mit allen Gruppen, Reihenfo
 
 CSV ist ein Trainingsaustauschformat: Ziele, Vorlagen, Tagesnotizen, Satzhäkchen und Uhrzeiten sind nicht enthalten; keine vollständige Wiederherstellung des JSON-Exports. Datum bleibt erhalten, Uhrzeit wird beim Import lokal auf 12 Uhr gesetzt. Bestehende Daten werden nicht überschrieben. Kein neues Datenmodell/CloudKit-Schema.
 
-[Examples/Trainuvo_Krafttraining.csv](Examples/Trainuvo_Krafttraining.csv) enthält ausschließlich fiktive Daten für zwei Testübungen mit Aufwärmgruppen. Die ältere [Trainuvo_Import_Beispiel.csv](Examples/Trainuvo_Import_Beispiel.csv) demonstriert weiter das einfache Format. Diagramme und die Konvertierung persönlicher OneNote-Daten sind nicht Bestandteil dieser Runde.
+[Examples/Trainuvo_Krafttraining.csv](Examples/Trainuvo_Krafttraining.csv) enthält ausschließlich fiktive Daten für zwei Testübungen mit Aufwärmgruppen. Die ältere [Trainuvo_Import_Beispiel.csv](Examples/Trainuvo_Import_Beispiel.csv) demonstriert weiter das einfache Format. Die Konvertierung persönlicher OneNote-Daten ist nicht Teil der App. Gewichtsdiagramme sind seit 0.20.0 verfügbar.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.0 – Gewichtsverlauf je Kraftübung
+
+- t51: Blaues Liniendiagramm oberhalb des Trainingsverlaufs mit dem höchsten Arbeitsgewicht je lokalem Kalendertag. Alle zugehörigen Trainings bleiben in den Tagesdetails mit Arbeits-Satzvorgabe und Bewertung sichtbar. Aufwärmgruppen werden nicht ausgewertet.
+- Zeitraumwahl 1/3/6 Monate, 1 Jahr oder Alles bis heute, Standard 6 Monate. Aktuelles Zielgewicht als gestrichelte Linie, leere Zeiträume und einzelne Punkte berücksichtigt. Antippen und VoiceOver-Anpassung wählen einen Trainingstag. Satzübungen und Andere erhalten kein kg-Diagramm.
+- Berechnungstests für Tagesmaximum, Detail-/Datenerhalt, Kalendergrenzen, lokalen Tag bei Sommerzeit, Typwechsel, ungültige Gruppen und Punktauswahl ergänzt. Xcode-Build/Tests und iPhone-/iPad-Sichtprüfung ausstehend; kein Apple-SDK in dieser Umgebung.
+- Intern 0.20.0 / extern 1.0.0 (14) vorbereitet, Buildnummer unverändert. Letzter bestätigter Upload 1.0.0 (13), intern 0.17.0. Modell V4 unverändert, kein Schema-Deployment erforderlich.
+
 ## 0.19.2 – Buildfehler im Einstellungsabschnitt korrigieren
 
 - Section mit Titel und Footer in SettingsView über explizite content/header/footer-Closures aufbauen. Die Kombination Section("Import und Export") mit zusätzlichem footer verwendet keinen passenden SwiftUI-Initializer und verhinderte den Build.

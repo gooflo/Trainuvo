@@ -1,6 +1,6 @@
 # Trainuvo – Entwicklerdokumentation
 
-Interne Version **0.19.2**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+Interne Version **0.20.0**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
 
 ## Einrichtung und Build
 
@@ -16,6 +16,7 @@ Das vorhandene Projekt nutzt das Xcode-27.2-Format `project.xcproj` und Ordner m
 | TrainingModels.swift | Aktuelles VersionedSchema V4 mit sechs Modellen, aktuelle Typaliase und Berechnungen |
 | TrainuvoSchemaV1.swift / TrainuvoMigrationPlan.swift | Unverändertes ausgeliefertes Modell und V1→V2-Migration |
 | CloudSyncInfoView.swift | Statischer iCloud-Hinweis am Ende der Einstellungen, ohne Accountabfrage |
+| TrainingProgress.swift / TrainingProgressView.swift | Tagesaggregation und interaktiver Gewichtsverlauf ohne Persistenzänderung |
 | ContentView.swift | Startseite, Zielkarten, gruppierte Trainingstage, Übungsdetail und Hilfe |
 | SettingsView.swift | Einstellungsseite, Bestätigung für Alles löschen und Import-Rückmeldung |
 | TrainingDataOperations.swift | Beispieldatenimport und vollständiges Löschen mit gemeinsamem Save/Rollback |
@@ -23,7 +24,7 @@ Das vorhandene Projekt nutzt das Xcode-27.2-Format `project.xcproj` und Ordner m
 | TrainingEditors.swift | Eingabeentwürfe, Validierung und explizites Speichern |
 | Item.swift / TrainingDayNote.swift | Verweise auf die in TrainingModels.swift versionierten Modelle |
 
-Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.19.2) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (14), v0.19.2. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (14) geplant; Buildnummer vor Upload prüfen.
+Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.20.0) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (14), v0.20.0. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (14) geplant; Buildnummer vor Upload prüfen.
 
 ## Übungstypen und Einheiten in 0.9.0
 
@@ -633,3 +634,17 @@ Der Screenshot zeigt Cannot convert value of type String to expected argument ty
 ### Bestätigung der Buildkorrektur – 28.11.2026
 
 Florian bestätigt nach der Korrektur in 0.19.2 „gut, das funktioniert“. Den gemeldeten SettingsView-Buildfehler als behoben dokumentieren. Daraus keine vollständige CSV-/Roundtrip-/Sync-Abnahme und keinen Upload von Build 14 ableiten. Reine Statusdokumentation; intern 0.19.2 / extern 1.0.0 (14) vorbereitet, letzter bestätigter Upload 1.0.0 (13), intern 0.17.0. Öffentlich weiterhin keine Veröffentlichung bestätigt. Versionswerte und Tags unverändert.
+
+## Gewichtsverlauf – 0.20.0 (t51)
+
+ExerciseDetailView zeigt bei aktuellem Typ Krafttraining vor dem Trainingsverlauf eine Section Gewichtsverlauf. TrainingProgressDay wertet ausschließlich gespeicherte Krafttrainingseinträge mit genau einer Arbeitsgruppe und endlichem, nicht negativem kg-Wert aus. Ein früherer Krafttrainingseintrag bleibt bei Typwechsel erhalten; der aktuelle Übungstyp steuert nur die Sichtbarkeit der Diagrammsektion. Keine Änderung am V4-Modell, Store, Exportformat oder CloudKit-Schema.
+
+Zeiträume sind kalenderbasierte 1/3/6 Monate, 1 Jahr und Alles, jeweils einschließlich Starttag und heutigem lokalen Tag; zukünftige Tage bleiben ausgenommen. Standard ist 6 Monate. Gruppierung mit Calendar.startOfDay, aufsteigende lokale Tage, pro Tag Maximum der Arbeitsgewichte. Aufwärmgruppen beeinflussen den Verlauf nicht. Tagesdetails erhalten sämtliche gültigen Krafttrainings mit Satzvorgabe, Arbeitsgewicht und optionaler Bewertung; stabile Sortierung Datum/createdAt/UUID. Es wird kein geschätztes Einwiederholungsmaximum berechnet und keine Vergleichbarkeit unterschiedlicher Satzvorgaben behauptet.
+
+Swift Charts: lineare blaue LineMark und PointMark, aktuelle positive endliche Zielvorgabe als gestrichelte RuleMark. Y-Skala enthält 0 und Zielwert, X-Skala mit Tagesabstand auch bei nur einem Punkt. Tippen im Plot über ChartProxy/SpatialTapGesture wählt den nächsten Trainingstag (bei Gleichstand früherer Tag). Letzter sichtbarer Tag vorausgewählt; Zeitraumwechsel setzt Auswahl zurück. Die Chart-Ansicht ist für VoiceOver anpassbar, Tagesdetails bleiben als Text zugänglich. Die native Liste behält ihre Scrollgesten, da der Plot nur eine Tippgeste verwendet.
+
+Tests in TrainingProgressTests.swift: Maximum trotz höherem Aufwärmgewicht, alle Tagesdetails und Bewertungen, 0 kg, inklusive Kalendergrenzen und vollständiger heutiger Tag, Ausschluss zukünftiger Tage, alle Zeiträume, Monatsende, lokaler Tag über Sommerzeitwechsel, gespeicherter Typ nach Typwechsel, fehlende/doppelte Arbeitsgruppen, NaN/negative Werte, leere/einzelne Punkte und gleiche Auswahldistanzen. Hier kein Swift-/Apple-SDK; Tests und SwiftUI-Typprüfung auf dem Mac mit ⌘ B und ⌘ U ausführen.
+
+Sichtabnahme in Xcode: importierte t50-Daten nutzen, Kraftübung öffnen, Zeiträume bis Alles wechseln, historischen Verlauf und aktuelle Trainings prüfen. Tage mit mehreren Trainings antippen, Tagesmaximum und alle Detailzeilen mit CSV abgleichen. Hohes/niedriges/fehlendes Zielgewicht, leere Zeiträume, eine einzelne Einheit, iPhone/iPad, Hell/Dunkel, große Schrift und VoiceOver-Tageswechsel testen. t50 bleibt als eigene ausstehende Import-/Export-Abnahme erhalten.
+
+Apple-Referenzen: https://developer.apple.com/documentation/charts/chartproxy und https://developer.apple.com/documentation/charts/rulemark .

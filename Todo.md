@@ -13,12 +13,6 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - CSV wieder exportieren und den Roundtrip sowie erneuten Import ohne unbeabsichtigte Duplikate prüfen. Ergebnisse bei t49 dokumentieren.
 - Persönliche Trainingsdateien bleiben außerhalb des Repositorys.
 
-### t51 – Trainingsdaten visualisieren (Prio 3)
-
-- Status: noch zu bearbeiten.
-- Grafische Darstellung der Trainingsdaten und des Fortschritts je Übung vorsehen.
-- Vor der Umsetzung Umfang, Kennzahlen, Zeitraumwahl und Darstellung gemeinsam festlegen.
-
 ### t45 – Öffentliche App-Store-Veröffentlichung (Prio 3)
 
 - Erste öffentliche Veröffentlichung von Trainuvo vorbereiten und gemeinsam durchführen; separat von TestFlight.
@@ -32,6 +26,13 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Auf Wunsch von Florian zurückgestellt. App-Oberfläche, Hilfe und Fehlermeldungen später auf Deutsch und Englisch bereitstellen.
 
 ## Done
+
+### t51 – Trainingsdaten visualisieren (0.20.0; Validierung ausstehend)
+
+- Bestätigter Umfang umgesetzt: Gewichtsdiagramm oberhalb des Verlaufs je Kraftübung, blaue Linie, höchstes Arbeitsgewicht je Tag, aktuelle Ziellinie gestrichelt. 1/3/6 Monate, 1 Jahr oder Alles bis heute; Standard 6 Monate.
+- Antippen zeigt Datum, Arbeitsgewicht, Satzvorgabe und Bewertung aller Trainings des Tages. Mehrere Einträge bleiben getrennt erhalten; keine numerische Auswertung freier Angaben bei Satzübung/Andere.
+- Leerer Zeitraum, einzelner Tag, 0 kg und VoiceOver-Tagesauswahl berücksichtigt. Keine Änderung an Trainingsdaten, Modell V4 oder CloudKit-Schema.
+- Berechnungstests ergänzt. Ausstehend: Xcode ⌘ B/⌘ U, iPhone-/iPad-Sichtprüfung mit t50-Daten, Punktwahl bei mehreren Trainings am Tag, Zielwert ober-/unterhalb des Verlaufs, alle Zeiträume, Hell/Dunkel, große Schrift und VoiceOver. Status: Validierung ausstehend.
 
 ### t49 – Gemeinsamer CSV-Import/-Export mit allen Satzgruppen (0.19.0; Bedienung 0.19.1, Buildkorrektur 0.19.2)
 

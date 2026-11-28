@@ -428,6 +428,11 @@ struct ExerciseDetailView: View {
                 ))
                 Button("Training erfassen", systemImage: "plus.circle.fill") { addingTraining = true }
             }
+            if exercise.activityType == .strength {
+                Section("Gewichtsverlauf") {
+                    TrainingProgressView(exercise: exercise)
+                }
+            }
             Section("Trainingsverlauf") {
                 if exercise.trainingEntries.isEmpty {
                     Text("Erfasse dein erstes Training.").foregroundStyle(.secondary)
@@ -621,6 +626,10 @@ private struct HelpView: View {
                 }
                 Section("Trainings löschen") {
                     Text("Tippe auf der Startseite auf eine Trainingszeile oder öffne im Übungsverlauf einen Eintrag. Unten findest du „Dieses Training löschen“. Bestätige die Löschung. Alternativ kannst du im Trainingsverlauf nach links wischen und „Training löschen“ wählen. Die Übung, ihre Standardsätze und andere Trainings bleiben erhalten, auch beim Löschen des letzten Trainings. Eine Übung löschst du über das separate Menü … und „Übung löschen“.")
+                }
+                Section("Gewichtsverlauf") {
+                    Text("In der Übungsansicht zeigt Krafttraining oberhalb des Verlaufs ein Diagramm des Arbeitsgewichts. Wähle 1 Monat, 3 Monate, 6 Monate, 1 Jahr oder Alles. Voreingestellt sind 6 Monate, jeweils bis heute. Pro Tag zeigt die blaue Linie das höchste Arbeitsgewicht; Aufwärmgruppen werden nicht ausgewertet. Die gestrichelte Linie zeigt das aktuelle Zielgewicht.")
+                    Text("Tippe auf das Diagramm: Unterhalb erscheinen Datum, Satzvorgabe, Arbeitsgewicht und Bewertung aller Trainings des ausgewählten Tages. Verschiedene Satzvorgaben wie 3×3 und 3×5 sind dadurch unterscheidbar. VoiceOver kann die Trainingstage mit der Anpassungsgeste auswählen. Satzübungen und Andere erhalten kein Gewichtsdiagramm. Die Auswertung verändert keine Trainingsdaten.")
                 }
                 Section("Fortschritt und Verlauf") {
                     Text("Auf dem iPhone zeigen Übungskarten kompakt den Namen, beim Krafttraining mit Ziel und Training den Prozentwert und einen schmalen Fortschrittsbalken. Das Plus öffnet weiterhin direkt die Trainingserfassung. Ziel, erreichter Wert und Datum stehen in der Übungsansicht; bei „Erreicht“ stehen die Sätze der Arbeitsgruppe mit Gewicht bzw. bei freien Einheiten beide Angaben. Das Datum des letzten Trainings steht direkt darunter. Auf dem iPad bleiben die zusätzlichen Karteninfos sichtbar. Ein grünes Häkchen markiert erreichte Ziele.")
