@@ -4,6 +4,21 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Open
 
+### t50 – Simulator-Test mit Florians eigenen Trainingsdaten (Prio 1)
+
+- Status: Validierung ausstehend.
+- Die korrigierte Datei `Trainuvo_Import_korrigiert.csv` mit Florians eigenen Trainingsdaten im Simulator importieren; nicht nur Beispieldaten verwenden.
+- Dateiaustausch zwischen Mac und Simulator für Import und Export einrichten und praktisch testen.
+- Importvorschau, Übungszuordnung, Datumsfolge, Satzgruppen einschließlich 0 kg, Arbeitsgruppen und Bewertungen mit der korrigierten Excel abgleichen.
+- CSV wieder exportieren und den Roundtrip sowie erneuten Import ohne unbeabsichtigte Duplikate prüfen. Ergebnisse bei t49 dokumentieren.
+- Persönliche Trainingsdateien bleiben außerhalb des Repositorys.
+
+### t51 – Trainingsdaten visualisieren (Prio 3)
+
+- Status: noch zu bearbeiten.
+- Grafische Darstellung der Trainingsdaten und des Fortschritts je Übung vorsehen.
+- Vor der Umsetzung Umfang, Kennzahlen, Zeitraumwahl und Darstellung gemeinsam festlegen.
+
 ### t45 – Öffentliche App-Store-Veröffentlichung (Prio 3)
 
 - Erste öffentliche Veröffentlichung von Trainuvo vorbereiten und gemeinsam durchführen; separat von TestFlight.
