@@ -4,6 +4,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Open
 
+### t54 – Importdialoge nach erfolgreichem Import schließen (Prio 1)
+
+- Status: noch zu bearbeiten; von Florian am 28.11.2026 gemeldeter Testbefund.
+- Nach dem Importieren bleiben Dialoge geöffnet. Laut Florian trat ein ähnliches Verhalten bereits früher auf.
+- Nach erfolgreich gespeichertem Import das Importfenster und die zugehörigen Bestätigungsdialoge zuverlässig schließen und zur aufrufenden Ansicht zurückkehren. Einmalige verständliche Erfolgsrückmeldung erhalten.
+- Gilt für Gesamtimport aus Einstellungen und Einzelimport aus der Übungsansicht. Fehler lassen den Import zur Korrektur offen; kein Schließen vor erfolgreichem Save.
+- Auf iPhone und iPad prüfen: Erfolg, Fehler, Abbrechen und erneutes Öffnen/Importieren; keine doppelte Speicherung oder automatische Schließung einer unbeteiligten Ansicht.
+
 ### t50 – Simulator-Test mit Florians eigenen Trainingsdaten (Prio 1)
 
 - Status: Validierung ausstehend.
@@ -14,6 +22,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Persönliche Trainingsdateien bleiben außerhalb des Repositorys.
 - Stand 28.11.2026 laut Florian: Ein erster Import war erfolgreich. Bei eindeutig passenden Übungsnamen erfolgt die Zuordnung automatisch; eine gesonderte Zuordnungsabfrage ist dann nicht erforderlich. Daraus keine vollständige Datensatz-/Export-/Wiederholungsimport-Abnahme ableiten.
 - Nächster Test auf Florians iPhone vorgesehen: neuen Build zunächst ausschließlich Florian über TestFlight bereitstellen; noch keine Freigabe für andere Tester oder öffentliche Veröffentlichung.
+
+### t53 – Trainings in einem Datumsbereich löschen (Prio 2)
+
+- Status: noch zu bearbeiten.
+- Auswahl Von–Bis mit einschließlich beider Kalendertage anbieten, um einen Testzeitraum vor erneutem CSV-Import gezielt entfernen zu können.
+- Vor dem Löschen Zeitraum und Anzahl betroffener Trainings anzeigen; explizite Löschbestätigung mit sichtbarem Abbrechen / Cancel auch auf dem iPad.
+- Nur Trainings und ihre zugehörigen Satzgruppen im gewählten Bereich entfernen. Übungen, Ziele, Vorlagen, Tagesnotizen und Trainings außerhalb des Bereichs erhalten.
+- Leeren und ungültigen Bereich, Tagesgrenzen, mehrere Übungen, Abbrechen, Fehler beim Speichern und anschließenden Wiederimport testen. Auf synchronisierten Geräten wird die Löschung über iCloud weitergegeben.
 
 ### t45 – Öffentliche App-Store-Veröffentlichung (Prio 3)
 
