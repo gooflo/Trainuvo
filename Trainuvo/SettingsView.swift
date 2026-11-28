@@ -72,7 +72,6 @@ struct SettingsView: View {
                     }
                 }
             }
-            .accessibilityIdentifier("settingsForm")
             .navigationTitle("Einstellungen")
             .sheet(isPresented: $importingTrainings, onDismiss: showPendingResult) {
                 TrainingCSVImportView { pendingResult = $0 }

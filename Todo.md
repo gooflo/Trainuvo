@@ -39,6 +39,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Tage mit Notiz ohne Training durch reine Notizzeilen unterstützen; genaue Darstellung vor der Umsetzung festlegen.
 - Bisherige CSV-Dateien ohne Notizspalte weiterhin importieren. Roundtrip, wiederholten Import, Sonderzeichen, reine Notiztage und Konflikt-/Abbruchfälle testen.
 
+### t57 – UI-Tests auf Laufzeit und Zuverlässigkeit prüfen (Prio 5)
+
+- Status: noch zu bearbeiten; auf Wunsch von Florian zurückgestellt.
+- Die wiederholt fehlgeschlagenen Import-Layouttests und die sehr lange Laufzeit der Scroll-/Warte-Suche gemeinsam untersuchen. Tatsächliche Accessibility-Struktur, Elementauswahl, sichtbare Bereiche, Simulatorgröße und Scrollverhalten prüfen.
+- Den Test mit sehr großer Schrift vorerst aus dem ausführbaren Testumfang entfernt. Spätere Wiedereinführung erst mit zuverlässigem, kurzem Ablauf abstimmen; große Schrift in der App weiterhin unterstützen.
+- Komplexe Einstiegssuche mit bis zu zwölf Drags, Warteprüfungen und Zusatzdiagnose zurückgenommen. Normaler Importtest bleibt mit kurzer Existenzprüfung, maximal einem Einstiegsswipe und unveränderten Dialogprüfungen erhalten. Ein weiterhin fehlgeschlagener Normaltest gilt nicht als behoben oder abgenommen.
+- Tests später gezielt überarbeiten und auf dem Mac messen; keine unnötig langen Wiederholungen und kein Verschleiern echter Bedienfehler. Hier mangels Xcode keine Laufzeitmessung oder automatisierte Abnahme.
+
 ### t24 – Zweisprachigkeit Deutsch und Englisch (Prio 9, zurückgestellt)
 
 - Auf Wunsch von Florian zurückgestellt. App-Oberfläche, Hilfe und Fehlermeldungen später auf Deutsch und Englisch bereitstellen.
@@ -68,6 +76,8 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 
 ### t55 – Import-/Exportbeschriftungen und sichtbare Aktionen (0.20.1; Validierung ausstehend)
+
+- Aktueller Testumfang in 0.22.0 auf Wunsch vereinfacht: Großschrift-Test und aufwendige Scroll-/Diagnosehelfer entfernt, normale Schrift bleibt kurz geprüft. Weitere Testanalyse unter t57 (Prio 5). Die folgenden Testnotizen dokumentieren die vorherigen Versuche; keine erfolgreiche automatische Abnahme behauptet.
 
 - Erneuter Testbefund und Nachbesserung 0.22.0: Beide Layouttests scheiterten am Einstieg; Florian sah den Button mit großer Schrift teilweise abgeschnitten. Ursache ohne Laufzeit-Accessibility-Baum noch nicht abschließend nachgewiesen. Suche jetzt auf settingsForm begrenzt, Identifikator-/Beschriftungssuche, kleine gezielte Scrollschritte mit Gegenrichtung bei überlaufendem oberen Rand, volle Sichtbarkeit und Antippbarkeit verlangen. Importlabel mehrzeilig ohne feste Höhenbegrenzung. Screenshot, Form-Elementbaum und Schrittprotokoll bei Suchfehler im Xcode-Bericht. Große Schrift nicht deaktiviert; beide Tests erneut ausführen und Button vollständig ins Bild scrollen. Version 0.22.0 wie von Florian bestätigt beibehalten.
 
