@@ -2,6 +2,8 @@
 
 ## 0.22.0 – Trainings nach Zeitraum löschen und Import abschließen
 
+- t56: Nach erfolgreichem Datei-Export auch Dateinamendialog und Exportansicht automatisch schließen. Native Abschlussrückmeldung des Teilen-Menüs auswerten; nur Erfolg ohne Fehler schließt die Kette nacheinander bis zu Einstellungen/Übung. Abbrechen und Fehler behalten die Bearbeitung. Tests für vertauschte Rückmeldungsreihenfolge, Wiederholung, Abbruch/Fehler und alte/doppelte Rückmeldungen ergänzt; Xcode-/Geräteprüfung ausstehend. Nachbesserung innerhalb 0.22.0.
+
 - Nachbesserung nach erneutem UI-Testbefund, vereinbart ohne Versionswechsel: Import-Layouttests scrollen gezielt in der markierten Einstellungsliste mit kurzen, bei Bedarf umgekehrten Bewegungen. Einstieg erst vollständig im sichtbaren Listenbereich und antippbar akzeptieren; lokalisierte Button-Beschriftung als zusätzliche Suche. Importbeschriftung darf bei großer Schrift mehrzeilig wachsen. Beide Schriftgrößen und Dialogprüfungen bleiben erhalten. Suchfehler speichern Screenshot, Accessibility-Baum und Scrollprotokoll im lokalen Xcode-Testbericht; erneuter Xcode-Testlauf ausstehend.
 
 - t53: Neue Aktion in Einstellungen: Trainings nach Zeitraum löschen. Von–Bis einschließlich beider lokalen Kalendertage für alle Übungen und Typen, Anzahl in der Vorschau und abschließende Löschbestätigung mit Abbrechen. Übungen, Ziele, Vorlagen, Tagesnotizen und Trainings außerhalb des Bereichs bleiben erhalten.

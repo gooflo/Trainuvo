@@ -24,6 +24,7 @@ Jeder Eintrag speichert seinen Typ. Beim Wechsel des Übungstyps bleiben bestehe
 
 - Trainings aller Übungen über **Einstellungen → Trainings nach Zeitraum löschen** mit Von–Bis-Auswahl entfernen. Beide Tage zählen mit; Vorschau und ausdrückliche Bestätigung vor der Löschung. Übungen, Ziele, Vorlagen und Tagesnotizen bleiben erhalten. Die Löschung synchronisiert über iCloud.
 - Nach erfolgreichem CSV-Import schließt sich der Importdialog automatisch; eine einmalige Erfolgsmeldung erscheint in den Einstellungen bzw. der Übungsansicht. Fehler lassen den Import geöffnet.
+- Nach erfolgreichem Datei-Export schließen Dateinamendialog und Exportansicht automatisch bis zu den Einstellungen bzw. der Übungsansicht. Beim Abbrechen des Teilen-Menüs bleibt die Exportbearbeitung offen.
 
 - Gewichtsdiagramm in der Kraftübungsansicht: höchstes Arbeitsgewicht je lokalem Kalendertag, Zeitraum 1/3/6 Monate, 1 Jahr oder Alles (Standard 6 Monate), Zielgewicht als gestrichelte Linie. Horizontal wischen verschiebt den Zeitraum, Zwei-Finger-Zoom verändert den Ausschnitt (mindestens sieben Tage). Die Zeitraumwahl setzt den Ausschnitt zurück. Antippen zeigt alle Trainings des Tages mit Satzvorgabe und Bewertung.
 

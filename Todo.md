@@ -45,6 +45,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Done
 
+### t56 – Exportdialoge nach erfolgreichem Export schließen (0.22.0; Validierung ausstehend)
+
+- Florian meldet nach erfolgreichem Datei-Export zwei verbleibende Dialoge. UIActivityViewController lieferte bisher keine Abschlussrückmeldung an die App.
+- completionWithItemsHandler auswerten: nur completed ohne Fehler beendet die Kette. Nach Schließen des Teilen-Menüs schließt sich der Dateinamendialog; erst nach dessen onDismiss schließt die Exportansicht. Einstellungen bzw. aufrufende Übungsansicht bleiben geöffnet. Abbrechen behält die Exportbearbeitung, Fehler werden angezeigt.
+- Trainingsdaten/Dateiformate unverändert. Reine Zustandslogik berücksichtigt beide Reihenfolgen von Ergebnis und Sheet-Ende, einmaligen Verbrauch sowie alte/doppelte Rückmeldungen. Tests dafür ergänzt.
+- Status: Validierung ausstehend. Xcode ⌘ B/⌘ U und iPhone/iPad: CSV/TXT/Excel/JSON über In Dateien sichern erfolgreich exportieren, direkte Rückkehr zu Einstellungen bzw. Übung, Datei öffnen, Teilen abbrechen, Dateinamen abbrechen, Wiederholung und Fehler prüfen. Hier nur statische Prüfung, kein Xcode verfügbar. Nachbesserung in laufender 0.22.0, Build 15 unverändert vorgesehen.
+
+
 ### t54 – Importdialoge nach erfolgreichem Import schließen (0.22.0; Validierung ausstehend)
 
 - Gesamt-/Einzelimport schließen ihr Sheet nach erfolgreichem Save automatisch. Zusammenfassung per Callback an Einstellungen/Übungsansicht und einmalige Rückmeldung erst nach onDismiss; bisherige zusätzliche Abschlussansicht entfernt. Aufrufende Ansicht bleibt geöffnet.

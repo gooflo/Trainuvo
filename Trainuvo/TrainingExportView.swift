@@ -16,6 +16,7 @@ struct TrainingExportView: View {
     @State private var to = Date()
     private struct ExportFile: Identifiable { let id = UUID(); let url: URL }
     @State private var exportFile: ExportFile?
+    @State private var exportCompleted = false
     @State private var message: String?
     private let calendar = Calendar.current
 
@@ -89,8 +90,12 @@ struct TrainingExportView: View {
             }
             .navigationTitle("Export")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } } }
-            .sheet(item: $exportFile) { file in
-                TrainingExportFileNameView(sourceURL: file.url)
+            .sheet(item: $exportFile, onDismiss: {
+                guard exportCompleted else { return }
+                exportCompleted = false
+                dismiss()
+            }) { file in
+                TrainingExportFileNameView(sourceURL: file.url) { exportCompleted = true }
             }
             .alert("Export", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
                 Button("OK") { message = nil }
