@@ -1,6 +1,6 @@
 # Trainuvo – Entwicklerdokumentation
 
-Interne Version **0.22.1**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+Interne Version **0.23.0**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
 
 ## Einrichtung und Build
 
@@ -24,7 +24,7 @@ Das vorhandene Projekt nutzt das Xcode-27.2-Format `project.xcproj` und Ordner m
 | TrainingEditors.swift | Eingabeentwürfe, Validierung und explizites Speichern |
 | Item.swift / TrainingDayNote.swift | Verweise auf die in TrainingModels.swift versionierten Modelle |
 
-Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.22.1) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (16), v0.22.1. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (16) geplant; Florian bestätigt am 29.11.2026 den Upload von 1.0.0 (15), intern 0.22.0 (Tag v0.22.0 / Commit 3d34f89). Buildnummer vor Upload prüfen.
+Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.23.0) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (16), v0.23.0. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (16) geplant; Florian bestätigt am 29.11.2026 den Upload von 1.0.0 (15), intern 0.22.0 (Tag v0.22.0 / Commit 3d34f89). Buildnummer vor Upload prüfen.
 
 ## Übungstypen und Einheiten in 0.9.0
 
@@ -768,3 +768,17 @@ Auf dem Mac aktuellen main-Stand pullen, ⌘ B/⌘ U und ⌘ R. Mit Florians vor
 Florian bestätigt Build 15 (1.0.0, intern 0.22.0) als hochgeladen. Interne Version 0.22.1 wie gewünscht, nächster Upload 1.0.0 (16). Tag v0.22.0 bleibt auf dem ausgelieferten Commit; vor erneutem Upload neues Tag v0.22.1 setzen und pushen. Zunächst weiterhin nur eigener Test, keine öffentliche App-Store-Version. Datenmodell V4 und CloudKit-Schema unverändert.
 
 Apple-Referenzen: https://developer.apple.com/documentation/swiftui/view/chartgesture(_:) ; https://developer.apple.com/documentation/charts/chartproxy/selectxvalue(at:) ; https://developer.apple.com/videos/play/wwdc2023/10037/ (Overriding default selection gesture, Scrolling).
+
+## Diagramm-Zeitraumwahl und eigener Datumsbereich – 0.23.0 (t58)
+
+TrainingProgressView verwendet wieder Picker mit menu-Stil und sichtbarer Auswahl. TrainingProgressPeriod bleibt unverändert für reine Kalender-Voreinstellungen/Aggregation; die optionale View-Auswahl nil repräsentiert Eigener Zeitraum. Ein eigener Binding-Setter setzt die Voreinstellung direkt oder öffnet für Eigener Zeitraum nur den Datumsentwurf. Im bereits individuellen Modus lässt sich der Datumsbereich unter dem Picker erneut antippen. Der bisherige dauerhaft als Zeitraum beschriftete Menu-Button entfällt.
+
+Der chartScrollPosition-Binding-Setter unterscheidet die native gemeldete Position vom erwarteten Start der Voreinstellung (eine Sekunde Toleranz). Bei Abweichung wird die Auswahl individuell; die MagnifyGesture setzt sie ebenfalls auf nil. Programmatische Voreinstellungen schreiben das Fenster direkt und behalten ihre Auswahl, solange die tatsächliche Chartposition dazu passt. Datenänderungen setzen eine aktive Voreinstellung neu auf; individuelle Fenster werden nur begrenzt. hasInitialized verhindert den pauschalen Reset auf 6 Monate bei jedem erneuten onAppear der Zeile. Native chartGesture-Punktwahl/Pinch und chartScrollableAxes bleiben erhalten, kein neuer Drag-/Touch-Overlay.
+
+TrainingProgressRangeEditor hält Von und Bis als lokalen State-Entwurf. Initialwerte sind die sichtbaren Kalendertage, spätestens heute. DatePicker erlauben keine zukünftigen Tage. TrainingProgressWindow.custom normalisiert beide Grenzen auf den Tagesanfang und verwendet den Anfang des kalendarischen Folgetags als exklusive Obergrenze. Von nach Bis oder ein zukünftiger Endtag werfen RangeError. Exakte eigene Bereiche dürfen auch einen einzelnen Tag umfassen, ohne automatische Erweiterung auf sieben Tage; dadurch stimmen 23-/25-Stunden-Tage. Ein eigener Start vor der bisherigen Achsengrenze erweitert nur deren Untergrenze. Voreinstellungen entfernen diese Erweiterung wieder. Datenpunkte/Trainings werden nicht verändert.
+
+clamped akzeptiert eine optionale Mindestlänge (Standard sieben verstrichene Tage); für bestehende kurze Eigenfenster wird ihre kürzere Länge beibehalten. zoomed verwendet höchstens die Länge des Gestenstartfensters als Minimum. Damit springt ein expliziter kurzer Bereich beim Pinch nicht auf sieben Tage; weiter herauszoomen ist möglich. Nach dem Vergrößern auf mindestens sieben Tage gilt bei neuen Pinch-Gesten wieder das reguläre Minimum. Übernehmen wendet den Entwurf an und setzt Eigener Zeitraum; Abbrechen erhält Fenster und Auswahl. Der Übernehmen-Button steht fest unten, Abbrechen sichtbar oben; Fehlerhafte Auswahl ist deaktiviert.
+
+TrainingProgressWindowTests erweitert um inklusive ganze Tage trotz Uhrzeitwerten, frühe leere Bereiche, einzelne 23-/24-/25-Stunden-Tage mit erhaltener kurzer Länge beim Clampen/Zoom, umgekehrte/zukünftige Daten und den gesamten heutigen Tag. Statisch geprüft, hier kein Swift/Xcode; Tests nicht ausgeführt. Auf Mac ⌘ B und TrainingProgressWindowTests ausführen, dann Picker-Voreinstellungen, Wischen/Zoom → Eigener Zeitraum, Dialogabbruch ohne Änderung, Übernehmen/einzelner Tag/leerer Bereich, erneutes Editieren und Rückkehr zu Voreinstellungen testen. Chartpunktwahl und vertikales Listenscrollen mitprüfen. Keine neue lang laufende UI-Automation; t57 bleibt Prio 5.
+
+Florian bestätigt, dass Wischen nach 0.22.1 funktioniert. Zoom im Simulator noch nicht bestätigt. Bei Device Hub in Xcode 27.2 ist die frühere pauschale Option-Ziehen-Anleitung nicht zuverlässig anwendbar; Apple führt diese Unterstützung in den Xcode-27.3-Beta-Release-Notes auf (https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes). Für die echte Pinch-Abnahme das iPhone verwenden. Interne Version 0.23.0, nächster Upload weiter 1.0.0 (16); letzter bestätigter Upload 1.0.0 (15), intern 0.22.0. Noch keine öffentliche App-Store-Version, Modell V4 unverändert.

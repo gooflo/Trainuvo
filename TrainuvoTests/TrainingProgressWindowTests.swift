@@ -70,4 +70,48 @@ struct TrainingProgressWindowTests {
             }
         }
     }
+
+    @Test func customRangeIncludesBothWholeDaysAndMayPrecedeStoredHistory() throws {
+        let from = date(2020, 2, 1).addingTimeInterval(12 * 3600)
+        let through = date(2020, 2, 5).addingTimeInterval(8 * 3600)
+        let value = try TrainingProgressWindow.custom(from: from, through: through,
+                                                      now: date(2026, 11, 28), calendar: calendar)
+        #expect(value.start == date(2020, 2, 1))
+        #expect(value.end == date(2020, 2, 6))
+        #expect(value.length == 5 * 86400)
+    }
+
+    @Test func singleCustomDayUsesLocalCalendarIncludingDST() throws {
+        for (month, day, hours) in [(3, 29, 23), (10, 25, 25), (11, 18, 24)] {
+            let start = date(2026, month, day)
+            let value = try TrainingProgressWindow.custom(from: start, through: start,
+                                                          now: date(2026, 11, 28), calendar: calendar)
+            #expect(value.start == start)
+            #expect(value.length == Double(hours * 3600))
+            #expect(value.end == calendar.date(byAdding: .day, value: 1, to: start))
+            let domain = date(2025, 1, 1)...date(2026, 11, 29)
+            let zoom = value.zoomed(by: 2, in: domain)
+            #expect(zoom.start == value.start)
+            #expect(zoom.length == value.length) // No jump to the ordinary seven-day minimum.
+            let bounded = value.clamped(to: domain, minimumLength: value.length)
+            #expect(bounded.start == value.start)
+            #expect(bounded.end == value.end)
+        }
+    }
+
+    @Test func customRangeRejectsReversedOrFutureDaysButIncludesAllToday() throws {
+        let now = date(2026, 11, 28).addingTimeInterval(8 * 3600)
+        #expect(throws: TrainingProgressWindow.RangeError.self) {
+            try TrainingProgressWindow.custom(from: date(2026, 11, 28), through: date(2026, 11, 27),
+                                              now: now, calendar: calendar)
+        }
+        #expect(throws: TrainingProgressWindow.RangeError.self) {
+            try TrainingProgressWindow.custom(from: date(2026, 11, 28), through: date(2026, 11, 29),
+                                              now: now, calendar: calendar)
+        }
+        let today = try TrainingProgressWindow.custom(from: now,
+            through: date(2026, 11, 28).addingTimeInterval(23 * 3600), now: now, calendar: calendar)
+        #expect(today.start == date(2026, 11, 28))
+        #expect(today.end == date(2026, 11, 29))
+    }
 }

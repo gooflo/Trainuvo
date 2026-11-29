@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.22.1 – Vorabversion**
+**Interner Entwicklungsstand: 0.23.0 – Vorabversion**
 
 ## Übungstypen
 
@@ -52,7 +52,7 @@ Seit 0.16.0 trennt die Startseite „Trainings“ durch horizontale Linien von d
 
 Bei Krafttraining und Satzübungen kannst du in der Trainingserfassung einzelne Sätze direkt in der Zeile abhaken: 1×5 zeigt ein Kästchen, 3×5 drei und 5×5 oder 5×3 fünf. Erneutes Antippen entfernt das Häkchen. Speichern übernimmt den Status, Abbrechen verwirft Änderungen. Neue Trainings starten leer; alte Trainings werden nicht automatisch abgehakt. Bei mehr als fünf Sätzen seitlich durch die Kästchen scrollen. Freitext ohne eindeutige Sätze×Wiederholungen und Andere zeigen keine Checkboxen. Der Abhakstatus ändert keine Gewichte oder Fortschrittsberechnungen.
 
-Die Hilfe unter **?** zeigt externe Version, Buildnummer und interne Version als eine dezente Textzeile in einem eigenen Abschnitt: **Version 1.0.0 (16), v0.22.1**.
+Die Hilfe unter **?** zeigt externe Version, Buildnummer und interne Version als eine dezente Textzeile in einem eigenen Abschnitt: **Version 1.0.0 (16), v0.23.0**.
 
 Nach „Text kopieren“ bestätigt die App „Text in die Zwischenablage kopiert“.
 
@@ -149,7 +149,7 @@ Der nach Tagen gruppierte Verlauf auf der Startseite trägt die Überschrift „
 
 Vor dem Teilen von Textdatei, Excel und JSON erscheint die Dateinamen-Eingabe analog Cashuvo. Standard ist Trainuvo_Export.txt, Trainuvo_Export.xlsx bzw. Trainuvo_Export.json. Der Name ist frei änderbar; die feste Dateiendung steht rechts daneben und wird automatisch ergänzt. Eine bereits eingegebene passende Endung wird nicht doppelt angehängt. Abbrechen verwirft den Dialog. Leere Namen, Pfadtrenner, Doppelpunkte und Steuerzeichen sind nicht erlaubt. Text kopieren benötigt keinen Dateinamen.
 
-Nächster Upload vorbereitet: extern **1.0.0 (16)**, intern **0.22.1**. Florian bestätigt den erfolgreichen Upload von **1.0.0 (15)** / intern **0.22.0** am 29.11.2026; Tag `v0.22.0`, Commit `3d34f89`. Zunächst nur eigener iPhone-Test, weitere Tester und öffentliche Veröffentlichung nicht freigegeben. Build 16 vor Upload auf Verfügbarkeit prüfen. Vorheriger Upload: **1.0.0 (14)** / intern **0.20.0**. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
+Nächster Upload vorbereitet: extern **1.0.0 (16)**, intern **0.23.0**. Florian bestätigt den erfolgreichen Upload von **1.0.0 (15)** / intern **0.22.0** am 29.11.2026; Tag `v0.22.0`, Commit `3d34f89`. Zunächst nur eigener iPhone-Test, weitere Tester und öffentliche Veröffentlichung nicht freigegeben. Build 16 vor Upload auf Verfügbarkeit prüfen. Vorheriger Upload: **1.0.0 (14)** / intern **0.20.0**. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
 
 
 ## iCloud ab 0.13.0
@@ -225,3 +225,5 @@ Der Dateinamendialog bietet unten Sichern/Exportieren und oben Abbrechen. Danach
 Seit 0.20.2 heißt die Diagrammüberschrift in der Kraftübungsansicht Trainingsverlauf. Der erklärende Satz unter dem Diagramm entfällt; Zielgewicht und auswählbare Tagesdetails bleiben sichtbar. Der darunterliegende Listenabschnitt wiederholt die Überschrift nicht. Bei anderen Übungstypen behält die Liste ihre Überschrift.
 
 Seit 0.22.1 werden Punktwahl und Zoom direkt an Swift Charts registriert; die zusätzliche interaktive Fläche über dem Diagramm entfällt. Hintergrund ist der gemeldete Ausfall von Wischen/Zoom auf Simulator und iPhone. Erneute Gestenprüfung des korrigierten Stands auf dem Gerät ausstehend.
+
+Seit 0.23.0 zeigt das Zeitraum-Dropdown die gewählte Voreinstellung. Nach Wischen oder Zoom steht dort Eigener Zeitraum. Diese Option öffnet Von/Bis mit Übernehmen und Abbrechen. Beide Tage einschließlich, auch ein einzelner Tag; ungültige Bereiche sind gesperrt. Den angezeigten Datumsbereich kannst du jederzeit antippen, um ihn neu zu bearbeiten. Standard beim ersten Öffnen bleibt 6 Monate.

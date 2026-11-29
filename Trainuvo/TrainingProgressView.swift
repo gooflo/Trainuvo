@@ -5,7 +5,10 @@ struct TrainingProgressView: View {
     let exercise: Exercise
     @Environment(\.calendar) private var calendar
     @ScaledMetric(relativeTo: .body) private var chartHeight = 220.0
-    @State private var period: TrainingProgressPeriod = .sixMonths
+    @State private var period: TrainingProgressPeriod? = .sixMonths
+    @State private var editingCustomRange = false
+    @State private var customStart: Date?
+    @State private var hasInitialized = false
     @State private var selectedDate: Date?
     @State private var scrollPosition = Date()
     @State private var visibleLength: TimeInterval = 180 * 86400
@@ -30,17 +33,30 @@ struct TrainingProgressView: View {
         let points = days
         let visible = visibleDays(points)
         VStack(alignment: .leading, spacing: 16) {
-            Menu {
-                ForEach(TrainingProgressPeriod.allCases) { value in
-                    Button(value.title) { resetWindow(value, points: points) }
+            Picker("Zeitraum", selection: Binding<TrainingProgressPeriod?>(
+                get: { period },
+                set: { value in
+                    if let value { resetWindow(value, points: points) }
+                    else { editingCustomRange = true }
                 }
-            } label: {
-                Label("Zeitraum", systemImage: "calendar")
+            )) {
+                ForEach(TrainingProgressPeriod.allCases) { value in
+                    Text(value.title).tag(Optional(value))
+                }
+                Text("Eigener Zeitraum").tag(Optional<TrainingProgressPeriod>.none)
             }
-            Text(scrollPosition, format: .dateTime.day().month(.abbreviated).year())
-                + Text(" – ")
-                + Text(scrollPosition.addingTimeInterval(visibleLength - 1),
-                       format: .dateTime.day().month(.abbreviated).year())
+            .pickerStyle(.menu)
+            Button { editingCustomRange = true } label: {
+                HStack {
+                    Text(scrollPosition, format: .dateTime.day().month(.abbreviated).year())
+                        + Text(" – ")
+                        + Text(window.end.addingTimeInterval(-1),
+                               format: .dateTime.day().month(.abbreviated).year())
+                    Image(systemName: "calendar")
+                }
+            }
+            .accessibilityLabel("Zeitraum von bis bearbeiten")
+            .accessibilityValue("\(scrollPosition.formatted(date: .numeric, time: .omitted)) bis \(window.end.addingTimeInterval(-1).formatted(date: .numeric, time: .omitted))")
 
             if points.isEmpty {
                 Text("Keine Krafttrainings im gewählten Zeitraum.")
@@ -60,9 +76,25 @@ struct TrainingProgressView: View {
             }
         }
         .padding(.vertical, 4)
-        .onAppear { resetWindow(period, points: points) }
+        .onAppear {
+            guard !hasInitialized else { return }
+            hasInitialized = true
+            resetWindow(.sixMonths, points: points)
+        }
+        .sheet(isPresented: $editingCustomRange) {
+            TrainingProgressRangeEditor(window: window, calendar: calendar) { value in
+                customStart = value.start
+                period = nil
+                selectedDate = nil
+                zoomStart = nil
+                applyWindow(value)
+            }
+        }
         .onChange(of: points.map(\.id)) { _, _ in
-            applyWindow(window.clamped(to: xDomain(points)))
+            if let period { resetWindow(period, points: points) }
+            else {
+                applyWindow(window.clamped(to: xDomain(points), minimumLength: min(7 * 86400, visibleLength)))
+            }
         }
         .onChange(of: isMagnifying) { _, active in
             if !active { zoomStart = nil }
@@ -78,7 +110,8 @@ struct TrainingProgressView: View {
     }
 
     private func xDomain(_ points: [TrainingProgressDay]) -> ClosedRange<Date> {
-        TrainingProgressWindow.domain(firstDay: points.first?.date, now: Date(), calendar: calendar)
+        let base = TrainingProgressWindow.domain(firstDay: points.first?.date, now: Date(), calendar: calendar)
+        return min(base.lowerBound, customStart ?? base.lowerBound)...base.upperBound
     }
 
     private func applyWindow(_ value: TrainingProgressWindow) {
@@ -88,6 +121,7 @@ struct TrainingProgressView: View {
 
     private func resetWindow(_ value: TrainingProgressPeriod, points: [TrainingProgressDay]) {
         period = value
+        customStart = nil
         selectedDate = nil
         zoomStart = nil
         applyWindow(.preset(value, firstDay: points.first?.date, now: Date(), calendar: calendar))
@@ -120,7 +154,17 @@ struct TrainingProgressView: View {
         .chartXScale(domain: xDomain(points))
         .chartScrollableAxes(.horizontal)
         .chartXVisibleDomain(length: visibleLength)
-        .chartScrollPosition(x: $scrollPosition)
+        .chartScrollPosition(x: Binding<Date>(
+            get: { scrollPosition },
+            set: { value in
+                scrollPosition = value
+                if let period {
+                    let preset = TrainingProgressWindow.preset(period, firstDay: points.first?.date,
+                                                               now: Date(), calendar: calendar)
+                    if abs(value.timeIntervalSince(preset.start)) > 1 { self.period = nil }
+                }
+            }
+        ))
         .chartYScale(domain: 0...max(1, maximum * 1.1))
         .chartXAxis {
             AxisMarks(values: .automatic(desiredCount: 3)) { _ in
@@ -162,6 +206,7 @@ struct TrainingProgressView: View {
         MagnifyGesture()
             .updating($isMagnifying) { _, active, _ in active = true }
             .onChanged { value in
+                period = nil
                 if zoomStart == nil { zoomStart = window }
                 guard let zoomStart else { return }
                 applyWindow(zoomStart.zoomed(by: Double(value.magnification), in: domain))

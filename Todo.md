@@ -53,6 +53,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Done
 
+### t58 – Sichtbare Diagramm-Zeitraumwahl und eigener Von–Bis-Zeitraum (0.23.0; Validierung ausstehend)
+
+- Menü-Picker zeigt aktuelle Voreinstellung statt dauerhaft Zeitraum. 1/3/6 Monate, 1 Jahr, Alles und Eigener Zeitraum. Native Verschiebung außerhalb der Voreinstellung sowie Zoom wechseln die Auswahl auf Eigener Zeitraum.
+- Von–Bis-Dialog mit Übernehmen/Abbrechen, Datumsbereich unter dem Picker jederzeit editierbar. Entwurf verändert das Diagramm erst nach Übernehmen, beide Kalendertage exakt enthalten, auch einzelne Sommerzeit-Tage. Von nach Bis und Zukunft gesperrt. Frühere Bereiche ohne Punkte möglich; Voreinstellungen setzen die eigene Achserweiterung zurück.
+- Reine Berechnungstests für exakte Tage, Sommerzeit, leere/frühe und ungültige Bereiche sowie kurze Fenster ergänzt. Native Chartgesten beibehalten, keine neue Touch-Fläche oder lange UI-Tests (t57 bleibt Prio 5).
+- Status: Validierung ausstehend. Xcode ⌘ B und TrainingProgressWindowTests, dann Simulator/iPhone: Auswahlbeschriftung, Wischen/Zoom → Eigener Zeitraum, Von–Bis übernehmen/abbrechen, einzelne Tage, leeren Bereich, erneut bearbeiten und Rückkehr zu Voreinstellungen prüfen. Hier kein Swift/Xcode-Lauf möglich.
+
+
 ### t56 – Exportdialoge nach erfolgreichem Export schließen (0.22.0; Validierung ausstehend)
 
 - Gemeldeten Test-Compilerfehler Cannot use mutating member on immutable value korrigiert: alle mutierenden Zustandsaufrufe aus #expect herausgezogen, Rückgabewerte separat geprüft. Prüfungsumfang/Exportablauf unverändert; ⌘ B/⌘ U erneut ausführen. Hier kein Swift/Xcode, Kompilierung und Tests weiter unbestätigt.
@@ -92,6 +100,8 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Build 14 laut Florian bereits erfolgreich hochgeladen; nächste Zuordnung intern 0.20.1 / extern 1.0.0 (15), noch kein Upload bestätigt.
 
 ### t51 – Trainingsdaten visualisieren (0.20.0; Gestenkorrektur 0.22.1; Validierung ausstehend)
+
+- Florian bestätigt nach 0.22.1: Wischen funktioniert; Pinch-Zoom im Simulator noch nicht durchführbar, iPhone-Zoomabnahme weiter offen. Zeitraumwahl/Von–Bis ab 0.23.0 unter t58. Ältere vollständige Gesten-Fehlermeldung ist damit für Wischen überholt.
 
 - Neuer Testbefund: Wischen und Zoom funktionieren laut Florian weder im Simulator noch auf dem iPhone. Build 15 (intern 0.22.0) erfolgreich hochgeladen, am 29.11.2026 bestätigt. Korrektur 0.22.1 / Build 16: transparente interaktive Overlay-Fläche entfernt, Tap und MagnifyGesture über chartGesture zusammengeführt, Punktwahl per chartXSelection auf sichtbare Tage normalisiert. Vermuteter Gestenkonflikt, ohne lokalen Gerätelauf noch kein bestätigter Fix.
 - Erneute Abnahme erforderlich: in 1 Monat horizontal verschieben und Änderung des Datumsbereichs prüfen; Zwei-Finger-Zoom hinein/heraus, Grenzen, Punktwahl nach Scrollen/Zoom und vertikales Scrollen über dem Chart prüfen. Alles ist bereits die maximale Ansicht, zum Zoomen dort zunächst hineinzoomen. Xcode ⌘ B/⌘ U und iPhone/iPad/Simulator ausstehend; keine neue langsame UI-Testautomatik (t57 bleibt Prio 5).
