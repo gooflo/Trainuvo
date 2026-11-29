@@ -7,7 +7,7 @@
 
 ## Aktuelle TestFlight-Versionszuordnung
 
-- Nächster Upload vorbereitet: extern 1.0.0 (16), intern 0.23.0 (sichtbare Zeitraumwahl, eigener Von–Bis-Zeitraum und vorherige Gestenkorrektur). Build 16 noch nicht hochgeladen; Verfügbarkeit vor Upload prüfen.
+- Nächster Upload vorbereitet und von Florian am 29.11.2026 zur TestFlight-Verteilung angekündigt: extern 1.0.0 (16), intern 0.23.0 (sichtbare Zeitraumwahl, eigener Von–Bis-Zeitraum und Gestenkorrektur). Zunächst weiterhin nur eigener Test; kein Upload von Build 16 bestätigt. Verfügbarkeit der Buildnummer vor Upload prüfen.
 
 - Letzter bestätigter Upload: extern 1.0.0 (15), intern 0.22.0. Florian bestätigt den erfolgreichen Upload am 29.11.2026, zunächst nur eigener iPhone-Test. Remote-Tag v0.22.0 zeigt auf Commit 3d34f894495b65d3df7302f56c3bfdf261afc854 (vor dem Upload geprüft). Keine Freigabe für weitere Tester oder öffentliche Veröffentlichung. Gemeldeter Testbefund: Wischen und Zoom funktionieren weder im Simulator noch auf dem iPhone; Korrektur 0.22.1 zur erneuten Abnahme vorbereitet.
 

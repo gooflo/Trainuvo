@@ -55,6 +55,8 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ### t58 – Sichtbare Diagramm-Zeitraumwahl und eigener Von–Bis-Zeitraum (0.23.0; Validierung ausstehend)
 
+- Florian bestätigt am 29.11.2026 „passt so“ nach der Präzisierung, dass Wischen die Zeitraumbezeichnung erhält, und kündigt den TestFlight-Upload an. Bedienfreigabe für diesen Stand erteilt; getrennte Pinch-/Sommerzeit-/Fehlerfall- und automatisierte Testergebnisse weiterhin nicht pauschal als bestanden gewertet.
+
 - Menü-Picker zeigt aktuelle Voreinstellung statt dauerhaft Zeitraum. 1/3/6 Monate, 1 Jahr, Alles und Eigener Zeitraum. Wischen verschiebt den Ausschnitt bei gleichbleibender Länge und erhält die Dropdown-Auswahl. Nur Zoom mit Längenänderung oder eine übernommene eigene Von–Bis-Auswahl wechseln auf Eigener Zeitraum; wirkungsloser Pinch an der Grenze behält die Auswahl. Präzisierung innerhalb 0.23.0.
 - Von–Bis-Dialog mit Übernehmen/Abbrechen, Datumsbereich unter dem Picker jederzeit editierbar. Entwurf verändert das Diagramm erst nach Übernehmen, beide Kalendertage exakt enthalten, auch einzelne Sommerzeit-Tage. Von nach Bis und Zukunft gesperrt. Frühere Bereiche ohne Punkte möglich; Voreinstellungen setzen die eigene Achserweiterung zurück.
 - Reine Berechnungstests für exakte Tage, Sommerzeit, leere/frühe und ungültige Bereiche sowie kurze Fenster ergänzt. Native Chartgesten beibehalten, keine neue Touch-Fläche oder lange UI-Tests (t57 bleibt Prio 5).
