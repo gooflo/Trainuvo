@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.1 – Gesten im Trainingsdiagramm korrigieren
+
+- Florian meldet nicht funktionierendes Wischen und Pinch-Zoom auf Simulator und iPhone. Die interaktive, transparente Tap-Fläche über dem nativen Chart wird als plausible Konfliktquelle entfernt; Ursache hier nicht durch einen Gerätelauf bewiesen.
+- Punktwahl über chartXSelection und selectXValue, Tap und Zoom gemeinsam über chartGesture anbinden. Auswahl weiter auf den nächsten sichtbaren Trainingstag abbilden. Native horizontale Navigation, bestehende Zoomgrenzen, Kalender-Voreinstellungen und vertikales Listenscrollen erhalten.
+- Statische Ablauf-/Scope-/Versionskontrolle durchgeführt. Kein Swift/Xcode verfügbar: weder kompiliert noch Gesten auf Simulator/Gerät ausgeführt, erneute Abnahme erforderlich. Keine zusätzlichen langen UI-Testläufe; t57 bleibt Prio 5. Keine Modell-/CloudKit-Änderung.
+- Intern 0.22.1 / extern 1.0.0 (16) vorbereitet. Erfolgreicher Upload von 1.0.0 (15), intern 0.22.0, durch Florian bestätigt; Release-Tag v0.22.0 unverändert. Weiterhin nur eigener Test vorgesehen, keine öffentliche App-Store-Veröffentlichung bestätigt.
+
 ## 0.22.0 – Trainings nach Zeitraum löschen und Import abschließen
 
 - Compilerkorrektur in TrainingExportShareStateTests: mutierende complete-/takeResultAfterDismissal-Aufrufe vor #expect ausführen und den gespeicherten Rückgabewert prüfen. Vermeidet Cannot use mutating member on immutable value bei der Makroexpansion; Reihenfolge und sämtliche Prüfungen bleiben erhalten. Keine Änderung am Exportverhalten. Xcode-Neulauf ausstehend, weiterhin 0.22.0.

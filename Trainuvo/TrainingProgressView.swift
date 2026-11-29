@@ -121,16 +121,6 @@ struct TrainingProgressView: View {
         .chartScrollableAxes(.horizontal)
         .chartXVisibleDomain(length: visibleLength)
         .chartScrollPosition(x: $scrollPosition)
-        .simultaneousGesture(
-            MagnifyGesture()
-                .updating($isMagnifying) { _, active, _ in active = true }
-                .onChanged { value in
-                    if zoomStart == nil { zoomStart = window }
-                    guard let zoomStart else { return }
-                    applyWindow(zoomStart.zoomed(by: Double(value.magnification), in: xDomain(points)))
-                }
-                .onEnded { _ in zoomStart = nil }
-        )
         .chartYScale(domain: 0...max(1, maximum * 1.1))
         .chartXAxis {
             AxisMarks(values: .automatic(desiredCount: 3)) { _ in
@@ -141,20 +131,16 @@ struct TrainingProgressView: View {
         }
         .chartYAxisLabel("kg")
         .frame(height: chartHeight)
-        .chartOverlay { proxy in
-            GeometryReader { geometry in
-                Color.clear
-                    .contentShape(Rectangle())
-                    .simultaneousGesture(SpatialTapGesture().onEnded { tap in
-                        guard let anchor = proxy.plotFrame,
-                              let containerAnchor = proxy.plotContainerFrame else { return }
-                        let frame = geometry[anchor]
-                        guard geometry[containerAnchor].contains(tap.location),
-                              let date: Date = proxy.value(atX: tap.location.x - frame.minX) else { return }
-                        selectedDate = TrainingProgressDay.nearest(to: date, in: visible)?.date
-                    })
-                    .accessibilityHidden(true)
+        .chartXSelection(value: Binding<Date?>(
+            get: { selectedDate },
+            set: { value in
+                selectedDate = value.flatMap { TrainingProgressDay.nearest(to: $0, in: visible)?.date }
             }
+        ))
+        .chartGesture { proxy in
+            SpatialTapGesture()
+                .onEnded { tap in proxy.selectXValue(at: tap.location.x) }
+                .simultaneously(with: zoomGesture(in: xDomain(points)))
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Trainingsverlauf, höchstes Arbeitsgewicht je Tag")
@@ -170,6 +156,17 @@ struct TrainingProgressView: View {
             @unknown default: break
             }
         }
+    }
+
+    private func zoomGesture(in domain: ClosedRange<Date>) -> some Gesture {
+        MagnifyGesture()
+            .updating($isMagnifying) { _, active, _ in active = true }
+            .onChanged { value in
+                if zoomStart == nil { zoomStart = window }
+                guard let zoomStart else { return }
+                applyWindow(zoomStart.zoomed(by: Double(value.magnification), in: domain))
+            }
+            .onEnded { _ in zoomStart = nil }
     }
 
     private func dailyDetails(_ day: TrainingProgressDay) -> some View {

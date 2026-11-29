@@ -1,6 +1,6 @@
 # Trainuvo – Entwicklerdokumentation
 
-Interne Version **0.22.0**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+Interne Version **0.22.1**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
 
 ## Einrichtung und Build
 
@@ -24,7 +24,7 @@ Das vorhandene Projekt nutzt das Xcode-27.2-Format `project.xcproj` und Ordner m
 | TrainingEditors.swift | Eingabeentwürfe, Validierung und explizites Speichern |
 | Item.swift / TrainingDayNote.swift | Verweise auf die in TrainingModels.swift versionierten Modelle |
 
-Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.22.0) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (15), v0.22.0. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (15) geplant; Florian bestätigt den Upload von 1.0.0 (14), intern 0.20.0. Buildnummer vor Upload prüfen.
+Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.22.1) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Wie Cashuvo zeigt sie eine dezente Textzeile in einem eigenen Abschnitt oberhalb der übrigen Hilfe: Version 1.0.0 (16), v0.22.1. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (16) geplant; Florian bestätigt am 29.11.2026 den Upload von 1.0.0 (15), intern 0.22.0 (Tag v0.22.0 / Commit 3d34f89). Buildnummer vor Upload prüfen.
 
 ## Übungstypen und Einheiten in 0.9.0
 
@@ -754,3 +754,17 @@ t57 steht unter Open mit Prio 5: tatsächliche Elementstruktur und Fehlerursache
 ## Compilerkorrektur der Export-Zustandstests – 0.22.0
 
 Xcode meldet bei #expect(!state.complete(...)) Cannot use mutating member on immutable value: die Swift-Testing-Makroexpansion kann den Empfänger als unveränderlichen Parameter behandeln. TrainingExportShareStateTests führt deshalb sämtliche mutierenden complete- und takeResultAfterDismissal-Aufrufe vor der Assertion aus und prüft deren lokale let-Rückgabewerte. Das gilt auch für verglichene/negierte Ergebnisse; jeder Zustandsaufruf findet weiterhin genau einmal an derselben Stelle im Ablauf statt. Alle vier Testmethoden einschließlich Parameterfällen und alle 13 Assertions bleiben erhalten. Produktionscode, Exportabschluss und Version 0.22.0 unverändert. Statisch geprüft; hier kein Swift/Xcode verfügbar. Nach Pull ⌘ B/⌘ U bzw. TrainingExportShareStateTests erneut ausführen.
+
+## Diagrammgesten – Korrektur 0.22.1 (t51)
+
+Florian meldet, dass Wischen und Zoomen sowohl im Simulator als auch auf dem iPhone ausfallen. Die bisherige chartOverlay-Fläche mit Color.clear/contentShape und eigenem SpatialTapGesture liegt über der nativen scrollbaren Chart-Fläche. Das ist eine plausible Ursache für abgefangene Touch-Ereignisse; ein Laufzeitnachweis ist hier ohne Apple-SDK/Gerät nicht möglich.
+
+TrainingProgressView entfernt diese interaktive Fläche und die außerhalb des Overlays angehängte MagnifyGesture. Stattdessen wird chartXSelection mit einer Date?-Binding verwendet, deren Setter auf den nächsten sichtbaren Trainingstag normalisiert. chartGesture kombiniert SpatialTapGesture (proxy.selectXValue(at: location.x), Chart-eigene Koordinaten) gleichzeitig mit der bisherigen MagnifyGesture. Der Zoom bleibt relativ zum Gestenstartfenster, mit unveränderten Grenzen und Reset bei Gestenende/Abbruch. chartScrollableAxes(.horizontal), chartXVisibleDomain und chartScrollPosition bleiben für horizontales Wischen zuständig. Keine eigene Drag-Geste, kein zusätzlicher hit-testender Overlay-Layer und keine manuelle Geometrie-/Scrolloffsetumrechnung. Gewichtsskala, Zielwert, Kalender-Voreinstellungen, Tagesdetails und VoiceOver-Tagesauswahl bleiben erhalten.
+
+Die Zeitfenster-/Aggregationslogik und deren Tests bleiben unverändert; dieser Eingriff betrifft die Gestenregistrierung. Statische Quell-/Versions-/Scope-Kontrolle durchgeführt. Kein Swift/Xcode verfügbar, daher keine Kompilierung oder automatische/manuelle Gestenabnahme hier. t57 (UI-Tests prüfen, Prio 5) bleibt zurückgestellt; keine neue lang laufende Gesten-Testschleife.
+
+Auf dem Mac aktuellen main-Stand pullen, ⌘ B/⌘ U und ⌘ R. Mit Florians vorhandener Historie zuerst 1 Monat wählen: horizontales Ziehen muss den oben angezeigten Datumsbereich verschieben. Zwei Finger auseinander/zusammen müssen die Zeitlänge ändern; nach jedem Ende erneut zoomen, auch nach Gestenabbruch. Punkt antippen und Tagesdetails nach Verschieben/Zoom kontrollieren. Vertikal direkt über dem Chart scrollen; die Übungsansicht muss weiter navigierbar bleiben. Alles umfasst bereits die maximale Ansicht, dort zuerst hineinzoomen, bevor Verschieben/weiteres Herauszoomen sinnvoll ist. Auf iPhone/iPad wiederholen; erst danach als bestanden dokumentieren.
+
+Florian bestätigt Build 15 (1.0.0, intern 0.22.0) als hochgeladen. Interne Version 0.22.1 wie gewünscht, nächster Upload 1.0.0 (16). Tag v0.22.0 bleibt auf dem ausgelieferten Commit; vor erneutem Upload neues Tag v0.22.1 setzen und pushen. Zunächst weiterhin nur eigener Test, keine öffentliche App-Store-Version. Datenmodell V4 und CloudKit-Schema unverändert.
+
+Apple-Referenzen: https://developer.apple.com/documentation/swiftui/view/chartgesture(_:) ; https://developer.apple.com/documentation/charts/chartproxy/selectxvalue(at:) ; https://developer.apple.com/videos/play/wwdc2023/10037/ (Overriding default selection gesture, Scrolling).

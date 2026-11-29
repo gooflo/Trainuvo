@@ -91,7 +91,10 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Status: Validierung ausstehend. UI-Tests für normale/sehr große Schrift, sichtbare Importaktion nach Scrollen, Abbrechen und erneutes Öffnen ergänzt. Xcode ⌘ B/⌘ U, iPhone/iPad inklusive großer Schrift und Tastatur sowie Datei speichern/Import bestätigen/abbrechen prüfen.
 - Build 14 laut Florian bereits erfolgreich hochgeladen; nächste Zuordnung intern 0.20.1 / extern 1.0.0 (15), noch kein Upload bestätigt.
 
-### t51 – Trainingsdaten visualisieren (0.20.0; Gesten 0.21.0; Validierung ausstehend)
+### t51 – Trainingsdaten visualisieren (0.20.0; Gestenkorrektur 0.22.1; Validierung ausstehend)
+
+- Neuer Testbefund: Wischen und Zoom funktionieren laut Florian weder im Simulator noch auf dem iPhone. Build 15 (intern 0.22.0) erfolgreich hochgeladen, am 29.11.2026 bestätigt. Korrektur 0.22.1 / Build 16: transparente interaktive Overlay-Fläche entfernt, Tap und MagnifyGesture über chartGesture zusammengeführt, Punktwahl per chartXSelection auf sichtbare Tage normalisiert. Vermuteter Gestenkonflikt, ohne lokalen Gerätelauf noch kein bestätigter Fix.
+- Erneute Abnahme erforderlich: in 1 Monat horizontal verschieben und Änderung des Datumsbereichs prüfen; Zwei-Finger-Zoom hinein/heraus, Grenzen, Punktwahl nach Scrollen/Zoom und vertikales Scrollen über dem Chart prüfen. Alles ist bereits die maximale Ansicht, zum Zoomen dort zunächst hineinzoomen. Xcode ⌘ B/⌘ U und iPhone/iPad/Simulator ausstehend; keine neue langsame UI-Testautomatik (t57 bleibt Prio 5).
 
 - Bestätigter Umfang umgesetzt: Gewichtsdiagramm oberhalb des Verlaufs je Kraftübung, blaue Linie, höchstes Arbeitsgewicht je Tag, aktuelle Ziellinie gestrichelt. 1/3/6 Monate, 1 Jahr oder Alles bis heute; Standard 6 Monate.
 - Antippen zeigt Datum, Arbeitsgewicht, Satzvorgabe und Bewertung aller Trainings des Tages. Mehrere Einträge bleiben getrennt erhalten; keine numerische Auswertung freier Angaben bei Satzübung/Andere.
