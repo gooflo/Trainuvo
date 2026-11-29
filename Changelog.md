@@ -2,7 +2,9 @@
 
 ## 0.23.0 – Diagrammzeitraum sichtbar auswählen und Von–Bis festlegen
 
-- Menü-Picker mit sichtbarer Auswahl statt dauerhaftem Zeitraum-Button. Bestehende Voreinstellungen plus Eigener Zeitraum; manuelles Verschieben und Zoom wechseln die Anzeige auf Eigener Zeitraum.
+- Nachbesserung innerhalb der laufenden 0.23.0: Scrollposition wieder direkt binden, keine Modusänderung beim Wischen. Ein an der Zoomgrenze wirkungsloser Pinch erhält die Auswahl ebenfalls. Statisch geprüft; Xcode-/Gestentest ausstehend.
+
+- Menü-Picker mit sichtbarer Auswahl statt dauerhaftem Zeitraum-Button. Bestehende Voreinstellungen plus Eigener Zeitraum. Präzisierung nach Florians Rückmeldung: Wischen erhält die gewählte Länge und Dropdown-Anzeige; nur Zoom mit tatsächlicher Längenänderung oder übernommene Von–Bis-Auswahl schalten auf Eigener Zeitraum.
 - Von–Bis-Dialog mit unverbindlichem Entwurf, Übernehmen und Abbrechen. Den Datumsbereich unter dem Picker jederzeit zum Bearbeiten öffnen. Beide Kalendertage exakt einschließlich, auch einzelne Tage und Sommerzeitwechsel; umgekehrte/zukünftige Bereiche sperren. Frühere eigene Bereiche ohne Trainings sind möglich, die Achse wird entsprechend erweitert.
 - Kurze explizite Bereiche bleiben exakt und springen beim nächsten Pinch nicht auf sieben Tage. Voreinstellungen/gewöhnlicher Pinch behalten die Sieben-Tage-Grenze; erneutes Erscheinen der Zeile setzt eine eigene Auswahl nicht pauschal zurück. Kein zusätzlicher Touch-Overlay-Layer; native Gestenregistrierung aus 0.22.1 erhalten.
 - Synthetische Tests für Von–Bis, einzelne 23-/24-/25-Stunden-Tage, frühe leere Bereiche, ungültige/zukünftige Daten und Stabilität kurzer Fenster ergänzt. Statisch geprüft; kein Swift/Xcode verfügbar, automatisierte Tests und Sicht-/Gestenprüfung auf Gerät ausstehend. Keine neue langsame UI-Testschleife, t57 bleibt Prio 5.

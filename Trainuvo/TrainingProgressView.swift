@@ -154,17 +154,7 @@ struct TrainingProgressView: View {
         .chartXScale(domain: xDomain(points))
         .chartScrollableAxes(.horizontal)
         .chartXVisibleDomain(length: visibleLength)
-        .chartScrollPosition(x: Binding<Date>(
-            get: { scrollPosition },
-            set: { value in
-                scrollPosition = value
-                if let period {
-                    let preset = TrainingProgressWindow.preset(period, firstDay: points.first?.date,
-                                                               now: Date(), calendar: calendar)
-                    if abs(value.timeIntervalSince(preset.start)) > 1 { self.period = nil }
-                }
-            }
-        ))
+        .chartScrollPosition(x: $scrollPosition)
         .chartYScale(domain: 0...max(1, maximum * 1.1))
         .chartXAxis {
             AxisMarks(values: .automatic(desiredCount: 3)) { _ in
@@ -206,10 +196,11 @@ struct TrainingProgressView: View {
         MagnifyGesture()
             .updating($isMagnifying) { _, active, _ in active = true }
             .onChanged { value in
-                period = nil
                 if zoomStart == nil { zoomStart = window }
                 guard let zoomStart else { return }
-                applyWindow(zoomStart.zoomed(by: Double(value.magnification), in: domain))
+                let zoomed = zoomStart.zoomed(by: Double(value.magnification), in: domain)
+                if abs(zoomed.length - visibleLength) > 1 { period = nil }
+                applyWindow(zoomed)
             }
             .onEnded { _ in zoomStart = nil }
     }

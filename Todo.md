@@ -55,10 +55,10 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ### t58 – Sichtbare Diagramm-Zeitraumwahl und eigener Von–Bis-Zeitraum (0.23.0; Validierung ausstehend)
 
-- Menü-Picker zeigt aktuelle Voreinstellung statt dauerhaft Zeitraum. 1/3/6 Monate, 1 Jahr, Alles und Eigener Zeitraum. Native Verschiebung außerhalb der Voreinstellung sowie Zoom wechseln die Auswahl auf Eigener Zeitraum.
+- Menü-Picker zeigt aktuelle Voreinstellung statt dauerhaft Zeitraum. 1/3/6 Monate, 1 Jahr, Alles und Eigener Zeitraum. Wischen verschiebt den Ausschnitt bei gleichbleibender Länge und erhält die Dropdown-Auswahl. Nur Zoom mit Längenänderung oder eine übernommene eigene Von–Bis-Auswahl wechseln auf Eigener Zeitraum; wirkungsloser Pinch an der Grenze behält die Auswahl. Präzisierung innerhalb 0.23.0.
 - Von–Bis-Dialog mit Übernehmen/Abbrechen, Datumsbereich unter dem Picker jederzeit editierbar. Entwurf verändert das Diagramm erst nach Übernehmen, beide Kalendertage exakt enthalten, auch einzelne Sommerzeit-Tage. Von nach Bis und Zukunft gesperrt. Frühere Bereiche ohne Punkte möglich; Voreinstellungen setzen die eigene Achserweiterung zurück.
 - Reine Berechnungstests für exakte Tage, Sommerzeit, leere/frühe und ungültige Bereiche sowie kurze Fenster ergänzt. Native Chartgesten beibehalten, keine neue Touch-Fläche oder lange UI-Tests (t57 bleibt Prio 5).
-- Status: Validierung ausstehend. Xcode ⌘ B und TrainingProgressWindowTests, dann Simulator/iPhone: Auswahlbeschriftung, Wischen/Zoom → Eigener Zeitraum, Von–Bis übernehmen/abbrechen, einzelne Tage, leeren Bereich, erneut bearbeiten und Rückkehr zu Voreinstellungen prüfen. Hier kein Swift/Xcode-Lauf möglich.
+- Status: Validierung ausstehend. Xcode ⌘ B und TrainingProgressWindowTests, dann Simulator/iPhone: Auswahlbeschriftung, Wischen erhält z. B. 1 Monat, wirksamer Zoom → Eigener Zeitraum, Von–Bis übernehmen/abbrechen, einzelne Tage, leeren Bereich, erneut bearbeiten und Rückkehr zu Voreinstellungen prüfen. Hier kein Swift/Xcode-Lauf möglich.
 
 
 ### t56 – Exportdialoge nach erfolgreichem Export schließen (0.22.0; Validierung ausstehend)
