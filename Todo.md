@@ -4,32 +4,6 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Open
 
-
-### t50 – Simulator-Test mit Florians eigenen Trainingsdaten (Prio 1)
-
-- Status: Validierung ausstehend.
-- Die korrigierte Datei `Trainuvo_Import_korrigiert.csv` mit Florians eigenen Trainingsdaten im Simulator importieren; nicht nur Beispieldaten verwenden.
-- Dateiaustausch: Mac → Simulator per Finder am 28.11.2026 von Florian erfolgreich bestätigt. Allgemeine Dateien-Ablage über group.com.apple.FileProvider.LocalStorage und deren Unterordner File Provider Storage verwenden; Anleitung in DeveloperDocu.md. Trainuvo-App-Ordner in dieser Simulatorinstallation nicht zugänglich. Export-/Roundtrip-Prüfung weiterhin ausstehend.
-- Importvorschau, Übungszuordnung, Datumsfolge, Satzgruppen einschließlich 0 kg, Arbeitsgruppen und Bewertungen mit der korrigierten Excel abgleichen.
-- CSV wieder exportieren und den Roundtrip sowie erneuten Import ohne unbeabsichtigte Duplikate prüfen. Ergebnisse bei t49 dokumentieren.
-- Persönliche Trainingsdateien bleiben außerhalb des Repositorys.
-- Stand 28.11.2026 laut Florian: Ein erster Import war erfolgreich. Bei eindeutig passenden Übungsnamen erfolgt die Zuordnung automatisch; eine gesonderte Zuordnungsabfrage ist dann nicht erforderlich. Daraus keine vollständige Datensatz-/Export-/Wiederholungsimport-Abnahme ableiten.
-- Gesamtexport am 28.11.2026 gegen die korrigierte Importdatei geprüft: 791 von 794 historischen Trainings einschließlich IDs und sämtlicher Gruppen/Werte unverändert enthalten; Formatnormalisierung berücksichtigt. Drei zusätzliche Einträge an einem bereits belegten Übungstag fehlen; mögliche abgewählte Konflikte, Auswahlabsicht noch zu klären. Export enthält außerdem 13 zusätzliche Trainings, insgesamt 804 Trainings mit 1.730 Satzgruppen. Keine ungültige Gruppierung und keine neu entstandenen inhaltsgleichen Duplikate festgestellt. Wiederholungsimport und Export-Wiederimport noch nicht bestätigt; t50 bleibt offen.
-- Nächster Test auf Florians iPhone vorgesehen: neuen Build zunächst ausschließlich Florian über TestFlight bereitstellen; noch keine Freigabe für andere Tester oder öffentliche Veröffentlichung.
-
-- Florian bestätigt nach dem Gesamtexport-Test: Beim erneuten Import werden alle Trainings als identisch erkannt; kein Training ist auswählbar und Importieren bleibt deaktiviert. Wiederimport-/Duplikaterkennung für diesen vollständig identischen Datenbestand damit bestanden. Kein tatsächlicher Save erforderlich. Die zuvor dokumentierte fehlende Bestätigung dieses Tests ist damit überholt; Absicht der drei fehlenden historischen Zusatzeinträge und übrige nicht bestätigte Prüfungen bleiben offen.
-
-- Florian akzeptiert die drei im Export fehlenden historischen Zusatzeinträge als unerhebliche Abweichung (28.11.2026). Keine Nachbearbeitung oder erneute Importauswahl dafür erforderlich; dieser Klärungspunkt ist erledigt. CSV-Erhalt der 791 übernommenen historischen Trainings, Gesamtexport und Erkennung des vollständig identischen Wiederimports sind für den geprüften Bestand bestätigt. Nicht separat bestätigte Bedien-/Neustarttests bleiben davon unberührt.
-
-
-### t45 – Öffentliche App-Store-Veröffentlichung (Prio 3)
-
-- Erste öffentliche Veröffentlichung von Trainuvo vorbereiten und gemeinsam durchführen; separat von TestFlight.
-- App-Store-Texte, Screenshots, Support-/Datenschutzangaben, App-Informationen und erforderliche Compliance-Angaben vervollständigen. Händlerstatus und vorgesehene Länder einschließlich Deutschland vor Freigabe prüfen.
-- Getesteten Build auswählen, App Review und Veröffentlichung begleiten; tatsächliche öffentliche Verfügbarkeit anschließend kontrollieren.
-- Öffentlichen Versions-/Buildstand mit interner Version, Tag/Commit und Datum in AppStoreRelease.md dokumentieren. Bisher keine öffentliche Veröffentlichung bestätigt.
-- Dieser Eintrag ist eine Planungsaufgabe, noch kein Auftrag zum Einreichen oder Veröffentlichen.
-
 ### t52 – Tagesnotizen per CSV exportieren und importieren (Prio 3)
 
 - Status: noch zu bearbeiten.
@@ -38,6 +12,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Abweichende Notizen innerhalb der Datei oder gegenüber bestehenden Tagesnotizen als Konflikt behandeln und ausdrücklich entscheiden lassen; vorhandene Notizen niemals still überschreiben.
 - Tage mit Notiz ohne Training durch reine Notizzeilen unterstützen; genaue Darstellung vor der Umsetzung festlegen.
 - Bisherige CSV-Dateien ohne Notizspalte weiterhin importieren. Roundtrip, wiederholten Import, Sonderzeichen, reine Notiztage und Konflikt-/Abbruchfälle testen.
+
+### t45 – Öffentliche App-Store-Veröffentlichung (Prio 5)
+
+- Erste öffentliche Veröffentlichung von Trainuvo vorbereiten und gemeinsam durchführen; separat von TestFlight.
+- App-Store-Texte, Screenshots, Support-/Datenschutzangaben, App-Informationen und erforderliche Compliance-Angaben vervollständigen. Händlerstatus und vorgesehene Länder einschließlich Deutschland vor Freigabe prüfen.
+- Getesteten Build auswählen, App Review und Veröffentlichung begleiten; tatsächliche öffentliche Verfügbarkeit anschließend kontrollieren.
+- Öffentlichen Versions-/Buildstand mit interner Version, Tag/Commit und Datum in AppStoreRelease.md dokumentieren. Bisher keine öffentliche Veröffentlichung bestätigt.
+- Dieser Eintrag ist eine Planungsaufgabe, noch kein Auftrag zum Einreichen oder Veröffentlichen.
 
 ### t57 – UI-Tests auf Laufzeit und Zuverlässigkeit prüfen (Prio 5)
 
@@ -52,6 +34,16 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Auf Wunsch von Florian zurückgestellt. App-Oberfläche, Hilfe und Fehlermeldungen später auf Deutsch und Englisch bereitstellen.
 
 ## Done
+
+### t50 – Test mit Florians eigenen Trainingsdaten (0.23.0; erledigt)
+
+- Status: erledigt. Florian erklärt t50 am 29.11.2026 ausdrücklich für abgeschlossen.
+- Import der korrigierten Trainingsdatei, Export-/Datenvergleich und Wiederimport-/Duplikaterkennung mit den eigenen Trainingsdaten abgenommen. Die vorher noch ausstehende Gesamtvalidierung dieses Todos ist damit abgeschlossen.
+- Im geprüften Gesamtexport: 791 übernommene historische Trainings mit sämtlichen Gruppen/Werten unverändert, insgesamt 804 Trainings und 1.730 Satzgruppen einschließlich 13 zusätzlicher Trainings. Drei nicht übernommene historische Zusatzeinträge hatte Florian ausdrücklich als unerheblich akzeptiert; keine Nachbearbeitung erforderlich.
+- Vollständig identischer Wiederimport wird erkannt: keine auswählbaren Trainings, Importieren deaktiviert. Persönliche Trainingsdateien bleiben außerhalb des Repositorys.
+- Finder-Dateiaustausch über die allgemeine lokale Dateien-Ablage des Simulators war am 28.11.2026 erfolgreich; Anleitung bleibt in DeveloperDocu.md.
+- Die gesonderten Todo-Abnahmen für Diagramm/Pinch, Bereichslöschung, Dialogabschluss und UI-Tests werden durch den Abschluss von t50 nicht pauschal mit erledigt.
+
 
 ### t58 – Sichtbare Diagramm-Zeitraumwahl und eigener Von–Bis-Zeitraum (0.23.0; Validierung ausstehend)
 
