@@ -45,15 +45,13 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Die gesonderten Todo-Abnahmen für Diagramm/Pinch, Bereichslöschung, Dialogabschluss und UI-Tests werden durch den Abschluss von t50 nicht pauschal mit erledigt.
 
 
-### t58 – Sichtbare Diagramm-Zeitraumwahl und eigener Von–Bis-Zeitraum (0.23.0; Validierung ausstehend)
+### t58 – Sichtbare Diagramm-Zeitraumwahl und eigener Von–Bis-Zeitraum (0.23.0; vorläufig abgenommen)
 
-- Florian bestätigt am 29.11.2026 „passt so“ nach der Präzisierung, dass Wischen die Zeitraumbezeichnung erhält, und kündigt den TestFlight-Upload an. Bedienfreigabe für diesen Stand erteilt; getrennte Pinch-/Sommerzeit-/Fehlerfall- und automatisierte Testergebnisse weiterhin nicht pauschal als bestanden gewertet.
-
-- Menü-Picker zeigt aktuelle Voreinstellung statt dauerhaft Zeitraum. 1/3/6 Monate, 1 Jahr, Alles und Eigener Zeitraum. Wischen verschiebt den Ausschnitt bei gleichbleibender Länge und erhält die Dropdown-Auswahl. Nur Zoom mit Längenänderung oder eine übernommene eigene Von–Bis-Auswahl wechseln auf Eigener Zeitraum; wirkungsloser Pinch an der Grenze behält die Auswahl. Präzisierung innerhalb 0.23.0.
-- Von–Bis-Dialog mit Übernehmen/Abbrechen, Datumsbereich unter dem Picker jederzeit editierbar. Entwurf verändert das Diagramm erst nach Übernehmen, beide Kalendertage exakt enthalten, auch einzelne Sommerzeit-Tage. Von nach Bis und Zukunft gesperrt. Frühere Bereiche ohne Punkte möglich; Voreinstellungen setzen die eigene Achserweiterung zurück.
-- Reine Berechnungstests für exakte Tage, Sommerzeit, leere/frühe und ungültige Bereiche sowie kurze Fenster ergänzt. Native Chartgesten beibehalten, keine neue Touch-Fläche oder lange UI-Tests (t57 bleibt Prio 5).
-- Status: Validierung ausstehend. Xcode ⌘ B und TrainingProgressWindowTests, dann Simulator/iPhone: Auswahlbeschriftung, Wischen erhält z. B. 1 Monat, wirksamer Zoom → Eigener Zeitraum, Von–Bis übernehmen/abbrechen, einzelne Tage, leeren Bereich, erneut bearbeiten und Rückkehr zu Voreinstellungen prüfen. Hier kein Swift/Xcode-Lauf möglich.
-
+- Status: vorläufig abgenommen. Nach der Bedienfreigabe „passt so“ bestätigt Florian am 29.11.2026 t51/t58 erneut: Wischen ist gut; die noch nicht optimale Zoom-Geste ist vorerst akzeptiert. Kein aktueller Änderungsauftrag.
+- Menü-Picker zeigt 1/3/6 Monate, 1 Jahr, Alles oder Eigener Zeitraum. Wischen erhält die Länge und Dropdown-Auswahl. Nur ein Zoom mit tatsächlicher Längenänderung oder eine übernommene eigene Von–Bis-Auswahl wechselt auf Eigener Zeitraum; wirkungsloser Pinch an einer Grenze erhält die Auswahl.
+- Von–Bis-Dialog mit Übernehmen/Abbrechen; Datumsbereich unter dem Picker jederzeit editierbar. Entwurf gilt erst nach Übernehmen, beide lokalen Kalendertage exakt einschließlich. Einzelne Sommerzeit-Tage und frühe leere Bereiche unterstützt; umgekehrte/zukünftige Bereiche gesperrt. Voreinstellungen setzen die eigene Achserweiterung zurück.
+- Reine Berechnungstests für exakte Tage, Sommerzeit, kurze und ungültige Bereiche ergänzt. Vorläufige Bedienabnahme ist keine pauschale Bestätigung sämtlicher automatisierter oder Sonderfalltests.
+- Native Chartgesten erhalten; keine neue Touch-Fläche oder lange UI-Testautomatik. t57 bleibt separat mit Prio 5 zurückgestellt.
 
 ### t56 – Exportdialoge nach erfolgreichem Export schließen (0.22.0; Validierung ausstehend)
 
@@ -93,19 +91,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Status: Validierung ausstehend. UI-Tests für normale/sehr große Schrift, sichtbare Importaktion nach Scrollen, Abbrechen und erneutes Öffnen ergänzt. Xcode ⌘ B/⌘ U, iPhone/iPad inklusive großer Schrift und Tastatur sowie Datei speichern/Import bestätigen/abbrechen prüfen.
 - Build 14 laut Florian bereits erfolgreich hochgeladen; nächste Zuordnung intern 0.20.1 / extern 1.0.0 (15), noch kein Upload bestätigt.
 
-### t51 – Trainingsdaten visualisieren (0.20.0; Gestenkorrektur 0.22.1; Validierung ausstehend)
+### t51 – Trainingsdaten visualisieren (0.20.0; Gesten bis 0.23.0; vorläufig abgenommen)
 
-- Florian bestätigt nach 0.22.1: Wischen funktioniert; Pinch-Zoom im Simulator noch nicht durchführbar, iPhone-Zoomabnahme weiter offen. Zeitraumwahl/Von–Bis ab 0.23.0 unter t58. Ältere vollständige Gesten-Fehlermeldung ist damit für Wischen überholt.
-
-- Neuer Testbefund: Wischen und Zoom funktionieren laut Florian weder im Simulator noch auf dem iPhone. Build 15 (intern 0.22.0) erfolgreich hochgeladen, am 29.11.2026 bestätigt. Korrektur 0.22.1 / Build 16: transparente interaktive Overlay-Fläche entfernt, Tap und MagnifyGesture über chartGesture zusammengeführt, Punktwahl per chartXSelection auf sichtbare Tage normalisiert. Vermuteter Gestenkonflikt, ohne lokalen Gerätelauf noch kein bestätigter Fix.
-- Erneute Abnahme erforderlich: in 1 Monat horizontal verschieben und Änderung des Datumsbereichs prüfen; Zwei-Finger-Zoom hinein/heraus, Grenzen, Punktwahl nach Scrollen/Zoom und vertikales Scrollen über dem Chart prüfen. Alles ist bereits die maximale Ansicht, zum Zoomen dort zunächst hineinzoomen. Xcode ⌘ B/⌘ U und iPhone/iPad/Simulator ausstehend; keine neue langsame UI-Testautomatik (t57 bleibt Prio 5).
-
-- Bestätigter Umfang umgesetzt: Gewichtsdiagramm oberhalb des Verlaufs je Kraftübung, blaue Linie, höchstes Arbeitsgewicht je Tag, aktuelle Ziellinie gestrichelt. 1/3/6 Monate, 1 Jahr oder Alles bis heute; Standard 6 Monate.
-- Antippen zeigt Datum, Arbeitsgewicht, Satzvorgabe und Bewertung aller Trainings des Tages. Mehrere Einträge bleiben getrennt erhalten; keine numerische Auswertung freier Angaben bei Satzübung/Andere.
-- Leerer Zeitraum, einzelner Tag, 0 kg und VoiceOver-Tagesauswahl berücksichtigt. Keine Änderung an Trainingsdaten, Modell V4 oder CloudKit-Schema.
-- Berechnungstests ergänzt. Ausstehend: Xcode ⌘ B/⌘ U, iPhone-/iPad-Sichtprüfung mit t50-Daten, Punktwahl bei mehreren Trainings am Tag, Zielwert ober-/unterhalb des Verlaufs, alle Zeiträume, Hell/Dunkel, große Schrift und VoiceOver. Status: Validierung ausstehend.
-- Darstellung in 0.20.2 angepasst: Überschrift Trainingsverlauf, erklärenden Diagrammhinweis entfernt, doppelte Listenüberschrift bei Krafttraining vermieden. Zielwert und Tagesdetails erhalten; Xcode-/Sichtprüfung ausstehend.
-- 0.21.0 nach Zustimmung umgesetzt: horizontales Wischen über gesamte Historie, Pinch-Zoom um die Ausschnittmitte, mindestens sieben Tage; Datumsbereich sichtbar, Zeitraummenü setzt auch dieselbe Voreinstellung erneut zurück. Punktwahl/VoiceOver auf sichtbare Tage begrenzt, Gewichtsskala beim Navigieren stabil. Reine Zeitfensterlogik mit Grenz-/Kalender-/Zoomtests ergänzt. Ausstehend: ⌘ B/⌘ U und iPhone-Test mit eigenen importierten Daten: Wischen in alte Monate, Pinch hinein/heraus, Grenzen, Punktwahl nach Navigation, wiederholter Zoom/Abbruch und vertikales Scrollen direkt über dem Chart.
+- Status: vorläufig abgenommen. Florian bestätigt am 29.11.2026 für t51/t58: Wischen ist gut; die Zoom-Geste ist noch nicht optimal, wird aber vorerst als akzeptabel angenommen. Die zuvor offene manuelle Gestenabnahme ist damit für diese Testrunde abgeschlossen.
+- Verbleibende Einschränkung: Bedienkomfort der Zoom-Geste könnte verbessert werden. Aktuell keine weitere Korrektur oder zusätzliche Aufgabe beauftragt.
+- Diagramm je Kraftübung: höchstes Arbeitsgewicht je lokalem Kalendertag, Zielwert gestrichelt, Tagesdetails mit allen zugehörigen Trainings, Satzvorgaben und Bewertungen. Aufwärmgruppen bleiben unberücksichtigt; keine kg-Auswertung für Satzübung/Andere.
+- Zeitraumauswahl und eigener Von–Bis-Bereich siehe t58. Wischen verschiebt bei gleicher Länge; Zoom verändert den Ausschnitt. Diagrammüberschrift Trainingsverlauf, ohne doppelten Listenheader oder erklärenden Absatz unter dem Chart.
+- Die frühere Meldung vollständig ausgefallener Wisch-/Zoomgesten und die spätere noch offene Zoomabnahme sind durch diese Rückmeldung überholt. Technische Korrekturen und frühere Testbefunde bleiben im Changelog dokumentiert.
+- Berechnungstests ergänzt; diese Rückmeldung bestätigt keine getrennte Ausführung aller automatisierten Tests, Sommerzeit-/Fehlerfälle oder Accessibility-Prüfungen. Keine Änderungen an Trainingsdaten, Modell V4 oder CloudKit-Schema.
 
 ### t49 – Gemeinsamer CSV-Import/-Export mit allen Satzgruppen (0.19.0; Bedienung 0.19.1, Buildkorrektur 0.19.2)
 
