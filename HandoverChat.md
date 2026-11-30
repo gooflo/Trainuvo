@@ -2,6 +2,10 @@
 
 Stand: 30.11.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
 
+## Startprompt für einen neuen Chat
+
+> Wir arbeiten an Trainuvo weiter. Bitte lies alle Markdown-Dateien im Repository, insbesondere HandoverChat.md, prüfe den aktuellen Stand und setze unsere Arbeit dort fort.
+
 ## Versions- und Release-Stand
 
 | Stand | Version / Referenz |
