@@ -5,6 +5,17 @@ import Testing
 
 @MainActor
 struct TrainingDayNoteTests {
+    @Test func createsNoteOnArbitraryDayWithoutAnyExerciseOrTraining() throws {
+        let store = try container()
+        let context = ModelContext(store)
+        let day = try #require(Calendar.current.date(from: DateComponents(year: 2025, month: 3, day: 10)))
+        try TrainingDayNote.save(text: "Nur Notiz", date: day, in: context)
+        let notes = try context.fetch(FetchDescriptor<TrainingDayNote>())
+        #expect(try context.fetchCount(FetchDescriptor<Exercise>()) == 0)
+        #expect(try context.fetchCount(FetchDescriptor<TrainingEntry>()) == 0)
+        #expect(TrainingDaySummary.grouped([], notes: notes).first?.date == Calendar.current.startOfDay(for: day))
+        #expect(notes.first?.text == "Nur Notiz")
+    }
     private func container() throws -> ModelContainer {
         let schema = Schema([Item.self, Exercise.self, TrainingEntry.self, SetGroup.self, ExerciseSetTemplate.self, TrainingDayNote.self])
         return try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)])

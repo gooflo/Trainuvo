@@ -7,6 +7,7 @@ struct ContentView: View {
     @Query(sort: \TrainingEntry.date, order: .reverse) private var entries: [TrainingEntry]
     @Query private var dayNotes: [TrainingDayNote]
     @State private var noteDay: NoteDay?
+    @State private var addingDayNote = false
     private struct NoteDay: Identifiable { let date: Date; var id: Date { date } }
     @State private var showingExercise = false
     @State private var showingHiddenExercises = false
@@ -99,17 +100,28 @@ struct ContentView: View {
                             }
                         }
                     }
-                    if !trainingDays.isEmpty {
+                    // The entry point is also visible before the first training or note.
+                    VStack(alignment: .leading, spacing: 16) {
                         VStack(alignment: .leading, spacing: 8) {
                             Rectangle()
                                 .fill(Color.secondary.opacity(0.6))
                                 .frame(height: 3)
                                 .accessibilityHidden(true)
-                            Text("Trainings")
-                                .font(.title2.bold())
-                                .frame(maxWidth: .infinity)
-                                .multilineTextAlignment(.center)
-                                .accessibilityAddTraits(.isHeader)
+                            HStack {
+                                Color.clear.frame(width: 44, height: 1).accessibilityHidden(true)
+                                Text("Trainings")
+                                    .font(.title2.bold())
+                                    .frame(maxWidth: .infinity)
+                                    .multilineTextAlignment(.center)
+                                    .accessibilityAddTraits(.isHeader)
+                                Button {
+                                    addingDayNote = true
+                                } label: {
+                                    Image(systemName: "note.text.badge.plus")
+                                        .frame(width: 44, height: 44)
+                                }
+                                .accessibilityLabel("Tagesnotiz anlegen")
+                            }
                             Rectangle()
                                 .fill(Color.secondary.opacity(0.6))
                                 .frame(height: 3)
@@ -173,6 +185,7 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showingExercise) { ExerciseEditor() }
             .sheet(item: $noteDay) { day in TrainingDayNoteEditor(date: day.date) }
+            .sheet(isPresented: $addingDayNote) { TrainingDayNoteEditor(date: Date(), allowsDateSelection: true) }
             .sheet(isPresented: $showingHelp) { HelpView() }
             .sheet(isPresented: $showingSettings) { SettingsView() }
             .sheet(item: $quickTrainingExercise) { exercise in
@@ -662,7 +675,7 @@ private struct HelpView: View {
                     Text("Die Aktionen Text kopieren, Textdatei, Excel, Krafttrainings (CSV) und JSON stehen gemeinsam unter Export. Bei allen Dateiformaten kannst du vor dem Teilen den Dateinamen ändern. Standard ist Trainuvo_Export mit passender Dateiendung. Mit Sichern/Exportieren öffnest du das Systemmenü und kannst die Datei über In Dateien sichern speichern. Abbrechen verwirft den Dateinamendialog. JSON und Excel enthalten auch Aufwärmsätze und alle freien Trainingseinheiten. Die Dateiendung wird automatisch ergänzt.")
                 }
                 Section("Kommentar zum Trainingstag") {
-                    Text("Über das Notizsymbol neben dem Datum kannst du einen gemeinsamen Kommentar für alle Übungen dieses Tages erfassen oder bearbeiten. Er erscheint unter den Übungen. Abbrechen verwirft Änderungen. Löschen entfernt nur den Kommentar nach Bestätigung. Auch ohne verbleibende Trainings bleibt ein kommentierter Tag sichtbar. Die Exporte enthalten den Tageskommentar ebenfalls.")
+                    Text("Über das Notiz-Plus neben Trainings kannst du eine Tagesnotiz mit frei wählbarem Datum auch ohne Training anlegen. Über das Notizsymbol neben dem Datum bearbeitest du den Kommentar dieses Tages. Er gilt für alle Übungen und erscheint unter ihnen. Abbrechen verwirft Änderungen. Löschen entfernt nur den Kommentar nach Bestätigung. Auch ohne verbleibende Trainings bleibt ein kommentierter Tag sichtbar. Die Exporte enthalten den Tageskommentar ebenfalls.")
                 }
                 Section("Datenspeicherung") {
                     Text("Deine Daten werden lokal gespeichert und über iCloud privat mit deinen Geräten desselben Apple-Accounts synchronisiert. Ohne Internet kannst du weiterarbeiten. Der Abgleich erfolgt zeitversetzt. Am Ende der Einstellungen findest du einen kurzen Hinweis zur iCloud-Synchronisierung.")

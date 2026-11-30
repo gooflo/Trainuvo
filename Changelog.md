@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.0 – Tagesnotizen direkt anlegen
+
+- Notiz-Plus neben Trainings öffnet den Tageskommentar mit frei wählbarem Datum, auch ohne vorhandene Trainings oder Übungen. Heute vorbelegt; vorhandene Notiz des gewählten Tages wird angezeigt, Entwürfe bleiben beim Datumswechsel getrennt.
+- Leere Notizen nicht speichern; Löschen weiterhin ausdrücklich bestätigen. Kein Schemawechsel. Test für reine Notizpersistenz ergänzt; Xcode-/Simulatortest ausstehend.
+- Intern 0.25.0 / extern 1.0.0 (17) vorbereitet, sofern Build 17 noch nicht hochgeladen wurde. Letzter bestätigter Upload: 1.0.0 (16), intern 0.23.0.
+
 ## 0.24.0 – Tagesnotizen per CSV austauschen
 
 - CSV um Tagesnotiz erweitert; Export wiederholt die Notiz pro Satzgruppe, reine Notiztage werden separat dargestellt. Vorherige Acht- und Vier-Spaltenformate bleiben lesbar.

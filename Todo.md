@@ -26,6 +26,11 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Done
 
+### t59 – Reine Tagesnotizen direkt anlegen (0.25.0; Validierung ausstehend)
+
+- Notiz-Plus neben Trainings immer sichtbar. Datum frei wählbar, heute vorbelegt; bestehende Notiz laden. Beim Wechsel zum anderen Datum getrennte Entwürfe erhalten, nur gewählte Notiz speichern. Kein Training oder Übung nötig. Leerer Text nicht speicherbar; Löschen weiterhin nur bestätigt.
+- Xcode-Build, TrainingDayNoteTests und Simulatorprüfung (leere App, früheres Datum, Datumswechsel, bestehende Notiz, Abbrechen) ausstehend. Kein Modellwechsel.
+
 ### t52 – Tagesnotizen per CSV exportieren und importieren (0.24.0; Validierung ausstehend)
 
 - Neunte Spalte Tagesnotiz, pro Kalendertag dedupliziert; reine Notizzeilen lassen alle Felder außer Datum und Tagesnotiz leer. Altes Acht- und Vier-Spaltenformat weiterhin importierbar.

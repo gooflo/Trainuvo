@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.24.0 – Vorabversion**
+**Interner Entwicklungsstand: 0.25.0 – Vorabversion**
 
 ## Übungstypen
 
@@ -21,6 +21,8 @@ Bei Andere lassen sich pro Trainingseinheit zwei freie Angaben speichern. Mindes
 Jeder Eintrag speichert seinen Typ. Beim Wechsel des Übungstyps bleiben bestehende Trainings in ihrer ursprünglichen Form bearbeitbar. Vorlagen werden je Typ erhalten. Frühere Typen Ergometer, Schwimmen und Joggen erscheinen als **Andere**, einschließlich ihrer bisherigen Texte und Vorlagen. Es werden dabei keine gespeicherten Trainings gelöscht.
 
 ## Funktionen
+
+- Notiz-Plus neben Trainings: Tagesnotiz mit frei wählbarem Datum direkt anlegen, auch ohne ein Training; vorhandene Notizen bearbeiten.
 
 - Trainings aller Übungen über **Einstellungen → Trainings nach Zeitraum löschen** mit Von–Bis-Auswahl entfernen. Beide Tage zählen mit; Vorschau und ausdrückliche Bestätigung vor der Löschung. Übungen, Ziele, Vorlagen und Tagesnotizen bleiben erhalten. Die Löschung synchronisiert über iCloud.
 - Nach erfolgreichem CSV-Import schließt sich der Importdialog automatisch; eine einmalige Erfolgsmeldung erscheint in den Einstellungen bzw. der Übungsansicht. Fehler lassen den Import geöffnet.
@@ -149,7 +151,7 @@ Der nach Tagen gruppierte Verlauf auf der Startseite trägt die Überschrift „
 
 Vor dem Teilen von Textdatei, Excel und JSON erscheint die Dateinamen-Eingabe analog Cashuvo. Standard ist Trainuvo_Export.txt, Trainuvo_Export.xlsx bzw. Trainuvo_Export.json. Der Name ist frei änderbar; die feste Dateiendung steht rechts daneben und wird automatisch ergänzt. Eine bereits eingegebene passende Endung wird nicht doppelt angehängt. Abbrechen verwirft den Dialog. Leere Namen, Pfadtrenner, Doppelpunkte und Steuerzeichen sind nicht erlaubt. Text kopieren benötigt keinen Dateinamen.
 
-Nächster Upload vorbereitet: extern **1.0.0 (17)**, intern **0.24.0**. Letzter bestätigter Upload **1.0.0 (16)** / intern **0.23.0**, Tag `v0.23.0`, Commit `52e705d`. Zunächst nur eigener Test, keine öffentliche Veröffentlichung. Build 17 vor Upload auf Verfügbarkeit prüfen. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
+Nächster Upload vorbereitet: extern **1.0.0 (17)**, intern **0.25.0**, sofern Build 17 noch frei ist. Letzter bestätigter Upload **1.0.0 (16)** / intern **0.23.0**, Tag `v0.23.0`, Commit `52e705d`. Zunächst nur eigener Test, keine öffentliche Veröffentlichung. Build 17 vor Upload auf Verfügbarkeit prüfen. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
 
 
 ## iCloud ab 0.13.0
