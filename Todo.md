@@ -33,7 +33,7 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ### t52 – Tagesnotizen per CSV exportieren und importieren (0.24.0; Validierung ausstehend)
 
-- Neunte Spalte Tagesnotiz, pro Kalendertag dedupliziert; reine Notizzeilen lassen alle Felder außer Datum und Tagesnotiz leer. Altes Acht- und Vier-Spaltenformat weiterhin importierbar.
+- Neunte Spalte Tagesnotiz, pro Kalendertag dedupliziert; seit 0.25.1 Export nur einmal in erster Zeile des Datums, Regressionstest ergänzt; reine Notizzeilen lassen alle Felder außer Datum und Tagesnotiz leer. Altes Acht- und Vier-Spaltenformat weiterhin importierbar.
 - Gesamtexport enthält alle Notiztage, Einzelexport die Notizen der exportierten Trainingstage. Sonderzeichen und Zeilenumbrüche erhalten.
 - Notizen separat auswählbar, auch bei identischen Trainings. Konflikte zunächst abgewählt; ausdrückliche Auswahl einer Dateivariante oder vorhandene Notiz behalten. Aktuellen Bestand vor atomarem Save erneut prüfen.
 - Xcode-Build, TrainingCSVImportTests, Roundtrip, Notiz-Nachimport, Konfliktwahl und Abbruch im Simulator/auf Gerät noch ausstehend. Modell V4 unverändert.

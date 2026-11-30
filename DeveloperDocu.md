@@ -1,6 +1,6 @@
 # Trainuvo – Entwicklerdokumentation
 
-Interne Version **0.25.0**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+Interne Version **0.25.1**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
 
 ## Einrichtung und Build
 
@@ -24,7 +24,7 @@ Das vorhandene Projekt nutzt das Xcode-27.2-Format `project.xcproj` und Ordner m
 | TrainingEditors.swift | Eingabeentwürfe, Validierung und explizites Speichern |
 | Item.swift / TrainingDayNote.swift | Verweise auf die in TrainingModels.swift versionierten Modelle |
 
-Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.25.0) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Anzeige: Version 1.0.0 (17), v0.25.0. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (17) geplant, sofern frei; letzter bestätigter Upload 1.0.0 (16), intern 0.23.0, Tag v0.23.0 / Commit 52e705d. Buildnummer vor Upload prüfen.
+Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.25.1) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Anzeige: Version 1.0.0 (17), v0.25.1. Fehlende Metadaten erscheinen als „–“. Nächster Upload extern 1.0.0 (17) geplant, sofern frei; letzter bestätigter Upload 1.0.0 (16), intern 0.23.0, Tag v0.23.0 / Commit 52e705d. Buildnummer vor Upload prüfen.
 
 ### Reine Tagesnotizen direkt anlegen t59 – 0.25.0
 
@@ -32,11 +32,11 @@ ContentView zeigt den Trainingsheader samt Notiz-Plus auch ohne Tagesdaten. Trai
 
 ### CSV-Tagesnotizen t52 – 0.24.0
 
-TrainingCSV unterstützt neun Spalten; frühere acht und vier bleiben lesbar. Tagesnotiz wird unverändert geparst (Quotes, Semikolon, CR/LF bleiben erhalten), nach lokalem Kalendertag gruppiert und dedupliziert. Reine Notizzeilen dürfen ausschließlich Datum und Tagesnotiz enthalten. Leere Notizen sind keine Löschanweisung. Grenze 10.000 logische Datenzeilen, 2 MB einschließlich Export-BOM. TrainingCSVExport gruppiert nach Tag; Notizen für alle Trainingszeilen wiederholen, bei fehlendem Krafttraining eine reine Notizzeile. Einzel-CSV filtert Notizen auf die exportierten Trainingstage; andere Einzelexportformate unverändert.
+TrainingCSV unterstützt neun Spalten; frühere acht und vier bleiben lesbar. Tagesnotiz wird unverändert geparst (Quotes, Semikolon, CR/LF bleiben erhalten), nach lokalem Kalendertag gruppiert und dedupliziert. Reine Notizzeilen dürfen ausschließlich Datum und Tagesnotiz enthalten. Leere Notizen sind keine Löschanweisung. Grenze 10.000 logische Datenzeilen, 2 MB einschließlich Export-BOM. TrainingCSVExport gruppiert nach Tag; seit 0.25.1 Notizen ausschließlich in der ersten Trainingszeile jedes Tages ausgeben; weitere Notizfelder leer lassen, alle Felder quoten, bei fehlendem Krafttraining eine reine Notizzeile. Einzel-CSV filtert Notizen auf die exportierten Trainingstage; andere Einzelexportformate unverändert.
 
 TrainingCSVImport.notePreview zeigt bestehende kombinierte Notiz und Dateivarianten. Eindeutig neue Notizen vorausgewählt, identische übersprungen, Konflikte initial ohne Auswahl. NoteChoice enthält Vorschau und ausdrücklich gewählte Variante; Save vergleicht Vorschau mit neu geladenem Bestand. Auswahl unabhängig von Trainings; eine vorhandene Notiz wird nur bei bestätigter Wahl ersetzt (ggf. mehrere synchronisierte Notizobjekte zusammengeführt). Notizen und Trainings werden im selben isolierten Kontext mit einem Save/Rollback übernommen; bestehende Trainings/Ziele/Vorlagen bleiben erhalten. Kein Schemawechsel.
 
-Abnahme: Xcode main pullen, ⌘ B und TrainingCSVImportTests ausführen. Beispiel-CSV mit Notiz auf mehreren Satzgruppen und einem reinen Notiztag importieren, erneut importieren (identisch), exportieren und Sonderzeichen vergleichen. Notizen bei bereits vorhandenen Trainings nachimportieren; abweichende Notiz zunächst abgewählt, Behalten/Ersetzen und Abbrechen prüfen. Im Einzel-CSV nur Trainingstage der Übung prüfen. Keine Swift-/Xcode-Tests in der aktuellen Umgebung möglich; Validierung ausstehend.
+Abnahme: Xcode main pullen, ⌘ B und TrainingCSVImportTests ausführen. Beispiel-CSV mit Notiz einmal pro Tag und einem reinen Notiztag importieren, erneut importieren (identisch), exportieren und Sonderzeichen vergleichen. Notizen bei bereits vorhandenen Trainings nachimportieren; abweichende Notiz zunächst abgewählt, Behalten/Ersetzen und Abbrechen prüfen. Im Einzel-CSV nur Trainingstage der Übung prüfen. Keine Swift-/Xcode-Tests in der aktuellen Umgebung möglich; Validierung ausstehend.
 
 ## Übungstypen und Einheiten in 0.9.0
 

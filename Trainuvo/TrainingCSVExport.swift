@@ -6,6 +6,7 @@ enum TrainingCSVExport {
         var lines = [TrainingCSV.header]
         let days = TrainingDaySummary.grouped(entries.filter { $0.activityType == .strength }, notes: notes, calendar: calendar)
         for day in days {
+            var note = day.noteText
             if day.entries.isEmpty {
                 lines.append(["", "", TrainingCSV.dateText(day.date, calendar: calendar), "", "", "", "", "", day.noteText].map(TrainingCSV.quoted).joined(separator: ";"))
             }
@@ -20,8 +21,9 @@ enum TrainingCSVExport {
                 }
                 for (index, group) in groups.enumerated() {
                     let fields = [entry.id.uuidString, exercise.name, TrainingCSV.dateText(entry.date, calendar: calendar),
-                                  String(index + 1), group.prescription, TrainingCSV.weightText(group.weight), group.isWorking ? "ja" : "nein", entry.effort?.symbol ?? "", day.noteText]
+                                  String(index + 1), group.prescription, TrainingCSV.weightText(group.weight), group.isWorking ? "ja" : "nein", entry.effort?.symbol ?? "", note]
                     lines.append(fields.map(TrainingCSV.quoted).joined(separator: ";"))
+                    note = ""
                 }
             }
         }

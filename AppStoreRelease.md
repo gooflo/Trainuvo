@@ -7,7 +7,7 @@
 
 ## Aktuelle TestFlight-Versionszuordnung
 
-- Nächster Upload vorbereitet: extern 1.0.0 (17), intern 0.25.0 (CSV-Tagesnotizen und Notiz-Plus), sofern Build 17 noch frei ist. Florian bestätigt erfolgreichen Upload von 1.0.0 (16), intern 0.23.0. Keine Freigabe weiterer Testgruppen oder öffentliche Veröffentlichung.
+- Nächster Upload vorbereitet: extern 1.0.0 (17), intern 0.25.1 (CSV-Tagesnotizen und Notiz-Plus), sofern Build 17 noch frei ist. Florian bestätigt erfolgreichen Upload von 1.0.0 (16), intern 0.23.0. Keine Freigabe weiterer Testgruppen oder öffentliche Veröffentlichung.
 
 - Letzter bestätigter Upload: extern 1.0.0 (16), intern 0.23.0. Tag v0.23.0 / Commit 52e705dda3ad632a2ec097322c676b6346976516. Zunächst weiterhin nur eigener Test.
 

@@ -24,6 +24,7 @@ struct TrainingCSVImportTests {
         let otherDay = try #require(calendar.date(byAdding: .day, value: -1, to: day))
         try context.save()
         let csv = try TrainingCSVExport.text([entry], notes: [TrainingDayNote(date: day, text: note, calendar: calendar), TrainingDayNote(date: otherDay, text: "Nur Notiz", calendar: calendar)], calendar: calendar)
+        #expect(csv.components(separatedBy: TrainingCSV.quoted(note)).count == 2)
         let document = try TrainingCSV.parse(csv, calendar: calendar)
         #expect(document.issues.isEmpty)
         #expect(document.rows.count == 2)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.25.1 – Tagesnotiz nur einmal je Datum exportieren
+
+- CSV enthält den Tageskommentar nur in der ersten Datenzeile des Datums, alle weiteren Notizfelder bleiben leer. Reine Notiztage, vorhandene Importformate und vollständiges Quoting bleiben erhalten. Regressionstest ergänzt; Xcode-Test ausstehend.
+- Intern 0.25.1 / extern 1.0.0 (17) vorbereitet, sofern Build 17 noch frei ist. Letzter bestätigter Upload 1.0.0 (16), intern 0.23.0.
+
 ## 0.25.0 – Tagesnotizen direkt anlegen
 
 - Notiz-Plus neben Trainings öffnet den Tageskommentar mit frei wählbarem Datum, auch ohne vorhandene Trainings oder Übungen. Heute vorbelegt; vorhandene Notiz des gewählten Tages wird angezeigt, Entwürfe bleiben beim Datumswechsel getrennt.
