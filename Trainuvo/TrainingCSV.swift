@@ -4,7 +4,8 @@ import Foundation
 enum TrainingCSV {
     static let maximumBytes = 2_000_000
     static let maximumRows = 10_000
-    static let header = "Training-ID;Übung;Datum;Satzgruppe;Sätze;Gewicht;Arbeitsgruppe;Bewertung"
+    static let previousHeader = "Training-ID;Übung;Datum;Satzgruppe;Sätze;Gewicht;Arbeitsgruppe;Bewertung"
+    static let header = previousHeader + ";Tagesnotiz"
     static let legacyHeader = "Datum;Sätze;Gewicht;Bewertung"
 
     struct Row: Identifiable, Equatable {
@@ -45,6 +46,8 @@ enum TrainingCSV {
         var rows: [Row] = []
         var issues: [Issue] = []
         var isLegacy = false
+        // Distinct nonempty alternatives per local day, in file order.
+        var dayNotes: [Date: [String]] = [:]
 
         var trainings: [Training] {
             var order: [String] = []
@@ -85,23 +88,35 @@ enum TrainingCSV {
         guard text.utf8.count <= maximumBytes else { throw CSVError.message("Die Datei ist zu groß (maximal 2 MB).") }
         let records = try records(text.hasPrefix("\u{FEFF}") ? String(text.dropFirst()) : text)
         guard let first = records.first else { throw CSVError.message("Die Datei ist leer.") }
-        let headings = first.fields.map { $0.lowercased() }
+        let headings = first.fields.map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
         let legacy = headings == legacyHeader.lowercased().components(separatedBy: ";")
-        guard legacy || headings == header.lowercased().components(separatedBy: ";") else {
+        let hasNotes = headings == header.lowercased().components(separatedBy: ";")
+        guard legacy || hasNotes || headings == previousHeader.lowercased().components(separatedBy: ";") else {
             throw CSVError.message("Unbekannte Kopfzeile. Erwartet: \(header). Auch das bisherige Vier-Spalten-Format ist erlaubt.")
         }
-        guard records.count > 1 else { throw CSVError.message("Die Datei enthält keine Trainings.") }
-        guard records.count <= maximumRows + 1 else { throw CSVError.message("Maximal 10.000 Satzgruppen pro Datei sind erlaubt.") }
+        guard records.count > 1 else { throw CSVError.message("Die Datei enthält keine Trainings oder Tagesnotizen.") }
+        guard records.count <= maximumRows + 1 else { throw CSVError.message("Maximal 10.000 Datenzeilen pro Datei sind erlaubt.") }
         var result = Document(isLegacy: legacy)
         for record in records.dropFirst() {
-            let values = record.fields
+            let values = record.fields.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             func issue(_ message: String) { result.issues.append(Issue(line: record.line, message: message)) }
-            guard values.count == (legacy ? 4 : 8) else { issue("Falsche Spaltenzahl."); continue }
+            guard values.count == (legacy ? 4 : hasNotes ? 9 : 8) else { issue("Falsche Spaltenzahl."); continue }
             let dateText = values[legacy ? 0 : 2]
             let prescription = values[legacy ? 1 : 4]
             let weightText = values[legacy ? 2 : 5]
             let rating = values[legacy ? 3 : 7]
             guard let date = parseDate(dateText, calendar: calendar) else { issue("Ungültiges Datum. Erwartet: TT.MM.JJJJ."); continue }
+            let note = hasNotes ? record.fields[8] : ""
+            let hasNote = !note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            func addNote() {
+                guard hasNote else { return }
+                let day = calendar.startOfDay(for: date)
+                if !(result.dayNotes[day] ?? []).contains(note) { result.dayNotes[day, default: []].append(note) }
+            }
+            if hasNotes && [0, 1, 3, 4, 5, 6, 7].allSatisfy({ values[$0].isEmpty }) {
+                guard hasNote else { issue("Reine Notizzeile ohne Tagesnotiz."); continue }
+                addNote(); continue
+            }
             guard !prescription.isEmpty, prescription.count <= 200 else { issue("Satzvorgabe fehlt oder überschreitet 200 Zeichen."); continue }
             guard weightText.range(of: #"^[0-9]+([.,][0-9]+)?$"#, options: .regularExpression) != nil,
                   let weight = Double(weightText.replacingOccurrences(of: ",", with: ".")),
@@ -118,6 +133,7 @@ enum TrainingCSV {
                 row.position = position; row.isWorking = values[6].lowercased() == "ja"
             }
             result.rows.append(row)
+            addNote()
         }
         if !legacy {
             let grouped = Dictionary(grouping: result.rows) { $0.trainingID! }
@@ -186,7 +202,7 @@ enum TrainingCSV {
 
     /// Semicolon CSV including escaped quotes and embedded newlines in quoted fields.
     private static func records(_ input: String) throws -> [Record] {
-        let text = input.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+        let text = input
         var result: [Record] = []
         var fields: [String] = []
         var field = ""
@@ -194,27 +210,28 @@ enum TrainingCSV {
         var closed = false
         var line = 1
         var recordLine = 1
-        func finishField() { fields.append(field.trimmingCharacters(in: .whitespacesAndNewlines)); field = ""; closed = false }
+        func finishField() { fields.append(field); field = ""; closed = false }
         func finishRecord() {
             finishField()
-            if fields.count > 1 || fields.first != "" { result.append(Record(line: recordLine, fields: fields)) }
+            if fields.count > 1 || !(fields.first ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { result.append(Record(line: recordLine, fields: fields)) }
             fields = []
         }
         for character in text {
+            let newline = character == "\n" || character == "\r" || character == "\r\n"
             if quoted {
                 if character == "\"" { quoted = false; closed = true } else { field.append(character) }
             } else if closed {
                 if character == "\"" { field.append(character); quoted = true; closed = false }
                 else if character == ";" { finishField() }
-                else if character == "\n" { finishRecord() }
+                else if newline { finishRecord() }
                 else if !character.isWhitespace { throw CSVError.message("Zeile \(line): Ungültiges Zeichen nach Anführungszeichen.") }
             } else if character == "\"" {
                 guard field.trimmingCharacters(in: .whitespaces).isEmpty else { throw CSVError.message("Zeile \(line): Anführungszeichen bitte verdoppeln oder Feld vollständig zitieren.") }
                 field = ""; quoted = true
             } else if character == ";" { finishField() }
-            else if character == "\n" { finishRecord() }
+            else if newline { finishRecord() }
             else { field.append(character) }
-            if character == "\n" { line += 1; if !quoted { recordLine = line } }
+            if newline { line += 1; if !quoted { recordLine = line } }
         }
         guard !quoted else { throw CSVError.message("Zeile \(recordLine): Anführungszeichen nicht geschlossen.") }
         if !field.isEmpty || !fields.isEmpty || closed { finishRecord() }

@@ -29,7 +29,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Import und Export")
                 } footer: {
-                    Text("Krafttrainings mit allen Satzgruppen als CSV exportieren. In der Exportansicht stehen außerdem Text, Excel und JSON zur Verfügung.")
+                    Text("Krafttrainings mit allen Satzgruppen und Tagesnotizen als CSV exportieren. In der Exportansicht stehen außerdem Text, Excel und JSON zur Verfügung.")
                 }
                 Section {
                     Button {
@@ -47,7 +47,7 @@ struct SettingsView: View {
                     .accessibilityLabel("Krafttrainings importieren (CSV)")
                     .accessibilityIdentifier("trainingCSVImportEntry")
                 } footer: {
-                    Text("Krafttrainings aus einer CSV-Datei mit allen Satzgruppen importieren. Prüfe die Übungszuordnung und wähle neue Übungen in der Vorschau ausdrücklich aus.")
+                    Text("Krafttrainings und Tagesnotizen aus einer CSV-Datei importieren. Prüfe Übungszuordnung und Notizkonflikte in der Vorschau.")
                 }
                 Section {
                     Button("Trainings nach Zeitraum löschen", systemImage: "calendar.badge.minus", role: .destructive) {

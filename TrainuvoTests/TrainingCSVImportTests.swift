@@ -10,8 +10,60 @@ struct TrainingCSVImportTests {
         value.timeZone = TimeZone(identifier: "Europe/Berlin")!
         return value
     }
-    private let header = TrainingCSV.header + "\n"
+    private let header = TrainingCSV.previousHeader + "\n"
     private let legacy = TrainingCSV.legacyHeader + "\n"
+
+    @Test func notesRoundTripAndIndependentImport() throws {
+        let target = try container()
+        let context = ModelContext(target)
+        let exercise = Exercise(name: "Test", targetWeight: 100)
+        context.insert(exercise)
+        let day = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 18, hour: 12)))
+        let entry = addTraining(to: exercise, date: day, weights: [0, 60], context: context)
+        let note = "Test; \"Zitat\"\r\nzweite Zeile\n"
+        let otherDay = try #require(calendar.date(byAdding: .day, value: -1, to: day))
+        try context.save()
+        let csv = try TrainingCSVExport.text([entry], notes: [TrainingDayNote(date: day, text: note, calendar: calendar), TrainingDayNote(date: otherDay, text: "Nur Notiz", calendar: calendar)], calendar: calendar)
+        let document = try TrainingCSV.parse(csv, calendar: calendar)
+        #expect(document.issues.isEmpty)
+        #expect(document.rows.count == 2)
+        #expect(document.dayNotes[calendar.startOfDay(for: day)] == [note])
+        #expect(document.dayNotes.count == 2)
+        let routes = TrainingCSVImport.initialDestinations(document, exercises: [exercise], fixedExerciseID: nil)
+        let preview = TrainingCSVImport.preview(document, destinations: routes, exercises: [exercise], calendar: calendar)
+        #expect(preview.allSatisfy { $0.status == .duplicate })
+        let notes = TrainingCSVImport.notePreview(document, notes: [], calendar: calendar)
+        let choices = Dictionary(uniqueKeysWithValues: notes.map { ($0.date, TrainingCSVImport.NoteChoice(preview: $0, text: $0.alternatives[0])) })
+        let result = try TrainingCSVImport.save(document, selected: [], approvedConflicts: [], destinations: routes, noteChoices: choices, container: target, calendar: calendar)
+        #expect(result.notesImported == 2)
+        #expect(result.imported == 0)
+        let stored = try ModelContext(target).fetch(FetchDescriptor<TrainingDayNote>())
+        #expect(stored.count == 2)
+        #expect(TrainingCSVImport.notePreview(document, notes: stored, calendar: calendar).allSatisfy(\.duplicate))
+        #expect(throws: TrainingCSV.CSVError.self) {
+            try TrainingCSVImport.save(document, selected: [], approvedConflicts: [], destinations: routes, noteChoices: choices, container: target, calendar: calendar)
+        }
+    }
+
+    @Test func noteConflictsRequireExplicitChoiceAndPreserveOtherNotes() throws {
+        let target = try container()
+        let context = ModelContext(target)
+        let document = try TrainingCSV.parse(TrainingCSV.header + "\n;;18.11.2026;;;;;;A\n;;18.11.2026;;;;;;B", calendar: calendar)
+        #expect(document.issues.isEmpty)
+        #expect(document.trainings.isEmpty)
+        let day = try #require(document.dayNotes.keys.first)
+        let existing = TrainingDayNote(date: day, text: "Vorhanden", calendar: calendar)
+        context.insert(existing); try context.save()
+        let preview = try #require(TrainingCSVImport.notePreview(document, notes: [existing], calendar: calendar).first)
+        #expect(preview.conflict)
+        #expect(preview.alternatives == ["A", "B"])
+        #expect(throws: TrainingCSV.CSVError.self) {
+            try TrainingCSVImport.save(document, selected: [], approvedConflicts: [], destinations: [:], container: target, calendar: calendar)
+        }
+        let result = try TrainingCSVImport.save(document, selected: [], approvedConflicts: [], destinations: [:], noteChoices: [day: .init(preview: preview, text: "B")], container: target, calendar: calendar)
+        #expect(result.notesImported == 1)
+        #expect(try ModelContext(target).fetch(FetchDescriptor<TrainingDayNote>()).map(\.text) == ["B"])
+    }
 
     @Test func parsesLegacyAndCompleteTrainingsWithZeroWarmups() throws {
         let old = try TrainingCSV.parse("\u{FEFF}" + legacy + "18.11.2026;3X5;52,5;++\r\n")

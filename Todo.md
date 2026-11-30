@@ -4,15 +4,6 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Open
 
-### t52 – Tagesnotizen per CSV exportieren und importieren (Prio 3)
-
-- Status: noch zu bearbeiten.
-- Gemeinsames CSV-Format um Tagesnotizen erweitern. Semikolons, Anführungszeichen und Zeilenumbrüche durch korrektes CSV-Quoting verlustfrei erhalten.
-- Tagesnotizen gehören zum gesamten Kalendertag. Gleiche Notiz bei allen Trainingszeilen dieses Tages exportieren, beim Import nur einmal übernehmen; keine Vervielfachung je Übung oder Satzgruppe.
-- Abweichende Notizen innerhalb der Datei oder gegenüber bestehenden Tagesnotizen als Konflikt behandeln und ausdrücklich entscheiden lassen; vorhandene Notizen niemals still überschreiben.
-- Tage mit Notiz ohne Training durch reine Notizzeilen unterstützen; genaue Darstellung vor der Umsetzung festlegen.
-- Bisherige CSV-Dateien ohne Notizspalte weiterhin importieren. Roundtrip, wiederholten Import, Sonderzeichen, reine Notiztage und Konflikt-/Abbruchfälle testen.
-
 ### t45 – Öffentliche App-Store-Veröffentlichung (Prio 5)
 
 - Erste öffentliche Veröffentlichung von Trainuvo vorbereiten und gemeinsam durchführen; separat von TestFlight.
@@ -34,6 +25,13 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Auf Wunsch von Florian zurückgestellt. App-Oberfläche, Hilfe und Fehlermeldungen später auf Deutsch und Englisch bereitstellen.
 
 ## Done
+
+### t52 – Tagesnotizen per CSV exportieren und importieren (0.24.0; Validierung ausstehend)
+
+- Neunte Spalte Tagesnotiz, pro Kalendertag dedupliziert; reine Notizzeilen lassen alle Felder außer Datum und Tagesnotiz leer. Altes Acht- und Vier-Spaltenformat weiterhin importierbar.
+- Gesamtexport enthält alle Notiztage, Einzelexport die Notizen der exportierten Trainingstage. Sonderzeichen und Zeilenumbrüche erhalten.
+- Notizen separat auswählbar, auch bei identischen Trainings. Konflikte zunächst abgewählt; ausdrückliche Auswahl einer Dateivariante oder vorhandene Notiz behalten. Aktuellen Bestand vor atomarem Save erneut prüfen.
+- Xcode-Build, TrainingCSVImportTests, Roundtrip, Notiz-Nachimport, Konfliktwahl und Abbruch im Simulator/auf Gerät noch ausstehend. Modell V4 unverändert.
 
 ### t50 – Test mit Florians eigenen Trainingsdaten (0.23.0; erledigt)
 

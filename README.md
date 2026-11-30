@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.23.0 – Vorabversion**
+**Interner Entwicklungsstand: 0.24.0 – Vorabversion**
 
 ## Übungstypen
 
@@ -149,7 +149,7 @@ Der nach Tagen gruppierte Verlauf auf der Startseite trägt die Überschrift „
 
 Vor dem Teilen von Textdatei, Excel und JSON erscheint die Dateinamen-Eingabe analog Cashuvo. Standard ist Trainuvo_Export.txt, Trainuvo_Export.xlsx bzw. Trainuvo_Export.json. Der Name ist frei änderbar; die feste Dateiendung steht rechts daneben und wird automatisch ergänzt. Eine bereits eingegebene passende Endung wird nicht doppelt angehängt. Abbrechen verwirft den Dialog. Leere Namen, Pfadtrenner, Doppelpunkte und Steuerzeichen sind nicht erlaubt. Text kopieren benötigt keinen Dateinamen.
 
-Nächster Upload vorbereitet: extern **1.0.0 (16)**, intern **0.23.0**. Florian bestätigt den erfolgreichen Upload von **1.0.0 (15)** / intern **0.22.0** am 29.11.2026; Tag `v0.22.0`, Commit `3d34f89`. Zunächst nur eigener iPhone-Test, weitere Tester und öffentliche Veröffentlichung nicht freigegeben. Build 16 vor Upload auf Verfügbarkeit prüfen. Vorheriger Upload: **1.0.0 (14)** / intern **0.20.0**. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
+Nächster Upload vorbereitet: extern **1.0.0 (17)**, intern **0.24.0**. Letzter bestätigter Upload **1.0.0 (16)** / intern **0.23.0**, Tag `v0.23.0`, Commit `52e705d`. Zunächst nur eigener Test, keine öffentliche Veröffentlichung. Build 17 vor Upload auf Verfügbarkeit prüfen. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
 
 
 ## iCloud ab 0.13.0
@@ -212,7 +212,9 @@ Die Vorschau zeigt komplette Trainings. Eindeutige bestehende Kraftübungen werd
 
 Duplikate werden anhand des vollständigen Trainings mit allen Gruppen, Reihenfolge, Arbeitsgruppe, Tag und Bewertung geprüft. Gleiche exportierte UUID plus gleiche Werte → überspringen. Gleiche UUID mit abweichenden Werten → Konflikt, niemals überschreiben. Unterschiedliche UUIDs können echte zusätzliche Trainings darstellen; am gleichen Tag sind sie zunächst abgewählt. Ohne UUID werden identische Inhalte ebenfalls übersprungen. Abweichende oder weitere Trainings nur ausdrücklich zusätzlich auswählen. Bei einer bestätigten ID-Kollision erhält das zusätzliche Training eine neue UUID. Vor dem atomaren Speichern wird mit dem aktuellen Datenbestand erneut geprüft. Dateifehler sperren den gesamten Import. Abbrechen speichert nichts.
 
-CSV ist ein Trainingsaustauschformat: Ziele, Vorlagen, Tagesnotizen, Satzhäkchen und Uhrzeiten sind nicht enthalten; keine vollständige Wiederherstellung des JSON-Exports. Datum bleibt erhalten, Uhrzeit wird beim Import lokal auf 12 Uhr gesetzt. Bestehende Daten werden nicht überschrieben. Kein neues Datenmodell/CloudKit-Schema.
+CSV ist ein Trainingsaustauschformat: Ziele, Vorlagen, Satzhäkchen und Uhrzeiten sind nicht enthalten; kein vollständiges Backup. Datum bleibt erhalten, Uhrzeit wird beim Import lokal auf 12 Uhr gesetzt. Kein neues Datenmodell/CloudKit-Schema.
+
+Seit 0.24.0 kommt die neunte Spalte `Tagesnotiz` hinzu. Die Notiz wird je Kalendertag in allen Satzgruppen wiederholt. Reine Notizzeilen sehen z. B. so aus: `;;17.11.2026;;;;;;"Nur Notiz"`. Gesamtexport enthält auch solche Tage, Einzelexport nur Notizen zu exportierten Trainingstagen. Alte Acht- und Vier-Spalten-Dateien bleiben lesbar. Importiere Tagesnotizen auch ohne neue Trainings; identische Notizen werden übersprungen. Unterschiedliche Notizen innerhalb der Datei oder zum Bestand werden separat zur Auswahl angeboten; ohne ausdrückliche Wahl bleibt die vorhandene Notiz erhalten. Maximal 10.000 Datenzeilen (einschließlich Notizzeilen) und 2 MB.
 
 [Examples/Trainuvo_Krafttraining.csv](Examples/Trainuvo_Krafttraining.csv) enthält ausschließlich fiktive Daten für zwei Testübungen mit Aufwärmgruppen. Die ältere [Trainuvo_Import_Beispiel.csv](Examples/Trainuvo_Import_Beispiel.csv) demonstriert weiter das einfache Format. Die Konvertierung persönlicher OneNote-Daten ist nicht Teil der App. Gewichtsdiagramme sind seit 0.20.0 verfügbar.
 

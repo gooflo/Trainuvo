@@ -34,6 +34,12 @@ struct TrainingExportView: View {
     private var selectedNotes: [TrainingDayNote] {
         exercise == nil ? TrainingExport.selectedNotes(notes, from: start, to: end, calendar: calendar) : []
     }
+    private var csvNotes: [TrainingDayNote] {
+        let inPeriod = TrainingExport.selectedNotes(notes, from: start, to: end, calendar: calendar)
+        guard exercise != nil else { return inPeriod }
+        let days = Set(selected.filter { $0.activityType == .strength }.map { TrainingDayNote.key(for: $0.date, calendar: calendar) })
+        return inPeriod.filter { days.contains($0.dayKey) }
+    }
     private var preview: String { TrainingExport.text(selected, notes: selectedNotes, calendar: calendar) }
     private var canExport: Bool { start <= end && (!selected.isEmpty || !selectedNotes.isEmpty) }
 
@@ -73,7 +79,7 @@ struct TrainingExportView: View {
                     Button("Textdatei", systemImage: "doc.text") { export("txt") }
                     Button("Excel", systemImage: "tablecells") { export("xlsx") }
                     Button("Krafttrainings (CSV)", systemImage: "tablecells") { export("csv") }
-                        .disabled(!selected.contains { $0.activityType == .strength })
+                        .disabled(!selected.contains { $0.activityType == .strength } && csvNotes.isEmpty)
                     Button("JSON", systemImage: "curlybraces") { export("json") }
                 } header: {
                     Text("Export")
@@ -118,7 +124,7 @@ struct TrainingExportView: View {
             } else {
                 url = try TrainingExport.fileURL(from: start, to: end, extension: suffix)
                 let data: Data
-                if suffix == "csv" { data = Data(("\u{FEFF}" + (try TrainingCSVExport.text(selected, calendar: calendar))).utf8) }
+                if suffix == "csv" { data = Data(("\u{FEFF}" + (try TrainingCSVExport.text(selected, notes: csvNotes, calendar: calendar))).utf8) }
                 else if suffix == "json" { data = try TrainingExport.json(selected, notes: selectedNotes, from: start, to: end) }
                 else { data = Data(preview.utf8) }
                 try data.write(to: url, options: .atomic)

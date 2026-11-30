@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.0 – Tagesnotizen per CSV austauschen
+
+- CSV um Tagesnotiz erweitert; Export wiederholt die Notiz pro Satzgruppe, reine Notiztage werden separat dargestellt. Vorherige Acht- und Vier-Spaltenformate bleiben lesbar.
+- Import kann Notizen unabhängig von Trainings übernehmen, identische Notizen überspringen und abweichende Notizen ausdrücklich auswählen. Konflikte zunächst abgewählt; vorhandene Notizen nicht still ersetzen. Gemeinsamer atomarer Save.
+- Tests für Roundtrip mit Sonderzeichen, reine Notiztage, Nachimport und Konflikte ergänzt. Xcode-Build und Tests auf dem Mac ausstehend. Kein neues SwiftData-/CloudKit-Schema.
+- Intern 0.24.0 / extern 1.0.0 (17) vorbereitet; erfolgreicher Upload von 1.0.0 (16), intern 0.23.0, durch Florian bestätigt. Noch keine öffentliche Version.
+
 ## 0.23.0 – Diagrammzeitraum sichtbar auswählen und Von–Bis festlegen
 
 - Nachbesserung innerhalb der laufenden 0.23.0: Scrollposition wieder direkt binden, keine Modusänderung beim Wischen. Ein an der Zoomgrenze wirkungsloser Pinch erhält die Auswahl ebenfalls. Statisch geprüft; Xcode-/Gestentest ausstehend.

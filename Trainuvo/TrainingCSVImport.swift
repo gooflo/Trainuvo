@@ -24,7 +24,27 @@ enum TrainingCSVImport {
         let status: Status
         var id: Int { training.id }
     }
-    struct Result { let imported: Int; let duplicates: Int; let omitted: Int; let exercisesCreated: Int }
+    struct NotePreview: Identifiable, Equatable {
+        let date: Date
+        let alternatives: [String]
+        let existing: String
+        var id: Date { date }
+        var duplicate: Bool { alternatives == [existing] }
+        var conflict: Bool { alternatives.count > 1 || (!existing.isEmpty && !duplicate) }
+    }
+    struct NoteChoice: Equatable {
+        let preview: NotePreview
+        let text: String
+    }
+    struct Result { let imported: Int; let duplicates: Int; let omitted: Int; let exercisesCreated: Int; let notesImported: Int }
+
+    static func notePreview(_ document: TrainingCSV.Document, notes: [TrainingDayNote], calendar: Calendar = .current) -> [NotePreview] {
+        let byKey = Dictionary(grouping: notes, by: \.dayKey)
+        return document.dayNotes.keys.sorted(by: >).map { day in
+            NotePreview(date: day, alternatives: document.dayNotes[day] ?? [],
+                        existing: TrainingDayNote.combined(byKey[TrainingDayNote.key(for: day, calendar: calendar)] ?? []))
+        }
+    }
     private struct Signature: Hashable {
         let destination: Destination
         let day: Date
@@ -92,13 +112,21 @@ enum TrainingCSVImport {
 
     static func save(_ document: TrainingCSV.Document, selected: Set<Int>, approvedConflicts: Set<Int>,
                      destinations: [String: Destination], fixedExerciseID: UUID? = nil, allowNameMismatch: Bool = false,
-                     container: ModelContainer, calendar: Calendar = .current) throws -> Result {
-        guard document.issues.isEmpty, !selected.isEmpty else {
-            throw TrainingCSV.CSVError.message("Bitte Dateifehler korrigieren und Trainings auswählen.")
+                     noteChoices: [Date: NoteChoice] = [:], container: ModelContainer, calendar: Calendar = .current) throws -> Result {
+        guard document.issues.isEmpty, !selected.isEmpty || !noteChoices.isEmpty else {
+            throw TrainingCSV.CSVError.message("Bitte Dateifehler korrigieren und Trainings oder Tagesnotizen auswählen.")
         }
         let context = ModelContext(container)
         context.autosaveEnabled = false
         var exercises = try context.fetch(FetchDescriptor<Exercise>())
+        let storedNotes = try context.fetch(FetchDescriptor<TrainingDayNote>())
+        let currentNotes = Dictionary(uniqueKeysWithValues: notePreview(document, notes: storedNotes, calendar: calendar).map { ($0.date, $0) })
+        for (day, choice) in noteChoices {
+            guard let current = currentNotes[day], current == choice.preview,
+                  current.alternatives.contains(choice.text), !current.duplicate else {
+                throw TrainingCSV.CSVError.message("Tagesnotizen haben sich geändert. Bitte Vorschau aktualisieren und erneut auswählen.")
+            }
+        }
         if let fixedExerciseID {
             guard let fixed = exercises.first(where: { $0.id == fixedExerciseID }), fixed.activityType == .strength else {
                 throw TrainingCSV.CSVError.message("Die Kraftübung ist nicht mehr verfügbar.")
@@ -156,10 +184,22 @@ enum TrainingCSVImport {
                 }
                 imported += 1
             }
+            var notesImported = 0
+            for (day, choice) in noteChoices where choice.text != choice.preview.existing {
+                let key = TrainingDayNote.key(for: day, calendar: calendar)
+                let matching = storedNotes.filter { $0.dayKey == key }.sorted { $0.id.uuidString < $1.id.uuidString }
+                if let first = matching.first {
+                    first.text = choice.text
+                    for extra in matching.dropFirst() { context.delete(extra) }
+                } else {
+                    context.insert(TrainingDayNote(date: day, text: choice.text, calendar: calendar))
+                }
+                notesImported += 1
+            }
             try context.save()
             return Result(imported: imported, duplicates: current.filter { $0.status == .duplicate }.count,
                           omitted: current.filter { $0.status != .duplicate && !selected.contains($0.id) }.count,
-                          exercisesCreated: created.count)
+                          exercisesCreated: created.count, notesImported: notesImported)
         } catch { context.rollback(); throw error }
     }
 }

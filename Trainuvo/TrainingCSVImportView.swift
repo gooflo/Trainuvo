@@ -13,6 +13,8 @@ struct TrainingCSVImportView: View {
     @State private var destinations: [String: TrainingCSVImport.Destination] = [:]
     @State private var options: [ExerciseOption] = []
     @State private var selected: Set<Int> = []
+    @State private var notePreview: [TrainingCSVImport.NotePreview] = []
+    @State private var noteSelection: [Date: String] = [:]
     @State private var fileName = ""
     @State private var allowNameMismatch = false
     @State private var errorMessage: String?
@@ -26,7 +28,7 @@ struct TrainingCSVImportView: View {
         return sourceNames.contains { !$0.isEmpty && TrainingCSVImport.nameKey($0) != TrainingCSVImport.nameKey(exercise.name) }
     }
     private var canImport: Bool {
-        document?.issues.isEmpty == true && !selected.isEmpty && !multipleNamesInSingleImport && (!nameMismatch || allowNameMismatch)
+        document?.issues.isEmpty == true && (!selected.isEmpty || !noteSelection.isEmpty) && !multipleNamesInSingleImport && (!nameMismatch || allowNameMismatch)
     }
 
     var body: some View {
@@ -40,15 +42,16 @@ struct TrainingCSVImportView: View {
                     if let exercise { LabeledContent("Zielübung", value: exercise.name) }
                     Button("CSV-Datei auswählen", systemImage: "doc.badge.plus") { choosingFile = true }
                     if !fileName.isEmpty { Text(fileName).font(.caption).foregroundStyle(.secondary) }
-                    Text("Vorhandene Trainings, Ziele und Vorlagen werden nicht überschrieben.").font(.caption)
+                    Text("Vorhandene Trainings, Ziele und Vorlagen werden nicht überschrieben. Tagesnotizen können bei ausdrücklicher Konfliktwahl ersetzt werden.").font(.caption)
                 }
                 Section("CSV-Format") {
                     Text(TrainingCSV.header).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
                     Text("Eine Zeile je Satzgruppe, gleiche Training-ID für zusammengehörige Gruppen. Nummerierung ab 1, genau eine Arbeitsgruppe mit ja; alle anderen nein. Name, Datum und Bewertung müssen je Training gleich sein. Aufwärmsätze einschließlich 0 kg bleiben erhalten.")
-                    Text("Datum TT.MM.JJJJ, Gewicht ohne kg mit Komma oder Punkt, Bewertung leer oder --, -, o, +, ++. UTF-8/UTF-16 mit BOM, maximal 2 MB und 10.000 Satzgruppen. Das bisherige Vier-Spalten-Format bleibt erlaubt; dort ist jede Zeile eine Arbeitsgruppe.").font(.caption).foregroundStyle(.secondary)
+                    Text("Datum TT.MM.JJJJ, Gewicht ohne kg mit Komma oder Punkt, Bewertung leer oder --, -, o, +, ++. UTF-8/UTF-16 mit BOM, maximal 2 MB und 10.000 Datenzeilen. Das bisherige Vier-Spalten-Format bleibt erlaubt; dort ist jede Zeile eine Arbeitsgruppe.").font(.caption).foregroundStyle(.secondary)
+                    Text("Tagesnotizen gelten für den ganzen Tag. Reine Notizzeilen enthalten nur Datum und Tagesnotiz. Auch frühere CSV-Dateien ohne Notizspalte bleiben lesbar.")
                 }
                 if let document {
-                    mappingSection
+                    if !sourceNames.isEmpty { mappingSection }
                     if !document.issues.isEmpty {
                         Section("Dateifehler – Import gesperrt") {
                             Text("Datei korrigieren und erneut auswählen. Es wurde nichts gespeichert.")
@@ -65,6 +68,7 @@ struct TrainingCSVImportView: View {
                             }
                         }
                     } header: { Text("Vorschau: \(selected.count) ausgewählt, \(preview.filter { $0.status == .duplicate }.count) identisch") } footer: { Text("Abweichende oder weitere Trainings am selben Tag sind zunächst abgewählt. Nur ausdrücklich ausgewählte Trainings werden zusätzlich angelegt. Bei gleicher ID und geändertem Inhalt wird niemals überschrieben. Die Prüfung berücksichtigt alle Satzgruppen, Reihenfolge, Arbeitsgruppe und Bewertung.") }
+                    if !notePreview.isEmpty { notesSection }
                     Button("Vorschau aktualisieren", systemImage: "arrow.clockwise") { refresh() }
                 }
             }
@@ -91,15 +95,40 @@ struct TrainingCSVImportView: View {
                 }
             }
             .fileImporter(isPresented: $choosingFile, allowedContentTypes: [.commaSeparatedText, .plainText]) { load($0) }
-            .alert("Trainings importieren?", isPresented: $showingConfirmation) {
+            .alert("Import bestätigen?", isPresented: $showingConfirmation) {
                 Button("Abbrechen", role: .cancel) {}
                 Button("Importieren") { save() }
             } message: {
-                Text("\(selected.count) ausgewählte Trainings mit allen Satzgruppen hinzufügen? Ausdrücklich ausgewählte neue Übungen werden dabei angelegt. Vorhandene Daten werden nicht überschrieben.")
+                Text("\(selected.count) Trainings und \(noteSelection.count) Tagesnotizen importieren? Vorhandene Trainings bleiben erhalten. Tagesnotizen werden nur bei ausdrücklich ausgewählter Konfliktlösung ersetzt.")
             }
             .alert("Import nicht möglich", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
                 Button("OK", role: .cancel) {}
             } message: { Text(errorMessage ?? "") }
+        }
+    }
+
+    private var notesSection: some View {
+        Section("Tagesnotizen: \(noteSelection.count) ausgewählt") {
+            ForEach(notePreview) { item in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(item.date, format: .dateTime.day(.twoDigits).month(.twoDigits).year()).font(.headline)
+                    if item.duplicate {
+                        Text(item.existing)
+                        Text("Identisch vorhanden – wird übersprungen").font(.caption).foregroundStyle(.secondary)
+                    } else {
+                        if !item.existing.isEmpty { Text("Vorhanden: \(item.existing)") }
+                        if item.conflict { Text("Abweichende Tagesnotizen – bitte entscheiden").foregroundStyle(.orange) }
+                        Picker("Tagesnotiz", selection: Binding<String?>(get: { noteSelection[item.date] }, set: { noteSelection[item.date] = $0 })) {
+                            Text(item.existing.isEmpty ? "Nicht importieren" : "Vorhandene Notiz behalten").tag(nil as String?)
+                            ForEach(item.alternatives.filter { $0 != item.existing }, id: \.self) { value in
+                                Text(value).tag(Optional(value))
+                            }
+                        }
+                        if let value = noteSelection[item.date] { Text(value).textSelection(.enabled) }
+                        else { ForEach(item.alternatives, id: \.self) { Text("Datei: \($0)").textSelection(.enabled) } }
+                    }
+                }
+            }
         }
     }
 
@@ -148,7 +177,7 @@ struct TrainingCSVImportView: View {
     }
 
     private func load(_ result: Result<URL, Error>) {
-        document = nil; preview = []; destinations = [:]; selected = []; fileName = ""; allowNameMismatch = false
+        document = nil; preview = []; destinations = [:]; selected = []; notePreview = []; noteSelection = [:]; fileName = ""; allowNameMismatch = false
         do {
             let url = try result.get()
             let access = url.startAccessingSecurityScopedResource()
@@ -178,6 +207,11 @@ struct TrainingCSVImportView: View {
             if initial { destinations = TrainingCSVImport.initialDestinations(document, exercises: exercises, fixedExerciseID: exercise?.id) }
             preview = TrainingCSVImport.preview(document, destinations: destinations, exercises: exercises)
             selected = Set(preview.filter { $0.status == .new }.map(\.id))
+            notePreview = TrainingCSVImport.notePreview(document, notes: try context.fetch(FetchDescriptor<TrainingDayNote>()))
+            noteSelection = Dictionary(uniqueKeysWithValues: notePreview.compactMap { item in
+                guard !item.conflict, !item.duplicate, let value = item.alternatives.first else { return nil }
+                return (item.date, value)
+            })
         } catch { errorMessage = error.localizedDescription }
     }
 
@@ -185,10 +219,13 @@ struct TrainingCSVImportView: View {
         guard let document, canImport else { return }
         do {
             let approved = Set(preview.filter { $0.status == .conflict && selected.contains($0.id) }.map(\.id))
+            let choices = Dictionary(uniqueKeysWithValues: notePreview.compactMap { item in
+                noteSelection[item.date].map { (item.date, TrainingCSVImport.NoteChoice(preview: item, text: $0)) }
+            })
             let result = try TrainingCSVImport.save(document, selected: selected, approvedConflicts: approved,
                 destinations: destinations, fixedExerciseID: exercise?.id, allowNameMismatch: allowNameMismatch,
-                container: modelContext.container)
-            let summary = "\(result.imported) Trainings importiert, \(result.exercisesCreated) Übungen angelegt. \(result.duplicates) identisch, \(result.omitted) nicht ausgewählt."
+                noteChoices: choices, container: modelContext.container)
+            let summary = "\(result.imported) Trainings und \(result.notesImported) Tagesnotizen importiert, \(result.exercisesCreated) Übungen angelegt. \(result.duplicates) Trainings identisch, \(result.omitted) nicht ausgewählt."
             selected = []
             onImportCompleted(summary)
             dismiss()
