@@ -33,12 +33,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Notiz-Plus neben Trainings immer sichtbar. Datum frei wählbar, heute vorbelegt; bestehende Notiz laden. Beim Wechsel zum anderen Datum getrennte Entwürfe erhalten, nur gewählte Notiz speichern. Kein Training oder Übung nötig. Leerer Text nicht speicherbar; Löschen weiterhin nur bestätigt.
 - Ursprüngliche Prüfliste: Xcode-Build, TrainingDayNoteTests und Simulatorprüfung (leere App, früheres Datum, Datumswechsel, bestehende Notiz, Abbrechen). Kein Modellwechsel.
 
-### t52 – Tagesnotizen per CSV exportieren und importieren (0.24.0; Validierung ausstehend)
+### t52 – Tagesnotizen per CSV exportieren und importieren (0.24.0; abgenommen)
+
+- Abnahme am 30.11.2026: Florian bestätigt, dass die Funktion funktioniert. Einzelne automatisierte Testläufe nicht separat bestätigt.
 
 - Neunte Spalte Tagesnotiz, pro Kalendertag dedupliziert; seit 0.25.1 Export nur einmal in erster Zeile des Datums, Regressionstest ergänzt; reine Notizzeilen lassen alle Felder außer Datum und Tagesnotiz leer. Altes Acht- und Vier-Spaltenformat weiterhin importierbar.
 - Gesamtexport enthält alle Notiztage, Einzelexport die Notizen der exportierten Trainingstage. Sonderzeichen und Zeilenumbrüche erhalten.
 - Notizen separat auswählbar, auch bei identischen Trainings. Konflikte zunächst abgewählt; ausdrückliche Auswahl einer Dateivariante oder vorhandene Notiz behalten. Aktuellen Bestand vor atomarem Save erneut prüfen.
-- Xcode-Build, TrainingCSVImportTests, Roundtrip, Notiz-Nachimport, Konfliktwahl und Abbruch im Simulator/auf Gerät noch ausstehend. Modell V4 unverändert.
+- Ursprüngliche Prüfliste: Xcode-Build, TrainingCSVImportTests, Roundtrip, Notiz-Nachimport, Konfliktwahl und Abbruch im Simulator/auf Gerät. Modell V4 unverändert.
 
 ### t50 – Test mit Florians eigenen Trainingsdaten (0.23.0; erledigt)
 
@@ -70,11 +72,13 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Historischer Prüfstand vor der bestätigten Abnahme. Xcode ⌘ B/⌘ U und iPhone/iPad: CSV/TXT/Excel/JSON über In Dateien sichern erfolgreich exportieren, direkte Rückkehr zu Einstellungen bzw. Übung, Datei öffnen, Teilen abbrechen, Dateinamen abbrechen, Wiederholung und Fehler prüfen. Hier nur statische Prüfung, kein Xcode verfügbar. Nachbesserung in laufender 0.22.0, Build 15 unverändert vorgesehen.
 
 
-### t54 – Importdialoge nach erfolgreichem Import schließen (0.22.0; Validierung ausstehend)
+### t54 – Importdialoge nach erfolgreichem Import schließen (0.22.0; abgenommen)
+
+- Abnahme am 30.11.2026: Florian bestätigt, dass die Funktion funktioniert. Einzelne automatisierte Testläufe nicht separat bestätigt.
 
 - Gesamt-/Einzelimport schließen ihr Sheet nach erfolgreichem Save automatisch. Zusammenfassung per Callback an Einstellungen/Übungsansicht und einmalige Rückmeldung erst nach onDismiss; bisherige zusätzliche Abschlussansicht entfernt. Aufrufende Ansicht bleibt geöffnet.
 - Abbrechen setzt kein Ergebnis, Fehler lassen den Import zur Korrektur offen; kein zusätzlicher Save durch die Rückmeldung. Keine Änderung am CSV-Format oder Modell.
-- Status: Validierung ausstehend. Xcode ⌘ B/⌘ U und iPhone/iPad: Erfolg, Fehler, Abbrechen, erneutes Öffnen/Importieren und genau eine Zusammenfassung aus beiden Einstiegen prüfen. Hier kein Xcode-/Gerätetest möglich.
+- Historischer Prüfstand vor der bestätigten Abnahme. Xcode ⌘ B/⌘ U und iPhone/iPad: Erfolg, Fehler, Abbrechen, erneutes Öffnen/Importieren und genau eine Zusammenfassung aus beiden Einstiegen prüfen. Hier kein Xcode-/Gerätetest möglich.
 
 ### t53 – Trainings in einem Datumsbereich löschen (0.22.0; abgenommen)
 
