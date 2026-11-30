@@ -35,7 +35,7 @@ Build 16 wurde durch Florian bestätigt. Tag v0.25.1 korrekt gepusht; Build 17 w
 | t57 | 5 | UI-Tests zurückgestellt |
 | t24 | 9 | Zweisprachigkeit zurückgestellt |
 
-t59, t55 und t56 am 30.11.2026 durch Florian abgenommen. t53 und t54 weiterhin zu validieren. t50 abgeschlossen; t51/t58 Wischen gut, Zoom vorläufig akzeptiert. Weitere historische ausstehende Validierungen siehe Todo.md.
+t59, t55, t56 und t53 am 30.11.2026 durch Florian abgenommen. t54 weiterhin zu validieren. t50 abgeschlossen; t51/t58 Wischen gut, Zoom vorläufig akzeptiert. Weitere historische ausstehende Validierungen siehe Todo.md.
 
 ## Nächster Schritt
 

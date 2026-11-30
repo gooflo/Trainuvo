@@ -76,12 +76,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Abbrechen setzt kein Ergebnis, Fehler lassen den Import zur Korrektur offen; kein zusätzlicher Save durch die Rückmeldung. Keine Änderung am CSV-Format oder Modell.
 - Status: Validierung ausstehend. Xcode ⌘ B/⌘ U und iPhone/iPad: Erfolg, Fehler, Abbrechen, erneutes Öffnen/Importieren und genau eine Zusammenfassung aus beiden Einstiegen prüfen. Hier kein Xcode-/Gerätetest möglich.
 
-### t53 – Trainings in einem Datumsbereich löschen (0.22.0; Validierung ausstehend)
+### t53 – Trainings in einem Datumsbereich löschen (0.22.0; abgenommen)
+
+- Abnahme am 30.11.2026: Florian bestätigt, dass die Funktion funktioniert. Einzelne automatisierte Testläufe nicht separat bestätigt.
 
 - Einstellungen → Trainings nach Zeitraum löschen: Von–Bis einschließlich beider lokalen Kalendertage, alle Übungen/Typen, Anzahl in Vorschau und Zeitraum/Anzahl in ausdrücklicher Löschbestätigung mit sichtbarem Abbrechen. Leere/ungültige Bereiche gesperrt. iCloud-Löschwirkung angezeigt.
 - Isolierter Kontext ohne Autosave, vor Mutation erneuter ID-Vergleich mit Vorschau; bei geändertem Bestand aktualisieren/erneut bestätigen. Ein atomarer Save, Rollback bei Fehler. Trainings/Gruppen entfernen, Übungen, Ziele, Vorlagen, Sichtbarkeit, Reihenfolge, Tagesnotizen und Trainings außerhalb erhalten. Erfolg schließt nur Lösch-Sheet und meldet Anzahl in Einstellungen.
 - Synthetische Tests ergänzt: Kalender-/Tagesgrenzen und Sommerzeit, mehrere Übungen/alle Typen, letzte Trainings/Elternerhalt, leere/ungültige Bereiche, Vorschau ohne Mutation, veraltete Vorschau bei gleicher Anzahl, Savefehler und CSV-Wiederimport samt Duplikaterkennung.
-- Status: Validierung ausstehend. Auf Mac ⌘ B/⌘ U, dann iPhone/iPad mit kleinem zuvor exportiertem Testzeitraum: Abbrechen, bestätigte Anzahl, Löschung, Notiz-/Übungserhalt, Wiederimport und iCloud-Abgleich prüfen. Tests hier mangels Swift/Xcode nicht ausgeführt.
+- Historischer Prüfstand vor der bestätigten Abnahme. Auf Mac ⌘ B/⌘ U, dann iPhone/iPad mit kleinem zuvor exportiertem Testzeitraum: Abbrechen, bestätigte Anzahl, Löschung, Notiz-/Übungserhalt, Wiederimport und iCloud-Abgleich prüfen. Tests hier mangels Swift/Xcode nicht ausgeführt.
 
 
 ### t55 – Import-/Exportbeschriftungen und sichtbare Aktionen (0.20.1; abgenommen)
