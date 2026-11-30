@@ -10,9 +10,12 @@
 
 ## Chatlänge und Übergabe
 
-- Bei sehr umfangreichen Projektchats frühzeitig auf einen möglichen Chatwechsel hinweisen, insbesondere wenn der Gesprächskontext wiederholt zusammengefasst wird oder frühere Details nicht mehr zuverlässig verfügbar sind. Die verbleibende Chatkapazität ist nicht verlässlich messbar; keine genaue Restlänge oder garantierte Vorwarnung versprechen.
-- Möglichst nach einem abgeschlossenen Entwicklungsstand einen Wechsel in einen neuen Chat empfehlen. Vorher den aktuellen Projektstand im Repository dokumentieren.
-- Für den neuen Chat einen kopierfertigen Übergabeprompt erstellen: Projekt und Repository/Branch, relevante Regel- und Dokumentationsdateien, interner Versionsstand, externe Versionen und Builds, letzter Commit/Tag, offene Todos samt Prioritäten und Status, ausstehende Tests/Freigaben, wichtige Entscheidungen und nächster Schritt. Den neuen Chat anweisen, zuerst die aktuellen Repo-Regeln und den tatsächlichen Stand zu prüfen.
+- Pflege in jedem Projekt im Repository eine kompakte `HandoverChat.md` als laufende Übergabe für einen neuen Chat. Sie ist kein Chatprotokoll und ersetzt nicht die führenden Regel-, Todo-, Changelog-, Release- und Entwicklerdateien.
+- Aktualisiere die Übergabe bei jedem abgeschlossenen Änderungspaket (im selben Commit) sowie bei wichtigen Zwischenständen, Entscheidungen, Testbefunden, Freigaben, Uploads oder einem Wechsel der nächsten Aufgabe. Auch bei länger laufenden Arbeiten rechtzeitig einen verwertbaren Zwischenstand festhalten; nicht erst auf einen angekündigten Chatwechsel warten.
+- Inhalt: Stand/Datum, Projekt/Repository/Branch, interne Version, geplante und bestätigte externe Versionen/Builds, öffentlicher Store-Stand, letzter relevanter fachlicher Commit und Release-Tag (keine Selbstreferenz auf den Übergabe-Commit), jüngste Änderungen, offene Todos mit Priorität und Status, ausstehende Tests/Freigaben, laufende Aufgabe und nächster konkreter Schritt. Verlinke die maßgeblichen Dokumentationsdateien; private Daten, Zugangsdaten, personenbezogene Testdaten nicht übernehmen.
+- Unbestätigte Angaben ausdrücklich kennzeichnen; die tatsächliche Repository-/Remote- und Release-Situation beim Neustart erneut prüfen. Bei Widersprüchen aktuelle Quelldateien und Nutzerbestätigungen heranziehen und die Übergabe korrigieren.
+- Bei umfangreichen Chats frühzeitig auf einen möglichen Wechsel hinweisen. Die verbleibende Chatkapazität ist nicht verlässlich messbar; keine genaue Restlänge oder garantierte Vorwarnung versprechen. Möglichst nach einem abgeschlossenen Entwicklungsstand wechseln.
+- Bei einem neuen Chat zuerst `AGENTS.md`, `AGENTS_general.md`, `HandoverChat.md` und die aktuelle Projektdokumentation lesen. Anschließend den aktuellen Arbeitsstand prüfen und die darin beschriebene Arbeit entsprechend Nutzerauftrag fortsetzen. Ein kurzer kopierfertiger Startprompt genügt: „Wir arbeiten an <Projekt> weiter. Bitte lies die Markdown-Dateien im Repository, insbesondere HandoverChat.md, prüfe den aktuellen Stand und setze unsere Arbeit dort fort.“
 
 ## Projektgrenzen im Chat
 
