@@ -5,7 +5,7 @@
 - Bei Ideen, Einschätzungen und Plänen zuerst einen konkreten Vorschlag machen und auf mein Okay warten. Einen ausdrücklich erteilten Änderungsauftrag direkt umsetzen. Zusätzliche Vorhaben wie Skripte oder einen Wechsel des Arbeitsablaufs vorher abstimmen.
 - Vor Änderungen den aktuellen Stand und die vorhandene Projektdokumentation prüfen. Den Auftrag mit einer möglichst kleinen, vollständigen Änderung umsetzen.
 - Bestehende Daten, Konfigurationen und Arbeitsabläufe erhalten. Änderungen an Datenmodellen oder Dateiformaten auch mit Bestandsdaten und älteren Formaten prüfen.
-- Für Tests synthetische oder anonymisierte Daten verwenden. Zugangsdaten, echte Bankexporte und private Buchungsdaten aus dem Repository heraushalten.
+- Für Tests synthetische oder anonymisierte Daten verwenden. Zugangsdaten, echte Exporte mit privaten Daten und personenbezogene Nutzungsdaten aus dem Repository heraushalten.
 - Den betroffenen Ablauf gezielt prüfen. Bei der Übergabe festhalten, was getestet wurde und was noch offen ist.
 
 ## Chatlänge und Übergabe
@@ -15,19 +15,19 @@
 - Inhalt: Stand/Datum, Projekt/Repository/Branch, interne Version, geplante und bestätigte externe Versionen/Builds, öffentlicher Store-Stand, letzter relevanter fachlicher Commit und Release-Tag (keine Selbstreferenz auf den Übergabe-Commit), jüngste Änderungen, offene Todos mit Priorität und Status, ausstehende Tests/Freigaben, laufende Aufgabe und nächster konkreter Schritt. Verlinke die maßgeblichen Dokumentationsdateien; private Daten, Zugangsdaten, personenbezogene Testdaten nicht übernehmen.
 - Unbestätigte Angaben ausdrücklich kennzeichnen; die tatsächliche Repository-/Remote- und Release-Situation beim Neustart erneut prüfen. Bei Widersprüchen aktuelle Quelldateien und Nutzerbestätigungen heranziehen und die Übergabe korrigieren.
 - Bei umfangreichen Chats frühzeitig auf einen möglichen Wechsel hinweisen. Die verbleibende Chatkapazität ist nicht verlässlich messbar; keine genaue Restlänge oder garantierte Vorwarnung versprechen. Möglichst nach einem abgeschlossenen Entwicklungsstand wechseln.
-- Bei einem neuen Chat zuerst `AGENTS.md`, `AGENTS_general.md`, `HandoverChat.md` und die aktuelle Projektdokumentation lesen. Anschließend den aktuellen Arbeitsstand prüfen und die darin beschriebene Arbeit entsprechend Nutzerauftrag fortsetzen. Ein kurzer kopierfertiger Startprompt genügt: „Wir arbeiten an <Projekt> weiter. Bitte lies die Markdown-Dateien im Repository, insbesondere HandoverChat.md, prüfe den aktuellen Stand und setze unsere Arbeit dort fort.“
+- Bei einem neuen Chat die Lesereihenfolge in `AGENTS.md` befolgen. Die einschlägigen Regeldateien und `HandoverChat.md` vollständig lesen, den lokalen und den Remote-Stand prüfen und die Übergabe mit der aktuellen Projektdokumentation abgleichen. Nur die beauftragte Arbeit fortsetzen. Ein kurzer kopierfertiger Startprompt genügt: „Wir arbeiten an <Projekt> weiter. Bitte lies die Markdown-Dateien im Repository, insbesondere HandoverChat.md, prüfe den aktuellen Stand und setze unsere Arbeit dort fort.“
 
 ## Projektgrenzen im Chat
 
 - Jeder Projektchat ist einem bestimmten Projekt zugeordnet. Vor Änderungen prüfen, ob das betroffene Projekt zum aktuellen Chat gehört. Die bloße Erwähnung eines anderen Projekts oder ein Änderungsauftrag dafür hebt diese Grenze nicht automatisch auf.
-- Soll ein anderes Projekt geändert werden, vor jeder Bearbeitung ausdrücklich darauf hinweisen: „Das betrifft <anderes Projekt> statt <Projekt dieses Chats> und verstößt gegen unsere Regel zur Projekttrennung. Möchtest du für diesen konkreten Auftrag eine Ausnahme erlauben?“ Erst nach ausdrücklicher Zustimmung Änderungen vornehmen, committen oder pushen. Ohne Zustimmung den Wechsel in den zuständigen Projektchat vorschlagen.
+- Liegt für eine Änderung in einem anderen Projekt noch keine ausdrückliche Zustimmung vor, vor der Bearbeitung auf die Projektgrenze hinweisen und nach einer Ausnahme für den konkreten Auftrag fragen. Erst nach ausdrücklicher Zustimmung Änderungen vornehmen, committen oder pushen. Ohne Zustimmung den Wechsel in den zuständigen Projektchat vorschlagen.
 - Eine ausdrücklich erteilte Ausnahme gilt nur für die genannten Projekte und den konkreten Auftrag. Eine ausdrücklich genehmigte gemeinsame Regeländerung darf in allen benannten Repositories umgesetzt werden; daraus entsteht keine dauerhafte Freigabe für weitere projektfremde Änderungen.
 
 ## Versionierung
 
 - Verwende `MAJOR.MINOR.PATCH`, bei separater Buildnummer `MAJOR.MINOR.PATCH (BUILD)`.
-- Erhöhe bei jeder abgeschlossenen Änderung die Projektversion. In Codex richtet sich der Zeitpunkt einer Versionserhöhung nach dem beauftragten Kurzbefehl im Abschnitt „Codex-spezifischer Entwicklungs- und Release-Prozess“. Inkompatible Änderungen erhöhen Major, neue Funktionen mindestens Minor. Fehlerkorrekturen und kosmetische Änderungen erhöhen Patch.
-- Wenn eine Änderung im Test noch nicht wie gewünscht funktioniert, frage vor der Nachbesserung, ob wir dieselbe Version beibehalten oder erhöhen sollen. Nachbesserungen bis zur Abnahme können nach Absprache dieselbe Version behalten.
+- In ChatGPT Work die Projektversion bei jeder abgeschlossenen Änderung erhöhen, sofern für den Auftrag keine Ausnahme vereinbart ist. In Codex richtet sich die Versionserhöhung nach dem ausdrücklichen Auftrag oder dem beauftragten Kurzbefehl im Abschnitt „Codex-spezifischer Entwicklungs- und Release-Prozess“. Bei einer Versionserhöhung gilt: Inkompatible Änderungen erhöhen Major, neue Funktionen mindestens Minor, Fehlerkorrekturen und kosmetische Änderungen Patch.
+- Bei einer Nachbesserung bis zur Abnahme die vereinbarte Versionierung anwenden. Falls die Versionierung für die Nachbesserung noch offen ist, vorab klären, ob dieselbe Version beibehalten oder erhöht wird.
 - Erhöhe die Buildnummer für einen neuen Upload, wenn der bisherige Build bereits erfolgreich hochgeladen wurde. Die Buildnummer ist unabhängig von der Projektversion.
 - Nach einer App-Store-Veröffentlichung muss für den nächsten Upload (auch TestFlight) die externe App-Store-Version erhöht werden, da der bisherige Release-Train geschlossen ist. Die bereits für den nächsten Upload vorgesehene Buildnummer beibehalten, sofern sie noch nicht erfolgreich hochgeladen wurde; nicht allein wegen der Erhöhung der externen Version erneut erhöhen oder zurücksetzen. Vor dem Upload die Verfügbarkeit prüfen. Beispiel: ein abgelehnter Upload `1.0.1 (20)` nach Veröffentlichung von `1.0.1` wird mit `1.0.2 (20)` wiederholt. Interne Version nach Absprache unverändert lassen.
 - Halte die Versionsangaben in den vorgesehenen Projektdateien und im Changelog konsistent. Git-Release-Tags heißen `vMAJOR.MINOR.PATCH`.
@@ -37,7 +37,14 @@
 - In der App-Hilfe müssen die interne Projektversion und die Buildnummer sichtbar sein. Beide Werte aus den Metadaten des installierten App-Bundles lesen (projektspezifischer Schlüssel für die interne Version und `CFBundleVersion`); keine unabhängig gepflegten oder hart codierten Versionswerte anzeigen. Bei Änderungen an Versionierung oder Hilfe die Anzeige gegen die Build-Konfiguration prüfen.
 
 - Die zuletzt öffentlich veröffentlichte App-Store-Version getrennt vom Entwicklungs- und TestFlight-Stand in `AppStoreRelease.md` dokumentieren: externe Version, Buildnummer, interne Version, Git-Tag bzw. Commit, Veröffentlichungsdatum und bestätigten Status. Vor der ersten öffentlichen Veröffentlichung ausdrücklich „noch keine öffentliche Version“ festhalten. Bei unbestätigter Verfügbarkeit den Stand als solchen kennzeichnen.
-- Für jede App-Store-Veröffentlichung die vollständigen Texte für „Neu in dieser Version“ auf Deutsch und Englisch erstellen. Maßgeblich ist die Differenz zur letzten öffentlich veröffentlichten Version (Git-Tag/Commit und Changelog), nicht zum letzten TestFlight-Build. Alle relevanten nutzersichtbaren Änderungen seitdem zusammenfassen, nach Fehlerbehebungen und neuen Funktionen gliedern und interne Zwischenstände weglassen. Den öffentlichen Referenzstand erst nach bestätigter Veröffentlichung aktualisieren.
+- Für jede App-Store-Veröffentlichung die vollständigen Texte für „Neu in dieser Version“ auf Deutsch und Englisch erstellen. Maßgeblich ist die Differenz zur letzten öffentlich veröffentlichten Version (Git-Tag/Commit und Changelog), nicht zum letzten TestFlight-Build. Alle relevanten nutzersichtbaren Änderungen seitdem zusammenfassen, zuerst neue Funktionen, danach Fehlerbehebungen und kleine optische Änderungen aufführen (wichtigste Änderungen zuerst; dieselbe Reihenfolge bei WhatsApp-/TestFlight-Ankündigungen verwenden) und interne Zwischenstände weglassen. Den öffentlichen Referenzstand erst nach bestätigter Veröffentlichung aktualisieren.
+
+## WhatsApp-Ankündigungen für iOS-Apps
+
+- TestFlight und öffentliche App-Store-Updates optisch und inhaltlich klar unterscheiden. Verbindliche Überschrift für TestFlight: `🧪🧪🧪 NEUE TESTFLIGHT-VERSION 🧪🧪🧪`. Verbindliche Überschrift für App Store: `🚀🚀🚀 NEUE APP-STORE-VERSION 🚀🚀🚀`.
+- TestFlight: sichtbare Version inkl. Buildnummer, Änderungen zum letzten verteilten TestFlight-Build und Hinweis auf das Update in TestFlight. Die Verfügbarkeit erst nach Bestätigung für die Testgruppe ankündigen. Vorher darf ein Entwurf für diesen Zeitpunkt vorbereitet werden.
+- App Store: sichtbare öffentliche Version inkl. Buildnummer, Änderungen zur letzten öffentlich veröffentlichten Version und Hinweis auf das Update im App Store. Erst nach bestätigter Verfügbarkeit als veröffentlicht ankündigen; davor nur Entwurf.
+- In beiden Nachrichten zuerst **Neue Funktionen** und danach **Fehlerbehebungen und kleine optische Änderungen** aufführen. Innerhalb der Abschnitte die wichtigsten Änderungen zuerst nennen und leere Abschnitte weglassen.
 
 ## Arbeit mit Git-Repositories
 
@@ -73,15 +80,18 @@ Dieser Abschnitt gilt ausschließlich in Codex. Für ChatGPT Work gelten die bis
 ## Dokumentation und Übergabe
 
 - Aktualisiere README und Changelog, wenn sich Bedienung, Einrichtung oder Verhalten ändern.
+- Halte die technische Dokumentation in einer gemeinsamen, in den projektspezifischen Regeln benannten Datei zusammen. Sie umfasst Einrichtung, Architektur, Datenmodell, Geschäftsregeln, Build, Tests und Veröffentlichung und wird bei Änderungen an diesen Themen im selben Commit mitgepflegt.
 - Verwende den vereinbarten Übergabeweg. Bei manuellem Dateiaustausch vollständige Dateien mit den vorgesehenen Standardnamen oder ein vollständiges Update-ZIP liefern.
 - Pflege die Regeldateien im selben Arbeitsgang, wenn wir eine dauerhafte Regel neu vereinbaren oder ändern. Allgemeine Regeln gehören in `AGENTS_general.md`, projektspezifische Regeln in `AGENTS.md`.
 - Weise bei Änderungen am allgemeinen Teil darauf hin, dass andere Projekte die aktualisierte Datei übernehmen können. Einzelne Aufgaben und Testergebnisse gehören in den Changelog oder die Aufgabenliste.
+
+- Gemeinsam durchgeführte App-Store-Veröffentlichungsschritte in `AppStoreRelease.md` (falls vorhanden) dokumentieren und bei weiteren Schritten mitpflegen. Allgemeine Anleitung und projektspezifischen Fortschritt trennen. Für weitere Apps wiederverwenden; Datenschutz-, Compliance- und Händlerangaben je App prüfen. Aus der Entwicklerdokumentation auf die Anleitung verweisen.
 
 ## App-Store-Veröffentlichung / EU-Händlerstatus (DSA)
 
 - Vor jeder öffentlichen App-Store-Veröffentlichung den DSA-Händlerstatus auf Konto- und App-Ebene prüfen und erforderliche Angaben/Verifizierung abschließen (App Store Connect: Geschäft/Business → Verträge → Compliance; zusätzlich App-Compliance der jeweiligen App). Die Freigabe „Bereit für Vertrieb“ allein bestätigt nicht die Länderverfügbarkeit. Unter Preise und Verfügbarkeit die tatsächliche Verfügbarkeit insbesondere in Deutschland und den vorgesehenen EU-Ländern prüfen.
 - Bei tatsächlich privaten, nicht geschäftlichen Hobbyprojekten kann der Nicht-Händlerstatus zutreffen. Kostenlosigkeit allein reicht nicht als Begründung. Vor einer Monetarisierung (auch freiwillige Unterstützungszahlungen, Werbung oder In-App-Käufe) die tatsächliche Einordnung, Händlerstatus, Steuer-/Gewerbefragen und rechtlichen Anbieter erneut klären; bei Unsicherheit fachlichen Rat einholen.
-- Falls der Vertrieb später über das Gewerbe der Ehefrau erfolgen soll, vorab die rechtlich und technisch passende Apple-Kontostruktur, Verträge und ggf. App-Transfer einschließlich CloudKit-Datenerhalt prüfen. Händlerangaben müssen zum tatsächlichen Anbieter passen; keine fremden Nachweise als eigene verwenden.
+- Bei einem Wechsel des Anbieters vorab die passende Apple-Kontostruktur, die Verträge und gegebenenfalls den App-Transfer einschließlich CloudKit-Datenerhalt prüfen. Händlerangaben und Nachweise müssen zum tatsächlichen Anbieter passen.
 - Bei Händlerstatus die öffentlich angezeigten Kontaktdaten und deren Nachweis prüfen; alternative Impressumsadresse nur bei zulässiger Nutzung und belegbarer Zuordnung. Aktuelle Apple-Vorgaben vor Umsetzung prüfen: https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/
 
 ## iCloud / CloudKit bei iOS-Apps

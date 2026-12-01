@@ -4,7 +4,7 @@
 
 Diese Datei ist der zentrale Einstieg für Trainuvo in Codex und ChatGPT Work. Lies zu Beginn jedes neuen Projektchats mit Zugriff auf das Repository die [allgemeinen Projektregeln](AGENTS_general.md) und ermittle ausgehend vom Repository-Hauptverzeichnis alle weiteren `AGENTS*.md`-Dateien, die für den Auftrag gelten. Lies auch diese vollständig, einschließlich der Regeln in betroffenen Unterverzeichnissen.
 
-Lies danach die aktuelle [Chat-Übergabe](HandoverChat.md) vollständig. Folge anschließend den Vorgaben aus `AGENTS_general.md` zur Projektdokumentation, zur Prüfung des Arbeitsstands und zur laufenden Pflege der Übergabe.
+Lies danach die aktuelle [Chat-Übergabe](HandoverChat.md) vollständig. Prüfe den lokalen Arbeitsbaum, den Stand von `main` und den Stand des Remotes. Gleiche die Übergabe mit [README.md](README.md), [DeveloperDocu.md](DeveloperDocu.md), [Changelog.md](Changelog.md), [Todo.md](Todo.md) und [AppStoreRelease.md](AppStoreRelease.md) ab. Pflege die Übergabe nach den allgemeinen Projektregeln.
 
 ## Entwicklung und Git
 
@@ -67,8 +67,7 @@ Lies danach die aktuelle [Chat-Übergabe](HandoverChat.md) vollständig. Folge a
   4. Zur Prüfung übermitteln, wenn die Schaltfläche angezeigt wird.
   5. Erst nach Verfügbarkeit für die Testgruppe in WhatsApp ankündigen.
 - In ChatGPT Work vor dem Upload an Tag und Push mit Include tags erinnern. In Codex den Tag gemäß dem vereinbarten Release-Ablauf auf GitHub prüfen. Bereits veröffentlichte Tags nicht verschieben. Öffentliche App-Store-Veröffentlichung separat abstimmen.
-- WhatsApp-Entwurf analog Cashuvo: Überschrift exakt `✳️✳️✳️ NEUE VERSION ✳️✳️✳️`. Darunter externe Version samt Build, beispielsweise `Trainuvo 1.0.0 (13) ist jetzt in TestFlight verfügbar:`.
-- Kurze Stichpunkte ausschließlich zu sichtbaren Änderungen gegenüber dem zuletzt verteilten Build. Verbindliche Reihenfolge für WhatsApp-Ankündigungen (TestFlight und App Store) und Versionshinweise: zuerst `Neue Funktionen`, danach `Fehlerbehebungen und kleine optische Änderungen`. Abschnitte ohne Einträge weglassen. Künftig immer mit dem exakten Satz „Viel Spaß beim Testen!“ abschließen. Die bisherige Schlussaufforderung zu Update, Rückmeldungen und Screenshots entfällt.
+- WhatsApp-Ankündigungen nach den [gemeinsamen Regeln](AGENTS_general.md#whatsapp-ankündigungen-für-ios-apps) verfassen. TestFlight-Ankündigungen mit dem exakten Satz „Viel Spaß beim Testen!“ abschließen. Auf Rückmeldungs- und Screenshot-Aufrufe verzichten.
 - Verfügbarkeit nur behaupten, wenn der Build für die Testgruppe bereitsteht oder der Entwurf ausdrücklich für diesen Zeitpunkt gedacht ist. Keine Nachrichten ohne gesonderten Auftrag versenden.
 
 ## SwiftData und CloudKit
