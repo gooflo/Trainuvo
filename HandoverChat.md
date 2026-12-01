@@ -11,10 +11,10 @@ Stand: 01.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 | Stand | Version / Referenz |
 | --- | --- |
 | Interne Entwicklung | 0.26.1 |
-| Vorgesehener TestFlight-Build | 1.0.0 (18), intern 0.26.1, kein Upload |
-| Letzter bestätigter TestFlight-Stand | 1.0.0 (17), intern 0.25.1 |
-| Letzter geprüfter Release-Tag | v0.25.1, Commit `663cbcca695b95b4ecadb691508d74dead406c21` |
-| Letzter fachlicher Commit | `663cbcca695b95b4ecadb691508d74dead406c21` – Tagesnotiz einmal pro Datum |
+| Aktueller TestFlight-Upload | 1.0.0 (18), intern 0.26.1, Upload erfolgreich, Verarbeitung läuft |
+| Zuletzt in TestFlight verfügbar | 1.0.0 (17), intern 0.25.1 |
+| Letzter geprüfter Release-Tag | v0.26.1, Commit `b42633adad04dbd4d84a75f52ce255d5a94ed3cc` |
+| Letzter fachlicher Commit | `b42633adad04dbd4d84a75f52ce255d5a94ed3cc` – Anzahl der Trainingstage |
 | Öffentlicher App Store | Noch nicht veröffentlicht |
 
 Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 ist gepusht. TestFlight zunächst nur eigener Test; keine weitere Verteilung oder öffentliche Veröffentlichung ohne gesonderte Freigabe.
@@ -42,7 +42,7 @@ t52, t53, t54, t55, t56 und t59 am 30.11.2026 durch Florian abgenommen. t50 abge
 
 ## Nächster Schritt
 
-Vor einem gesondert beauftragten TestFlight-Upload die Verfügbarkeit von Build 18 in App Store Connect prüfen und den vorgesehenen Commit taggen. Keine öffentliche Veröffentlichung freigegeben.
+Build 18 wurde am 01.12.2026 aus dem signierten Xcode-Archiv erfolgreich hochgeladen. Auf das Ende der Verarbeitung in App Store Connect warten, dann die vorgesehene Testgruppe hinzufügen und gegebenenfalls zur Prüfung übermitteln. Testgruppen-Verfügbarkeit steht aus. Keine öffentliche Veröffentlichung freigegeben.
 
 ## Maßgebliche Unterlagen
 

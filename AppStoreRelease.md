@@ -7,7 +7,7 @@
 
 ## Aktuelle TestFlight-Versionszuordnung
 
-- Vorgesehener Archivstand: extern 1.0.0 (18), intern 0.26.1. Build 18 vor einem Upload in App Store Connect auf Verfügbarkeit prüfen.
+- Aktueller Upload: extern 1.0.0 (18), intern 0.26.1. Xcode meldet am 01.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.26.1 / Commit b42633adad04dbd4d84a75f52ce255d5a94ed3cc auf GitHub geprüft. Verfügbarkeit für die Testgruppe steht noch aus.
 
 - Letzter bestätigter TestFlight-Stand: extern 1.0.0 (17), intern 0.25.1 (CSV-Tagesnotizen und Notiz-Plus). Florian bestätigt die Veröffentlichung in TestFlight. Tag v0.25.1 / Commit 663cbcca695b95b4ecadb691508d74dead406c21. Keine Freigabe weiterer Testgruppen oder öffentliche Veröffentlichung. Vor dem nächsten Upload die nächste freie Buildnummer prüfen.
 
