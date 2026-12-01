@@ -26,7 +26,7 @@
 ## Versionierung
 
 - Verwende `MAJOR.MINOR.PATCH`, bei separater Buildnummer `MAJOR.MINOR.PATCH (BUILD)`.
-- Erhöhe bei jeder abgeschlossenen Änderung die Projektversion. Inkompatible Änderungen erhöhen Major, neue Funktionen mindestens Minor. Fehlerkorrekturen und kosmetische Änderungen erhöhen Patch.
+- Erhöhe bei jeder abgeschlossenen Änderung die Projektversion. In Codex richtet sich der Zeitpunkt einer Versionserhöhung nach dem beauftragten Kurzbefehl im Abschnitt „Codex-spezifischer Entwicklungs- und Release-Prozess“. Inkompatible Änderungen erhöhen Major, neue Funktionen mindestens Minor. Fehlerkorrekturen und kosmetische Änderungen erhöhen Patch.
 - Wenn eine Änderung im Test noch nicht wie gewünscht funktioniert, frage vor der Nachbesserung, ob wir dieselbe Version beibehalten oder erhöhen sollen. Nachbesserungen bis zur Abnahme können nach Absprache dieselbe Version behalten.
 - Erhöhe die Buildnummer für einen neuen Upload, wenn der bisherige Build bereits erfolgreich hochgeladen wurde. Die Buildnummer ist unabhängig von der Projektversion.
 - Nach einer App-Store-Veröffentlichung muss für den nächsten Upload (auch TestFlight) die externe App-Store-Version erhöht werden, da der bisherige Release-Train geschlossen ist. Die bereits für den nächsten Upload vorgesehene Buildnummer beibehalten, sofern sie noch nicht erfolgreich hochgeladen wurde; nicht allein wegen der Erhöhung der externen Version erneut erhöhen oder zurücksetzen. Vor dem Upload die Verfügbarkeit prüfen. Beispiel: ein abgelehnter Upload `1.0.1 (20)` nach Veröffentlichung von `1.0.1` wird mit `1.0.2 (20)` wiederholt. Interne Version nach Absprache unverändert lassen.
@@ -45,8 +45,25 @@
 - Arbeite auf dem vereinbarten Branch. Weitere Branches und Pull Requests vorher abstimmen.
 - Prüfe die Änderung vor dem Commit. Fasse zusammengehörige Änderungen in einem Commit mit aussagekräftiger Nachricht zusammen.
 - Nenne bei der Übergabe Branch, Commit und die Schritte zum Pullen und Testen in meiner Entwicklungsumgebung.
-- Erinnere mich vor einem Release daran, den vorgesehenen Commit zu taggen und das Tag zu pushen. Prüfe auf Wunsch, ob das Remote-Tag auf den richtigen Commit zeigt.
+- Erinnere mich in ChatGPT Work vor einem Release daran, den vorgesehenen Commit zu taggen und das Tag zu pushen. Prüfe auf Wunsch, ob das Remote-Tag auf den richtigen Commit zeigt. Für Codex gilt der folgende Abschnitt.
 - Nimm veröffentlichte Änderungen auf einem gemeinsamen Branch per Revert-Commit zurück. Force-Pushes und Änderungen an gepushten Tags vorher abstimmen. Veröffentlichungen nur auf ausdrücklichen Auftrag ausführen.
+
+## Codex-spezifischer Entwicklungs- und Release-Prozess
+
+Dieser Abschnitt gilt ausschließlich in Codex. Für ChatGPT Work gelten die bisherigen Entwicklungs-, Git-, Versions- und Release-Regeln einschließlich der manuellen Tag-Erstellung durch Florian.
+
+| Kurzbefehl | Auftrag an Codex |
+| --- | --- |
+| **Commit & Push** | Änderungen nach den bestehenden Git-Regeln prüfen, committen und auf den vereinbarten Branch pushen. Eine Versionserhöhung oder ein Tag erfordert einen entsprechenden Auftrag. |
+| **Release vorbereiten** | Version nach den Projektregeln erhöhen, Dokumentation pflegen, Xcode-Build und relevante automatisierte Tests ausführen, anschließend committen und pushen. |
+| **Archive** | Für den vorgesehenen Stand ein Xcode-Archiv mit der Release-Konfiguration erstellen. |
+| **Distribute** | Das vorgesehene Archiv validieren und zu App Store Connect hochladen. |
+| **Release** | Version erhöhen, Dokumentation pflegen, Xcode-Build und relevante automatisierte Tests ausführen, committen und pushen, den Versions-Tag erstellen und pushen, danach das Release-Archiv erstellen, validieren und zu App Store Connect hochladen. |
+
+- In Codex erstellt und pusht Codex die Versions-Tags auf ausdrücklichen Auftrag. „Release“ erteilt diese Genehmigung. Vor der Archivierung im vollständigen Release prüfen, dass das Remote-Tag auf den vorgesehenen Commit zeigt. Ein bereits gepushtes Release-Tag bleibt auf seinem Commit.
+- Bei einem Fehler den Release-Prozess anhalten und den erreichten Stand dokumentieren. Bei einer Fortsetzung Commit, Versionen, Buildnummer, Tag, Archiv und Uploadstatus mit dem tatsächlichen Stand abgleichen und am ersten offenen Schritt fortsetzen. Bereits abgeschlossene Schritte wiederverwenden, damit weder die Version erneut erhöht noch ein Build doppelt hochgeladen wird. Bei unklarem Uploadstatus vor einem weiteren Versuch App Store Connect prüfen.
+- Vor dem Upload die projektspezifischen Freigaben, die Zuordnung von Commit und Archiv, externe Version und freie Buildnummer sowie gegebenenfalls das CloudKit-Production-Schema prüfen. Eine Änderung der externen App-Version weiterhin vorher abstimmen.
+- Der technische Release endet mit dem Upload. Verarbeitung, Zuordnung zur Testgruppe, gegebenenfalls TestFlight-Prüfung und bestätigte TestFlight-Verfügbarkeit als eigene Schritte behandeln. Die öffentliche App-Store-Veröffentlichung führt Florian weiterhin manuell und nach separater Abstimmung durch.
 
 ## Übersetzungskataloge in Xcode
 
@@ -75,7 +92,7 @@
   2. Build, automatisierte Tests und Erhalt vorhandener Daten beim Update prüfen.
   3. Auf dem Testgerät/Simulator bei iCloud anmelden, Development-Schema initialisieren und den nur dafür benötigten Startparameter anschließend entfernen.
   4. Nach erfolgreicher Initialisierung ausdrücklich zur CloudKit Console führen: richtigen Container wählen, Development-Schema prüfen und über „Deploy Schema Changes…“ nach Production übertragen. Dieser Schritt findet in der CloudKit Console statt, nicht in App Store Connect. Er überträgt die Datenstruktur, keine Development-Nutzerdaten.
-  5. Den vorgesehenen Commit taggen/pushen und den Release-Build für TestFlight hochladen; Version und freie Buildnummer sowie vorhandene Release-Regeln beachten.
+  5. Den vorgesehenen Commit taggen/pushen und den Release-Build für TestFlight hochladen. Zuständigkeit nach dem jeweiligen Codex- oder ChatGPT-Work-Ablauf, Version und freie Buildnummer nach den Projektregeln prüfen.
   6. Nach Verfügbarkeit denselben TestFlight-Build auf zwei Geräten desselben Apple-Accounts installieren und den Production-Abgleich einschließlich Änderungen, Offline-Nachholen und Löschungen prüfen.
 - Zusätzliche Zwei-Geräte-Tests in Development sind vor der Übertragung sinnvoll, ersetzen aber weder die Production-Freigabe noch den Production-Test. Xcode-Debug und TestFlight nicht als ein gemeinsames Sync-Testpaar behandeln.
 - „CloudKit aktiviert“, „Development schema initialized“ und erfolgreiche Unit-Tests bedeuten jeweils noch keine vollständige Production-/Sync-Abnahme. Den tatsächlichen Stand und noch offene Schritte eindeutig benennen.

@@ -21,6 +21,8 @@ Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 is
 
 ## Zuletzt bearbeitet
 
+- Der Abschnitt [Codex-spezifischer Entwicklungs- und Release-Prozess](AGENTS_general.md#codex-spezifischer-entwicklungs--und-release-prozess) definiert die fünf Kurzbefehle, die Tag-Zuständigkeit und die Fortsetzung nach Fehlern. Die Regeländerung ändert keine Versionswerte.
+
 - t60: 0.26.0 zeigt rechts neben „Trainings“ die Anzahl der lokalen Kalendertage mit mindestens einem Training. Reine Notiztage zählen nicht. Florian hat die Anzeige am 01.12.2026 in Xcode verifiziert. App-Build und 77 Unit-Tests auf iPhone 15 (iOS 27.2) erfolgreich. Eine bestehende CSV-Testassertion wurde für den Swift-Compiler umformuliert. Abnahmestand 0.26.1.
 
 - `AGENTS.md` bündelt den Einstieg für neue Chats in Codex und ChatGPT Work. Dort stehen die Lesereihenfolge und die Vorgabe, zusätzliche aufgabenrelevante `AGENTS*.md`-Dateien einzulesen.

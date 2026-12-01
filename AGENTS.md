@@ -12,7 +12,7 @@ Lies danach die aktuelle [Chat-Übergabe](HandoverChat.md) vollständig. Folge a
 - Unterstützte Übungstypen sind Krafttraining, Satzübung und Andere. Krafttraining verwendet kg, Satzübung dieselben Satzgruppen mit einer freien rechten Angabe ohne feste Einheit und Andere zwei freie Felder je Trainingseinheit. Frühere Typwerte ergometer, swimming und jogging werden ohne Datenverlust als Andere gelesen. Jeder Trainingseintrag speichert seinen Typ, sodass spätere Änderungen der Übung frühere Einträge erhalten.
 - Verwende Blau als primäre Akzentfarbe für Bedienelemente, Arbeitsgewicht-Markierungen und Fortschrittsanzeigen.
 - Das ausgewählte Logo zeigt eine schräge weiße Langhantel auf blauem Verlauf. Das App-Icon liegt im Assetkatalog unter AppIcon.
-- Halte die lokale Arbeitskopie auf dem Mac außerhalb von iCloud Drive. Arbeite direkt auf `main` im privaten GitHub-Repository. Der Assistent committet vereinbarte Änderungen, Florian pullt und testet in Xcode und setzt und pusht anschließend das Release-Tag.
+- Halte die lokale Arbeitskopie auf dem Mac außerhalb von iCloud Drive. Arbeite direkt auf `main` im privaten GitHub-Repository. In ChatGPT Work committet der Assistent vereinbarte Änderungen. Florian pullt und testet in Xcode und setzt und pusht anschließend das Release-Tag. In Codex gilt der Abschnitt [Codex-spezifischer Entwicklungs- und Release-Prozess](AGENTS_general.md#codex-spezifischer-entwicklungs--und-release-prozess).
 - Beschreibe Bedienungsschritte zuerst für Xcode. Gib bei der Übergabe einen konkreten Simulator- oder Gerätetest an und vermerke, wenn kein Xcode-Build oder Gerätetest möglich war.
 
 ## Versionierung und Veröffentlichung
@@ -61,12 +61,12 @@ Lies danach die aktuelle [Chat-Übergabe](HandoverChat.md) vollständig. Folge a
 - Interne SemVer-Version, externe App-Version und Buildnummer getrennt führen. Während der Testphase die externe Version möglichst stabil halten; Änderungen vorher abstimmen. Die nächste Buildnummer muss in App Store Connect noch frei sein. Der Repositorywert allein beweist nicht, welche Builds schon hochgeladen wurden; Angaben von Florian zu belegten Builds berücksichtigen.
 - Versionsstand siehe [AppStoreRelease.md](AppStoreRelease.md). Weitere Testgruppen und öffentliche App-Store-Veröffentlichung nicht freigegeben.
 - Wenn Florian „publishen“, „publizieren“, „veröffentlichen“ oder Ähnliches sagt, die kurze TestFlight-Checkliste und den vollständigen WhatsApp-Entwurf für den vorgesehenen Build in derselben Antwort ausgeben:
-  1. Tag setzen und pushen.
+  1. Den Release-Commit taggen und das Tag pushen. In ChatGPT Work übernimmt Florian diesen Schritt, in Codex übernimmt ihn Codex bei entsprechender Beauftragung.
   2. Archivieren und hochladen; externe Version und Build im Organizer prüfen. Automatische Buildnummernverwaltung für eine eindeutige Zuordnung abwählen, sofern angeboten.
   3. In App Store Connect unter der vorgesehenen externen Version beim bereiten Build die Testgruppe hinzufügen. Build-Uploads kann währenddessen noch Verarbeitung läuft zeigen.
   4. Zur Prüfung übermitteln, wenn die Schaltfläche angezeigt wird.
   5. Erst nach Verfügbarkeit für die Testgruppe in WhatsApp ankündigen.
-- Vor Upload an Tag und Push mit Include tags erinnern. Bereits veröffentlichte Tags nicht verschieben. Öffentliche App-Store-Veröffentlichung separat abstimmen.
+- In ChatGPT Work vor dem Upload an Tag und Push mit Include tags erinnern. In Codex den Tag gemäß dem vereinbarten Release-Ablauf auf GitHub prüfen. Bereits veröffentlichte Tags nicht verschieben. Öffentliche App-Store-Veröffentlichung separat abstimmen.
 - WhatsApp-Entwurf analog Cashuvo: Überschrift exakt `✳️✳️✳️ NEUE VERSION ✳️✳️✳️`. Darunter externe Version samt Build, beispielsweise `Trainuvo 1.0.0 (13) ist jetzt in TestFlight verfügbar:`.
 - Kurze Stichpunkte ausschließlich zu sichtbaren Änderungen gegenüber dem zuletzt verteilten Build. Verbindliche Reihenfolge für WhatsApp-Ankündigungen (TestFlight und App Store) und Versionshinweise: zuerst `Neue Funktionen`, danach `Fehlerbehebungen und kleine optische Änderungen`. Abschnitte ohne Einträge weglassen. Künftig immer mit dem exakten Satz „Viel Spaß beim Testen!“ abschließen. Die bisherige Schlussaufforderung zu Update, Rückmeldungen und Screenshots entfällt.
 - Verfügbarkeit nur behaupten, wenn der Build für die Testgruppe bereitsteht oder der Entwurf ausdrücklich für diesen Zeitpunkt gedacht ist. Keine Nachrichten ohne gesonderten Auftrag versenden.

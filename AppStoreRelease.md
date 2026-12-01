@@ -1,5 +1,7 @@
 # Trainuvo – App-Store-Veröffentlichung
 
+Der technische Ablauf in Codex steht in [Codex-spezifischer Entwicklungs- und Release-Prozess](AGENTS_general.md#codex-spezifischer-entwicklungs--und-release-prozess). Für ChatGPT Work gilt der bisherige manuelle Tag- und Upload-Ablauf. TestFlight-Verfügbarkeit separat bestätigen. Die öffentliche App-Store-Veröffentlichung führt Florian manuell durch.
+
 ## Referenzstand für öffentliche Versionshinweise
 
 - Noch keine öffentliche App-Store-Version bestätigt; bisher TestFlight-Vorabversionen. Bei der ersten öffentlichen Veröffentlichung externe Version, Build, interne Version, Git-Tag/Commit und Datum dokumentieren.

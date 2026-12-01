@@ -271,7 +271,7 @@ Für die Abnahme bei Krafttraining, Satzübung und Andere alle fünf Bewertungen
 
 ## Veröffentlichung
 
-Nach erfolgreichem Test den vorgesehenen Commit mit `v0.13.0` taggen und das Tag pushen. Externe App-Version und Buildnummer vor einem Upload abstimmen, anschließend in Xcode archivieren und im Organizer prüfen. TestFlight und eine öffentliche Veröffentlichung werden separat beauftragt.
+Für die technischen Releases mit Codex gilt der Abschnitt [Codex-spezifischer Entwicklungs- und Release-Prozess](AGENTS_general.md#codex-spezifischer-entwicklungs--und-release-prozess). In ChatGPT Work setzt und pusht Florian nach erfolgreichem Xcode-Test das Versions-Tag und archiviert den Build in Xcode. Externe App-Version und freie Buildnummer vor dem Upload prüfen. TestFlight-Verfügbarkeit nach Verarbeitung und Testgruppenfreigabe gesondert bestätigen. Die öffentliche App-Store-Veröffentlichung bleibt ein manueller Schritt. Die versionsbezogenen Anweisungen in den folgenden Abschnitten dokumentieren den jeweiligen historischen Stand.
 
 ## Export in 0.10.0
 
