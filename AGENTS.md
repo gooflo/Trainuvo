@@ -59,7 +59,7 @@ Lies danach die aktuelle [Chat-Übergabe](HandoverChat.md) vollständig. Folge a
 ## TestFlight und Ankündigungen
 
 - Interne SemVer-Version, externe App-Version und Buildnummer getrennt führen. Während der Testphase die externe Version möglichst stabil halten; Änderungen vorher abstimmen. Die nächste Buildnummer muss in App Store Connect noch frei sein. Der Repositorywert allein beweist nicht, welche Builds schon hochgeladen wurden; Angaben von Florian zu belegten Builds berücksichtigen.
-- Versionsstand: intern 0.25.1 / extern 1.0.0 (17) für nächsten Upload vorbereitet (CSV-Tagesnotizen und Notiz-Plus), sofern frei. Letzter bestätigter Upload: 1.0.0 (16), intern 0.23.0, Tag v0.23.0 / Commit 52e705dda3ad632a2ec097322c676b6346976516. Build 17 vor Upload auf Verfügbarkeit prüfen. Weitere Testgruppen und öffentliche App-Store-Veröffentlichung nicht freigegeben.
+- Versionsstand siehe [AppStoreRelease.md](AppStoreRelease.md). Weitere Testgruppen und öffentliche App-Store-Veröffentlichung nicht freigegeben.
 - Wenn Florian „publishen“, „publizieren“, „veröffentlichen“ oder Ähnliches sagt, die kurze TestFlight-Checkliste und den vollständigen WhatsApp-Entwurf für den vorgesehenen Build in derselben Antwort ausgeben:
   1. Tag setzen und pushen.
   2. Archivieren und hochladen; externe Version und Build im Organizer prüfen. Automatische Buildnummernverwaltung für eine eindeutige Zuordnung abwählen, sofern angeboten.

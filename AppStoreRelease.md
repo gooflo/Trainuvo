@@ -7,9 +7,9 @@
 
 ## Aktuelle TestFlight-Versionszuordnung
 
-- Nächster Upload vorbereitet: extern 1.0.0 (17), intern 0.25.1 (CSV-Tagesnotizen und Notiz-Plus), sofern Build 17 noch frei ist. Florian bestätigt erfolgreichen Upload von 1.0.0 (16), intern 0.23.0. Keine Freigabe weiterer Testgruppen oder öffentliche Veröffentlichung.
+- Letzter bestätigter TestFlight-Stand: extern 1.0.0 (17), intern 0.25.1 (CSV-Tagesnotizen und Notiz-Plus). Florian bestätigt die Veröffentlichung in TestFlight. Tag v0.25.1 / Commit 663cbcca695b95b4ecadb691508d74dead406c21. Keine Freigabe weiterer Testgruppen oder öffentliche Veröffentlichung. Vor dem nächsten Upload die nächste freie Buildnummer prüfen.
 
-- Letzter bestätigter Upload: extern 1.0.0 (16), intern 0.23.0. Tag v0.23.0 / Commit 52e705dda3ad632a2ec097322c676b6346976516. Zunächst weiterhin nur eigener Test.
+- Vorheriger bestätigter Upload: extern 1.0.0 (16), intern 0.23.0. Tag v0.23.0 / Commit 52e705dda3ad632a2ec097322c676b6346976516. Zunächst weiterhin nur eigener Test.
 
 - Vorheriger bestätigter Upload: extern 1.0.0 (15), intern 0.22.0. Florian bestätigt den erfolgreichen Upload am 29.11.2026, zunächst nur eigener iPhone-Test. Remote-Tag v0.22.0 zeigt auf Commit 3d34f894495b65d3df7302f56c3bfdf261afc854 (vor dem Upload geprüft).
 

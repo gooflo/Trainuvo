@@ -11,13 +11,12 @@ Stand: 01.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 | Stand | Version / Referenz |
 | --- | --- |
 | Interne Entwicklung | 0.25.1 |
-| Nächster TestFlight-Upload | 1.0.0 (17), Upload durch Florian begonnen |
-| Letzter bestätigter Upload | 1.0.0 (16), intern 0.23.0 |
+| Letzter bestätigter TestFlight-Stand | 1.0.0 (17), intern 0.25.1 |
 | Letzter geprüfter Release-Tag | v0.25.1, Commit `663cbcca695b95b4ecadb691508d74dead406c21` |
 | Letzter fachlicher Commit | `663cbcca695b95b4ecadb691508d74dead406c21` – Tagesnotiz einmal pro Datum |
 | Öffentlicher App Store | Noch nicht veröffentlicht |
 
-Build 16 wurde durch Florian bestätigt. Tag v0.25.1 korrekt gepusht; Build 17 wird hochgeladen, Abschluss noch nicht bestätigt. TestFlight zunächst nur eigener Test; keine weitere Verteilung oder öffentliche Veröffentlichung ohne gesonderte Freigabe.
+Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 ist gepusht. TestFlight zunächst nur eigener Test; keine weitere Verteilung oder öffentliche Veröffentlichung ohne gesonderte Freigabe.
 
 ## Zuletzt bearbeitet
 
@@ -40,7 +39,7 @@ t52, t53, t54, t55, t56 und t59 am 30.11.2026 durch Florian abgenommen. t50 abge
 
 ## Nächster Schritt
 
-Die zuletzt offenen Funktionsabnahmen sind bestätigt. Tag v0.25.1 geprüft, Abschluss des laufenden Uploads von Build 17 abwarten. Kein CloudKit-Schemawechsel erforderlich. Noch keine weiteren Codeänderungen beauftragt.
+Die zuletzt offenen Funktionsabnahmen sind bestätigt. Build 17 ist für TestFlight bestätigt. Vor einem weiteren Upload die nächste freie Buildnummer in App Store Connect prüfen. Kein CloudKit-Schemawechsel erforderlich. Noch keine weiteren Codeänderungen beauftragt.
 
 ## Maßgebliche Unterlagen
 

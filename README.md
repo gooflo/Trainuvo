@@ -151,7 +151,7 @@ Der nach Tagen gruppierte Verlauf auf der Startseite trägt die Überschrift „
 
 Vor dem Teilen von Textdatei, Excel und JSON erscheint die Dateinamen-Eingabe analog Cashuvo. Standard ist Trainuvo_Export.txt, Trainuvo_Export.xlsx bzw. Trainuvo_Export.json. Der Name ist frei änderbar; die feste Dateiendung steht rechts daneben und wird automatisch ergänzt. Eine bereits eingegebene passende Endung wird nicht doppelt angehängt. Abbrechen verwirft den Dialog. Leere Namen, Pfadtrenner, Doppelpunkte und Steuerzeichen sind nicht erlaubt. Text kopieren benötigt keinen Dateinamen.
 
-Nächster Upload vorbereitet: extern **1.0.0 (17)**, intern **0.25.1**, sofern Build 17 noch frei ist. Letzter bestätigter Upload **1.0.0 (16)** / intern **0.23.0**, Tag `v0.23.0`, Commit `52e705d`. Zunächst nur eigener Test, keine öffentliche Veröffentlichung. Build 17 vor Upload auf Verfügbarkeit prüfen. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
+Letzter bestätigter TestFlight-Stand **1.0.0 (17)** / intern **0.25.1**, Tag `v0.25.1`, Commit `663cbcc`. Zunächst nur eigener Test, keine öffentliche Veröffentlichung. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
 
 
 ## iCloud ab 0.13.0
