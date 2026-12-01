@@ -26,17 +26,21 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Done
 
-### t59 – Reine Tagesnotizen direkt anlegen (0.25.0; Validierung ausstehend)
+### t59 – Reine Tagesnotizen direkt anlegen (0.25.0; abgenommen)
+
+- Abnahme am 30.11.2026: Florian bestätigt den Punkt als erfolgreich verifiziert. Historische Testnotizen bleiben erhalten; ein gesonderter automatisierter Testlauf ist nicht bestätigt.
 
 - Notiz-Plus neben Trainings immer sichtbar. Datum frei wählbar, heute vorbelegt; bestehende Notiz laden. Beim Wechsel zum anderen Datum getrennte Entwürfe erhalten, nur gewählte Notiz speichern. Kein Training oder Übung nötig. Leerer Text nicht speicherbar; Löschen weiterhin nur bestätigt.
-- Xcode-Build, TrainingDayNoteTests und Simulatorprüfung (leere App, früheres Datum, Datumswechsel, bestehende Notiz, Abbrechen) ausstehend. Kein Modellwechsel.
+- Ursprüngliche Prüfliste: Xcode-Build, TrainingDayNoteTests und Simulatorprüfung (leere App, früheres Datum, Datumswechsel, bestehende Notiz, Abbrechen). Kein Modellwechsel.
 
-### t52 – Tagesnotizen per CSV exportieren und importieren (0.24.0; Validierung ausstehend)
+### t52 – Tagesnotizen per CSV exportieren und importieren (0.24.0; abgenommen)
+
+- Abnahme am 30.11.2026: Florian bestätigt, dass die Funktion funktioniert. Einzelne automatisierte Testläufe nicht separat bestätigt.
 
 - Neunte Spalte Tagesnotiz, pro Kalendertag dedupliziert; seit 0.25.1 Export nur einmal in erster Zeile des Datums, Regressionstest ergänzt; reine Notizzeilen lassen alle Felder außer Datum und Tagesnotiz leer. Altes Acht- und Vier-Spaltenformat weiterhin importierbar.
 - Gesamtexport enthält alle Notiztage, Einzelexport die Notizen der exportierten Trainingstage. Sonderzeichen und Zeilenumbrüche erhalten.
 - Notizen separat auswählbar, auch bei identischen Trainings. Konflikte zunächst abgewählt; ausdrückliche Auswahl einer Dateivariante oder vorhandene Notiz behalten. Aktuellen Bestand vor atomarem Save erneut prüfen.
-- Xcode-Build, TrainingCSVImportTests, Roundtrip, Notiz-Nachimport, Konfliktwahl und Abbruch im Simulator/auf Gerät noch ausstehend. Modell V4 unverändert.
+- Ursprüngliche Prüfliste: Xcode-Build, TrainingCSVImportTests, Roundtrip, Notiz-Nachimport, Konfliktwahl und Abbruch im Simulator/auf Gerät. Modell V4 unverändert.
 
 ### t50 – Test mit Florians eigenen Trainingsdaten (0.23.0; erledigt)
 
@@ -56,31 +60,39 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Reine Berechnungstests für exakte Tage, Sommerzeit, kurze und ungültige Bereiche ergänzt. Vorläufige Bedienabnahme ist keine pauschale Bestätigung sämtlicher automatisierter oder Sonderfalltests.
 - Native Chartgesten erhalten; keine neue Touch-Fläche oder lange UI-Testautomatik. t57 bleibt separat mit Prio 5 zurückgestellt.
 
-### t56 – Exportdialoge nach erfolgreichem Export schließen (0.22.0; Validierung ausstehend)
+### t56 – Exportdialoge nach erfolgreichem Export schließen (0.22.0; abgenommen)
+
+- Abnahme am 30.11.2026: Florian bestätigt den Punkt als erfolgreich verifiziert. Historische Testnotizen bleiben erhalten; ein gesonderter automatisierter Testlauf ist nicht bestätigt.
 
 - Gemeldeten Test-Compilerfehler Cannot use mutating member on immutable value korrigiert: alle mutierenden Zustandsaufrufe aus #expect herausgezogen, Rückgabewerte separat geprüft. Prüfungsumfang/Exportablauf unverändert; ⌘ B/⌘ U erneut ausführen. Hier kein Swift/Xcode, Kompilierung und Tests weiter unbestätigt.
 
 - Florian meldet nach erfolgreichem Datei-Export zwei verbleibende Dialoge. UIActivityViewController lieferte bisher keine Abschlussrückmeldung an die App.
 - completionWithItemsHandler auswerten: nur completed ohne Fehler beendet die Kette. Nach Schließen des Teilen-Menüs schließt sich der Dateinamendialog; erst nach dessen onDismiss schließt die Exportansicht. Einstellungen bzw. aufrufende Übungsansicht bleiben geöffnet. Abbrechen behält die Exportbearbeitung, Fehler werden angezeigt.
 - Trainingsdaten/Dateiformate unverändert. Reine Zustandslogik berücksichtigt beide Reihenfolgen von Ergebnis und Sheet-Ende, einmaligen Verbrauch sowie alte/doppelte Rückmeldungen. Tests dafür ergänzt.
-- Status: Validierung ausstehend. Xcode ⌘ B/⌘ U und iPhone/iPad: CSV/TXT/Excel/JSON über In Dateien sichern erfolgreich exportieren, direkte Rückkehr zu Einstellungen bzw. Übung, Datei öffnen, Teilen abbrechen, Dateinamen abbrechen, Wiederholung und Fehler prüfen. Hier nur statische Prüfung, kein Xcode verfügbar. Nachbesserung in laufender 0.22.0, Build 15 unverändert vorgesehen.
+- Historischer Prüfstand vor der bestätigten Abnahme. Xcode ⌘ B/⌘ U und iPhone/iPad: CSV/TXT/Excel/JSON über In Dateien sichern erfolgreich exportieren, direkte Rückkehr zu Einstellungen bzw. Übung, Datei öffnen, Teilen abbrechen, Dateinamen abbrechen, Wiederholung und Fehler prüfen. Hier nur statische Prüfung, kein Xcode verfügbar. Nachbesserung in laufender 0.22.0, Build 15 unverändert vorgesehen.
 
 
-### t54 – Importdialoge nach erfolgreichem Import schließen (0.22.0; Validierung ausstehend)
+### t54 – Importdialoge nach erfolgreichem Import schließen (0.22.0; abgenommen)
+
+- Abnahme am 30.11.2026: Florian bestätigt, dass die Funktion funktioniert. Einzelne automatisierte Testläufe nicht separat bestätigt.
 
 - Gesamt-/Einzelimport schließen ihr Sheet nach erfolgreichem Save automatisch. Zusammenfassung per Callback an Einstellungen/Übungsansicht und einmalige Rückmeldung erst nach onDismiss; bisherige zusätzliche Abschlussansicht entfernt. Aufrufende Ansicht bleibt geöffnet.
 - Abbrechen setzt kein Ergebnis, Fehler lassen den Import zur Korrektur offen; kein zusätzlicher Save durch die Rückmeldung. Keine Änderung am CSV-Format oder Modell.
-- Status: Validierung ausstehend. Xcode ⌘ B/⌘ U und iPhone/iPad: Erfolg, Fehler, Abbrechen, erneutes Öffnen/Importieren und genau eine Zusammenfassung aus beiden Einstiegen prüfen. Hier kein Xcode-/Gerätetest möglich.
+- Historischer Prüfstand vor der bestätigten Abnahme. Xcode ⌘ B/⌘ U und iPhone/iPad: Erfolg, Fehler, Abbrechen, erneutes Öffnen/Importieren und genau eine Zusammenfassung aus beiden Einstiegen prüfen. Hier kein Xcode-/Gerätetest möglich.
 
-### t53 – Trainings in einem Datumsbereich löschen (0.22.0; Validierung ausstehend)
+### t53 – Trainings in einem Datumsbereich löschen (0.22.0; abgenommen)
+
+- Abnahme am 30.11.2026: Florian bestätigt, dass die Funktion funktioniert. Einzelne automatisierte Testläufe nicht separat bestätigt.
 
 - Einstellungen → Trainings nach Zeitraum löschen: Von–Bis einschließlich beider lokalen Kalendertage, alle Übungen/Typen, Anzahl in Vorschau und Zeitraum/Anzahl in ausdrücklicher Löschbestätigung mit sichtbarem Abbrechen. Leere/ungültige Bereiche gesperrt. iCloud-Löschwirkung angezeigt.
 - Isolierter Kontext ohne Autosave, vor Mutation erneuter ID-Vergleich mit Vorschau; bei geändertem Bestand aktualisieren/erneut bestätigen. Ein atomarer Save, Rollback bei Fehler. Trainings/Gruppen entfernen, Übungen, Ziele, Vorlagen, Sichtbarkeit, Reihenfolge, Tagesnotizen und Trainings außerhalb erhalten. Erfolg schließt nur Lösch-Sheet und meldet Anzahl in Einstellungen.
 - Synthetische Tests ergänzt: Kalender-/Tagesgrenzen und Sommerzeit, mehrere Übungen/alle Typen, letzte Trainings/Elternerhalt, leere/ungültige Bereiche, Vorschau ohne Mutation, veraltete Vorschau bei gleicher Anzahl, Savefehler und CSV-Wiederimport samt Duplikaterkennung.
-- Status: Validierung ausstehend. Auf Mac ⌘ B/⌘ U, dann iPhone/iPad mit kleinem zuvor exportiertem Testzeitraum: Abbrechen, bestätigte Anzahl, Löschung, Notiz-/Übungserhalt, Wiederimport und iCloud-Abgleich prüfen. Tests hier mangels Swift/Xcode nicht ausgeführt.
+- Historischer Prüfstand vor der bestätigten Abnahme. Auf Mac ⌘ B/⌘ U, dann iPhone/iPad mit kleinem zuvor exportiertem Testzeitraum: Abbrechen, bestätigte Anzahl, Löschung, Notiz-/Übungserhalt, Wiederimport und iCloud-Abgleich prüfen. Tests hier mangels Swift/Xcode nicht ausgeführt.
 
 
-### t55 – Import-/Exportbeschriftungen und sichtbare Aktionen (0.20.1; Validierung ausstehend)
+### t55 – Import-/Exportbeschriftungen und sichtbare Aktionen (0.20.1; abgenommen)
+
+- Abnahme am 30.11.2026: Florian bestätigt den Punkt als erfolgreich verifiziert. Historische Testnotizen bleiben erhalten; ein gesonderter automatisierter Testlauf ist nicht bestätigt.
 
 - Aktueller Testumfang in 0.22.0 auf Wunsch vereinfacht: Großschrift-Test und aufwendige Scroll-/Diagnosehelfer entfernt, normale Schrift bleibt kurz geprüft. Weitere Testanalyse unter t57 (Prio 5). Die folgenden Testnotizen dokumentieren die vorherigen Versuche; keine erfolgreiche automatische Abnahme behauptet.
 
@@ -91,7 +103,7 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Krafttrainings exportieren (CSV), Krafttrainings importieren (CSV) und Krafttrainings (CSV) als gewünschte Beschriftungen in Einstellungen/Übungsmenü/Formatwahl. Export- und Importhinweise jeweils direkt bei der Aktion; andere Exportformate erhalten.
 - Dateinamendialog: Sichern/Exportieren unten, Abbrechen oben. CSV-Import: vollständige Inhaltsüberschrift Krafttrainings aus einer CSV-Datei importieren, kurzer Navigationstitel und feste Importieren-Aktion unten; Abbrechen statt Abbrechen / Cancel. Gültigkeitsprüfung bleibt unverändert, identische Wiederimporte weiterhin gesperrt.
 - Punkt 7 geprüft: keine öffentliche API für eine vorgegebene Listenansicht in Apples iOS-Dateiauswahl; Systemdialog beibehalten, Liste kann dort vom Nutzer gewählt werden. Automatisches Schließen nach Erfolg (t54) ist seit 0.22.0 umgesetzt; Gerätevalidierung ausstehend.
-- Status: Validierung ausstehend. UI-Tests für normale/sehr große Schrift, sichtbare Importaktion nach Scrollen, Abbrechen und erneutes Öffnen ergänzt. Xcode ⌘ B/⌘ U, iPhone/iPad inklusive großer Schrift und Tastatur sowie Datei speichern/Import bestätigen/abbrechen prüfen.
+- Historischer Prüfstand vor der bestätigten Abnahme. UI-Tests für normale/sehr große Schrift, sichtbare Importaktion nach Scrollen, Abbrechen und erneutes Öffnen ergänzt. Xcode ⌘ B/⌘ U, iPhone/iPad inklusive großer Schrift und Tastatur sowie Datei speichern/Import bestätigen/abbrechen prüfen.
 - Build 14 laut Florian bereits erfolgreich hochgeladen; nächste Zuordnung intern 0.20.1 / extern 1.0.0 (15), noch kein Upload bestätigt.
 
 ### t51 – Trainingsdaten visualisieren (0.20.0; Gesten bis 0.23.0; vorläufig abgenommen)
