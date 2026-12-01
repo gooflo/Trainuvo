@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.26.1 – Anzeige der Trainingstage abgenommen
+
+- Florian hat die Anzeige der Trainingstage in Xcode verifiziert. Archivstand: 1.0.0 (18).
+
+## 0.26.0 – Anzahl der Trainingstage auf der Startseite
+
+- Rechts neben „Trainings“ steht klein und in Sekundärfarbe die Anzahl der Kalendertage mit mindestens einem Training.
+
 ## 0.25.1 – Tagesnotiz nur einmal je Datum exportieren
 
 - CSV enthält den Tageskommentar nur in der ersten Datenzeile des Datums, alle weiteren Notizfelder bleiben leer. Reine Notiztage, vorhandene Importformate und vollständiges Quoting bleiben erhalten. Regressionstest ergänzt; Xcode-Test ausstehend.

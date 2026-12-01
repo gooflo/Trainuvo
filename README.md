@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.25.1 – Vorabversion**
+**Interner Entwicklungsstand: 0.26.1 – Vorabversion**
 
 ## Übungstypen
 
@@ -22,6 +22,7 @@ Jeder Eintrag speichert seinen Typ. Beim Wechsel des Übungstyps bleiben bestehe
 
 ## Funktionen
 
+- Neben **Trainings** steht die Anzahl der Kalendertage mit mindestens einem Training.
 - Notiz-Plus neben Trainings: Tagesnotiz mit frei wählbarem Datum direkt anlegen, auch ohne ein Training; vorhandene Notizen bearbeiten.
 
 - Trainings aller Übungen über **Einstellungen → Trainings nach Zeitraum löschen** mit Von–Bis-Auswahl entfernen. Beide Tage zählen mit; Vorschau und ausdrückliche Bestätigung vor der Löschung. Übungen, Ziele, Vorlagen und Tagesnotizen bleiben erhalten. Die Löschung synchronisiert über iCloud.

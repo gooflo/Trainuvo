@@ -10,7 +10,8 @@ Stand: 01.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 
 | Stand | Version / Referenz |
 | --- | --- |
-| Interne Entwicklung | 0.25.1 |
+| Interne Entwicklung | 0.26.1 |
+| Vorgesehener TestFlight-Build | 1.0.0 (18), intern 0.26.1, kein Upload |
 | Letzter bestätigter TestFlight-Stand | 1.0.0 (17), intern 0.25.1 |
 | Letzter geprüfter Release-Tag | v0.25.1, Commit `663cbcca695b95b4ecadb691508d74dead406c21` |
 | Letzter fachlicher Commit | `663cbcca695b95b4ecadb691508d74dead406c21` – Tagesnotiz einmal pro Datum |
@@ -19,6 +20,8 @@ Stand: 01.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 ist gepusht. TestFlight zunächst nur eigener Test; keine weitere Verteilung oder öffentliche Veröffentlichung ohne gesonderte Freigabe.
 
 ## Zuletzt bearbeitet
+
+- t60: 0.26.0 zeigt rechts neben „Trainings“ die Anzahl der lokalen Kalendertage mit mindestens einem Training. Reine Notiztage zählen nicht. Florian hat die Anzeige am 01.12.2026 in Xcode verifiziert. App-Build und 77 Unit-Tests auf iPhone 15 (iOS 27.2) erfolgreich. Eine bestehende CSV-Testassertion wurde für den Swift-Compiler umformuliert. Abnahmestand 0.26.1.
 
 - `AGENTS.md` bündelt den Einstieg für neue Chats in Codex und ChatGPT Work. Dort stehen die Lesereihenfolge und die Vorgabe, zusätzliche aufgabenrelevante `AGENTS*.md`-Dateien einzulesen.
 - Lokaler Debug-Build mit Xcode 27.2 für iPhone 15 (iOS 27.2) erfolgreich. Simulator- und Testabnahmen stehen weiterhin aus.
@@ -39,7 +42,7 @@ t52, t53, t54, t55, t56 und t59 am 30.11.2026 durch Florian abgenommen. t50 abge
 
 ## Nächster Schritt
 
-Die zuletzt offenen Funktionsabnahmen sind bestätigt. Build 17 ist für TestFlight bestätigt. Vor einem weiteren Upload die nächste freie Buildnummer in App Store Connect prüfen. Kein CloudKit-Schemawechsel erforderlich. Noch keine weiteren Codeänderungen beauftragt.
+Vor einem gesondert beauftragten TestFlight-Upload die Verfügbarkeit von Build 18 in App Store Connect prüfen und den vorgesehenen Commit taggen. Keine öffentliche Veröffentlichung freigegeben.
 
 ## Maßgebliche Unterlagen
 

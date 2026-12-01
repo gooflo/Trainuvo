@@ -40,7 +40,9 @@ struct TrainingCSVImportTests {
         #expect(result.imported == 0)
         let stored = try ModelContext(target).fetch(FetchDescriptor<TrainingDayNote>())
         #expect(stored.count == 2)
-        #expect(TrainingCSVImport.notePreview(document, notes: stored, calendar: calendar).allSatisfy(\.duplicate))
+        let storedNotesPreview = TrainingCSVImport.notePreview(document, notes: stored, calendar: calendar)
+        let allDuplicates = storedNotesPreview.allSatisfy { $0.duplicate }
+        #expect(allDuplicates)
         #expect(throws: TrainingCSV.CSVError.self) {
             try TrainingCSVImport.save(document, selected: [], approvedConflicts: [], destinations: routes, noteChoices: choices, container: target, calendar: calendar)
         }

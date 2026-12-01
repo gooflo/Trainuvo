@@ -26,6 +26,10 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Done
 
+| ID | Priorität | Beschreibung | Status |
+| --- | ---: | --- | --- |
+| t60 | 5 | Anzahl der Trainingstage neben „Trainings“ (0.26.0) | App-Build und 77 Unit-Tests erfolgreich. Verifiziert: Florian hat die Anzeige in Xcode am 01.12.2026 abgenommen (0.26.1). |
+
 ### t59 – Reine Tagesnotizen direkt anlegen (0.25.0; abgenommen)
 
 - Abnahme am 30.11.2026: Florian bestätigt den Punkt als erfolgreich verifiziert. Historische Testnotizen bleiben erhalten; ein gesonderter automatisierter Testlauf ist nicht bestätigt.

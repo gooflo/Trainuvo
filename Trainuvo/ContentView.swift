@@ -35,7 +35,10 @@ struct ContentView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        let days = trainingDays
+        let trainingDayCount = days.count { !$0.entries.isEmpty }
+
+        return NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Trainuvo")
@@ -108,12 +111,14 @@ struct ContentView: View {
                                 .frame(height: 3)
                                 .accessibilityHidden(true)
                             HStack {
-                                Color.clear.frame(width: 44, height: 1).accessibilityHidden(true)
                                 Text("Trainings")
                                     .font(.title2.bold())
-                                    .frame(maxWidth: .infinity)
-                                    .multilineTextAlignment(.center)
                                     .accessibilityAddTraits(.isHeader)
+                                Spacer(minLength: 8)
+                                Text(trainingDayCount == 1 ? "1 Trainingstag" : "\(trainingDayCount) Trainingstage")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.trailing)
                                 Button {
                                     addingDayNote = true
                                 } label: {
@@ -129,7 +134,7 @@ struct ContentView: View {
                         }
                         .padding(.vertical, 4)
                         LazyVStack(alignment: .leading, spacing: 16) {
-                            ForEach(trainingDays) { day in
+                            ForEach(days) { day in
                                 VStack(alignment: .leading, spacing: 8) {
                                     HStack {
                                         Text(Self.trainingDayFormatter.string(from: day.date))
