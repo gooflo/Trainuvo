@@ -1,6 +1,10 @@
 # Trainuvo
 
-Lies vor der Arbeit an diesem Repository auch [AGENTS_general.md](AGENTS_general.md).
+## Einstieg in einen neuen Chat
+
+Diese Datei ist der zentrale Einstieg für Trainuvo in Codex und ChatGPT Work. Lies zu Beginn jedes neuen Projektchats mit Zugriff auf das Repository die [allgemeinen Projektregeln](AGENTS_general.md) und ermittle ausgehend vom Repository-Hauptverzeichnis alle weiteren `AGENTS*.md`-Dateien, die für den Auftrag gelten. Lies auch diese vollständig, einschließlich der Regeln in betroffenen Unterverzeichnissen.
+
+Lies danach die aktuelle [Chat-Übergabe](HandoverChat.md) vollständig. Folge anschließend den Vorgaben aus `AGENTS_general.md` zur Projektdokumentation, zur Prüfung des Arbeitsstands und zur laufenden Pflege der Übergabe.
 
 ## Entwicklung und Git
 

@@ -1,6 +1,6 @@
 # Trainuvo – Chat-Übergabe
 
-Stand: 30.11.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
+Stand: 01.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
 
 ## Versions- und Release-Stand
 
@@ -17,6 +17,8 @@ Build 16 wurde durch Florian bestätigt. Build 17 bislang nicht als hochgeladen 
 
 ## Zuletzt bearbeitet
 
+- `AGENTS.md` bündelt den Einstieg für neue Chats in Codex und ChatGPT Work. Dort stehen die Lesereihenfolge und die Vorgabe, zusätzliche aufgabenrelevante `AGENTS*.md`-Dateien einzulesen.
+- Lokaler Debug-Build mit Xcode 27.2 für iPhone 15 (iOS 27.2) erfolgreich. Simulator- und Testabnahmen stehen weiterhin aus.
 - t52: 0.24.0 – CSV-Import/-Export von Tagesnotizen, auch reine Notiztage und Nachimport zu vorhandenen Trainings. Konflikte ausdrücklich entscheiden; keine stillen Überschreibungen. Altes CSV-Format lesbar.
 - t59: 0.25.0 – Notiz-Plus neben Trainings auch bei leerer Liste, frei wählbares Datum, vorhandene Notiz bearbeitbar. Modell V4 unverändert.
 - 0.25.1: CSV exportiert Tagesnotizen nur einmal in der ersten Zeile des jeweiligen Datums. Alle Datenfelder werden gequotet, enthaltene Anführungszeichen verdoppelt; reine Notizzeilen haben nur Datum und Notiz, keine Trainings-ID.
@@ -44,5 +46,3 @@ In Xcode main pullen, Cmd+B und Cmd+U; gezielt TrainingCSVImportTests und Traini
 - [README.md](README.md), [DeveloperDocu.md](DeveloperDocu.md), [Changelog.md](Changelog.md)
 - [Todo.md](Todo.md) – maßgeblicher Aufgabenstatus
 - [AppStoreRelease.md](AppStoreRelease.md) – Release- und Upload-Referenz
-
-Bei neuem Chat zuerst alle relevanten Markdown-Dateien und den aktuellen Remote-Stand prüfen. Dieser Snapshot ersetzt diese Quellen nicht.
