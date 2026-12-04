@@ -9,9 +9,9 @@ Der technische Ablauf in Codex steht in [Codex-spezifischer Entwicklungs- und Re
 
 ## Aktuelle TestFlight-Versionszuordnung
 
-- Vorgesehen: extern 1.0.0 (19), intern 0.26.2, mit der Korrektur t61. Florian hat Buildnummer 19 als frei bestätigt. Das SwiftData-/CloudKit-Schema V4 ist unverändert.
+- Aktueller Upload: extern 1.0.0 (19), intern 0.26.2, mit der Korrektur t61. Xcode meldet am 04.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.26.2 / Commit f2ec38b5ed60253273b8d29be77815fd73d3a11d vor der Archivierung auf GitHub geprüft. Verfügbarkeit für die Testgruppe ausstehend. SwiftData-/CloudKit-Schema V4 unverändert.
 
-- Aktueller TestFlight-Stand: extern 1.0.0 (18), intern 0.26.1. Erfolgreicher Upload am 01.12.2026. Tag v0.26.1 / Commit b42633adad04dbd4d84a75f52ce255d5a94ed3cc auf GitHub geprüft. Der Crashbericht vom 04.12.2026 bestätigt den Einsatz auf dem iPad im eigenen Test. Verfügbarkeit für weitere Testgruppen ist offen. Siehe t61 in [Todo.md](Todo.md).
+- Zuletzt im eigenen Test bestätigter TestFlight-Stand: extern 1.0.0 (18), intern 0.26.1. Erfolgreicher Upload am 01.12.2026. Tag v0.26.1 / Commit b42633adad04dbd4d84a75f52ce255d5a94ed3cc auf GitHub geprüft. Der Crashbericht vom 04.12.2026 bestätigt den Einsatz auf dem iPad im eigenen Test. Verfügbarkeit für weitere Testgruppen ist offen. Siehe t61 in [Todo.md](Todo.md).
 
 - Vorheriger bestätigter TestFlight-Stand: extern 1.0.0 (17), intern 0.25.1 (CSV-Tagesnotizen und Notiz-Plus). Florian bestätigt die Veröffentlichung in TestFlight. Tag v0.25.1 / Commit 663cbcca695b95b4ecadb691508d74dead406c21. Keine Freigabe weiterer Testgruppen oder öffentliche Veröffentlichung. Vor dem nächsten Upload die nächste freie Buildnummer prüfen.
 

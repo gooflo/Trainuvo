@@ -11,11 +11,10 @@ Stand: 04.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 | Stand | Version / Referenz |
 | --- | --- |
 | Interne Entwicklung | 0.26.2 |
-| Vorgesehener TestFlight-Build | 1.0.0 (19), intern 0.26.2. Buildnummer von Florian als frei bestätigt |
-| Aktueller TestFlight-Upload | 1.0.0 (18), intern 0.26.1, Upload erfolgreich, auf iPad installiert (Crashbericht) |
+| Aktueller TestFlight-Upload | 1.0.0 (19), intern 0.26.2, Upload erfolgreich, Verarbeitung gestartet |
 | Zuletzt in TestFlight verfügbar | 1.0.0 (18), intern 0.26.1, eigener Test |
-| Letzter geprüfter Release-Tag | v0.26.1, Commit `b42633adad04dbd4d84a75f52ce255d5a94ed3cc` |
-| Letzter fachlicher Commit | `b42633adad04dbd4d84a75f52ce255d5a94ed3cc` – Anzahl der Trainingstage |
+| Letzter geprüfter Release-Tag | v0.26.2, Commit `f2ec38b5ed60253273b8d29be77815fd73d3a11d` |
+| Letzter fachlicher Commit | `f2ec38b5ed60253273b8d29be77815fd73d3a11d` – Tagesübersicht bei fehlender Arbeitsgruppe stabilisiert |
 | Öffentlicher App Store | Noch nicht veröffentlicht |
 
 Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 ist gepusht. TestFlight zunächst nur eigener Test; keine weitere Verteilung oder öffentliche Veröffentlichung ohne gesonderte Freigabe.
@@ -54,7 +53,7 @@ t52, t53, t54, t55, t56 und t59 am 30.11.2026 durch Florian abgenommen. t50 abge
 
 Priorität 1: t61. Die Tagesübersicht auf iPhone und iPad mit synthetischen Daten und iCloud-Abgleich prüfen. Der symbolisierte Build-18-Stack und der Abnahmeschritt stehen in [Todo.md](Todo.md#t61--absturz-in-der-tagesübersicht-nach-geräteübergreifendem-training-prio-1).
 
-Build 19 für TestFlight archivieren und hochladen. Build 18 ist im eigenen Test auf dem iPad bestätigt. Weitere Testgruppen und die öffentliche Veröffentlichung bleiben separat freizugeben.
+Build 19 wurde am 04.12.2026 mit geprüftem Remote-Tag, signiertem Archiv und 78 erfolgreichen Unit-Tests hochgeladen. Nach der Verarbeitung die vorgesehene Testgruppe hinzufügen und gegebenenfalls zur TestFlight-Prüfung übermitteln. Weitere Testgruppen und die öffentliche Veröffentlichung bleiben separat freizugeben.
 
 ## Maßgebliche Unterlagen
 
