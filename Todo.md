@@ -4,13 +4,6 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Open
 
-### t61 – Absturz bei iCloud-Synchronisierung nach neuem Training (Prio 1)
-
-- Befund 04.12.2026: Training auf dem iPhone neu angelegt; beim Wechsel zurück zum iPad Absturzmeldung (iPad16,4, iPadOS 27.2.1, TestFlight 1.0.0 (18), intern 0.26.1). Crash auf Hauptthread: EXC_BREAKPOINT (SIGTRAP), SwiftData `_InvalidFutureBackingData.getValue` während SwiftUI-View-Update.
-- Verdacht: während iCloud-Abgleich ungültige SwiftData-Objektreferenz; genaue Ursache noch nicht bestätigt. Keine Löschung erforderlich. Crashlog derzeit unsymboliziert.
-- Nächster Schritt in Codex am Mac: Crashlog aus `testflight_feedback (1).zip` mit dSYM des Build-18-Archivs (UUID 80AD3283-D0F8-3E23-8FEA-3F896A00E895) symbolizieren, betroffene Codezeile bestimmen, gezielte Korrektur abstimmen und Regressionstest ergänzen.
-- Abnahme: Training auf iPhone anlegen, auf iPad bei geöffneter/inaktiver App synchronisieren und zurückwechseln; Datenbestand, Anzeige und Stabilität prüfen. Wiederholte geräteübergreifende Änderungen testen. Vor öffentlicher Veröffentlichung klären. Crashlog mit privaten Daten nicht ins Repository übernehmen.
-
 ### t45 – Öffentliche App-Store-Veröffentlichung (Prio 5)
 
 - Erste öffentliche Veröffentlichung von Trainuvo vorbereiten und gemeinsam durchführen; separat von TestFlight.
@@ -32,6 +25,14 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 - Auf Wunsch von Florian zurückgestellt. App-Oberfläche, Hilfe und Fehlermeldungen später auf Deutsch und Englisch bereitstellen.
 
 ## Done
+
+### t61 – Absturz in der Tagesübersicht nach geräteübergreifendem Training (Prio 1)
+
+- Implementiert in 0.26.2 für TestFlight 1.0.0 (19).
+- Befund 04.12.2026: Training auf dem iPhone neu angelegt; beim Wechsel zurück zum iPad Absturzmeldung (iPad16,4, iPadOS 27.2.1, TestFlight 1.0.0 (18), intern 0.26.1). Crash auf Hauptthread: EXC_BREAKPOINT (SIGTRAP), SwiftData `_InvalidFutureBackingData.getValue` während SwiftUI-View-Update. Mit passendem dSYM symbolisiert. `DayTrainingRow.body` ruft `workingGroup` auf; die Sortierung liest `SetGroup.position` und löst den Abbruch aus. Der iCloud-Abgleich ist ein plausibler Auslöser. Wie die Referenz ungültig wurde, bleibt offen. Crashlog mit privaten Daten bleibt außerhalb des Repositorys.
+- Die Tagesübersicht lädt gespeicherte Satzgruppen separat und rendert fertige Anzeigewerte. Ein Training bleibt sichtbar, solange seine Arbeitsgruppe in der lokalen Abfrage fehlt. Regressionstest für die nachträglich zugeordnete Arbeitsgruppe mit separaten SwiftData-Kontexten ergänzt.
+- Xcode-Build und alle 78 Unit-Tests einschließlich t61 auf dem iPad Pro 11″ (M5) mit iPadOS 27.2 erfolgreich. Der Regressionstest deckt auch den Fall ab, dass das Gruppenergebnis der gespeicherten Zuordnung hinterherläuft.
+- Gerätevalidierung ausstehend. In Xcode mit zwei Geräten desselben Accounts und synthetischen Daten prüfen: Tagesübersicht am iPad öffnen, iPad inaktiv werden lassen, am iPhone ein Krafttraining mit Aufwärm- und Arbeitsgruppe speichern und zum iPad zurückkehren. Stabilität und Anzeige der richtigen Arbeitsgruppe nach dem Sync prüfen. Mit aktiver iPad-Ansicht sowie nach Bearbeiten und Löschen wiederholen.
 
 | ID | Priorität | Beschreibung | Status |
 | --- | ---: | --- | --- |

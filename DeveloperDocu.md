@@ -1,12 +1,14 @@
 # Trainuvo – Entwicklerdokumentation
 
-Interne Version **0.26.1**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+Interne Version **0.26.2**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
 
 ## Einrichtung und Build
 
 Die Arbeitskopie liegt auf dem Mac unter `~/Developer/Trainuvo`. In Xcode `Trainuvo.xcodeproj` öffnen, über **Integrate → Pull…** den Stand von `main` holen, das Scheme **Trainuvo** und einen verfügbaren iPhone-Simulator wählen. Mit **⌘ R** bauen und starten.
 
 Das vorhandene Projekt nutzt das Xcode-27.2-Format `project.xcproj` und Ordner mit automatischer Target-Zuordnung. Neue Swift-Dateien im Ordner Trainuvo gehören dadurch zum App-Target. Bundle-ID und Signing-Team stammen aus dem Grundprojekt. Das App-Target setzt inzwischen iOS/iPadOS 17.6 voraus; projektweite Vorgabe und Unit-Test-Target verbleiben bei 27.2.
+
+Für **⌘ R**, **⌘ U** und entsprechende `xcodebuild`-Aufrufe die Xcode-Signierung des Trainuvo-Targets beibehalten. Die App initialisiert CloudKit bereits beim Start des Unit-Testhosts. Mit `CODE_SIGNING_ALLOWED=NO` stürzte der Host ab, bevor die Tests anliefen. Bei einem Fehler unter **Signing & Capabilities** die Konfiguration des Trainuvo-Targets und den iCloud-Container prüfen. Bei einem Kommandozeilenlauf zusätzlich auf Signierungs-Overrides in den Build-Argumenten achten.
 
 ## Architektur
 
@@ -18,13 +20,18 @@ Das vorhandene Projekt nutzt das Xcode-27.2-Format `project.xcproj` und Ordner m
 | CloudSyncInfoView.swift | Statischer iCloud-Hinweis am Ende der Einstellungen, ohne Accountabfrage |
 | TrainingProgress.swift / TrainingProgressView.swift | Tagesaggregation und interaktiver Gewichtsverlauf ohne Persistenzänderung |
 | ContentView.swift | Startseite, Zielkarten, gruppierte Trainingstage, Übungsdetail und Hilfe |
+| TrainingDayDisplay.swift | Anzeigewerte der Tagesübersicht aus Trainings, Tagesnotizen und separat abgefragten Satzgruppen |
 | SettingsView.swift | Einstellungsseite, Bestätigung für Alles löschen und Import-Rückmeldung |
 | TrainingDataOperations.swift | Beispieldatenimport und vollständiges Löschen mit gemeinsamem Save/Rollback |
 | ExerciseOrderEditor.swift | Reihenfolge der Übungen als lokalen Entwurf bearbeiten und explizit speichern |
 | TrainingEditors.swift | Eingabeentwürfe, Validierung und explizites Speichern |
 | Item.swift / TrainingDayNote.swift | Verweise auf die in TrainingModels.swift versionierten Modelle |
 
-Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.26.1) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Anzeige: Version 1.0.0 (18), v0.26.1. Fehlende Metadaten erscheinen als „–“. TestFlight-Zuordnung und bestätigte Uploads stehen in [AppStoreRelease.md](AppStoreRelease.md).
+Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.26.2) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Anzeige: Version 1.0.0 (19), v0.26.2. Fehlende Metadaten erscheinen als „–“. TestFlight-Zuordnung und bestätigte Uploads stehen in [AppStoreRelease.md](AppStoreRelease.md).
+
+### Satzgruppen in der Tagesübersicht t61
+
+Die Startseite fragt gespeicherte Satzgruppen mit einer eigenen SwiftData-Abfrage in Positionsreihenfolge ab und ordnet sie ihren Trainings über die lokale `PersistentIdentifier` zu. Die Trainingszeile erhält vor dem Rendern den Übungsnamen, die Bewertung und die fertigen Textangaben. Fehlt die Arbeitsgruppe im Abfrageergebnis, bleibt das Training sichtbar. Bei Änderungen berechnet die Startseite die Anzeige erneut. Beim Antippen sucht sie das Training anhand seiner ID in der aktuellen Trainingsabfrage. Das V4-Schema bleibt unverändert. Der lokale Regressionstest prüft eine zunächst unverbundene Arbeitsgruppe sowie ein vorübergehend unvollständiges Abfrageergebnis nach der Zuordnung. Die iCloud-Abnahme auf zwei Geräten ist in [Todo.md](Todo.md) beschrieben.
 
 ### Reine Tagesnotizen direkt anlegen t59 – 0.25.0
 

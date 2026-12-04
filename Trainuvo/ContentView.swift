@@ -5,6 +5,7 @@ import UIKit
 struct ContentView: View {
     @Query(sort: [SortDescriptor(\Exercise.sortOrder), SortDescriptor(\Exercise.name)]) private var exercises: [Exercise]
     @Query(sort: \TrainingEntry.date, order: .reverse) private var entries: [TrainingEntry]
+    @Query(TrainingDayDisplay.groupFetch) private var setGroups: [SetGroup]
     @Query private var dayNotes: [TrainingDayNote]
     @State private var noteDay: NoteDay?
     @State private var addingDayNote = false
@@ -30,13 +31,9 @@ struct ContentView: View {
         exercises.filter { showingHiddenExercises || !$0.isHiddenFromHome }
     }
 
-    private var trainingDays: [TrainingDaySummary] {
-        TrainingDaySummary.grouped(entries, notes: dayNotes)
-    }
-
     var body: some View {
-        let days = trainingDays
-        let trainingDayCount = days.count { !$0.entries.isEmpty }
+        let days = TrainingDayDisplay.grouped(entries, notes: dayNotes, fetchedGroups: setGroups)
+        let trainingDayCount = days.count { !$0.rows.isEmpty }
 
         return NavigationStack {
             ScrollView {
@@ -148,18 +145,20 @@ struct ContentView: View {
                                         }
                                         .accessibilityLabel(day.noteText.isEmpty ? "Tageskommentar hinzufügen" : "Tageskommentar bearbeiten")
                                     }
-                                    if !day.entries.isEmpty {
+                                    if !day.rows.isEmpty {
                                         VStack(spacing: 0) {
-                                            ForEach(day.entries, id: \.id) { entry in
-                                                if entry.exercise != nil {
+                                            ForEach(day.rows) { row in
+                                                if row.exerciseName != nil {
                                                     Button {
-                                                        editingTraining = entry
+                                                        editingTraining = entries.first {
+                                                            $0.persistentModelID == row.id && !$0.isDeleted
+                                                        }
                                                     } label: {
-                                                        DayTrainingRow(entry: entry)
+                                                        DayTrainingRow(row: row)
                                                     }
                                                     .buttonStyle(.plain)
                                                 } else {
-                                                    DayTrainingRow(entry: entry)
+                                                    DayTrainingRow(row: row)
                                                 }
                                             }
                                         }
@@ -306,42 +305,42 @@ private struct GoalCard: View {
 }
 
 private struct DayTrainingRow: View {
-    let entry: TrainingEntry
+    let row: TrainingDayDisplay.Row
     @ScaledMetric(relativeTo: .subheadline) private var effortColumnWidth: CGFloat = 26
+
+    private var effortBadge: some View {
+        Text(row.effort?.symbol ?? "")
+            .font(.system(.subheadline, design: .monospaced).weight(.semibold))
+            .foregroundStyle(row.effort?.displayColor ?? Color.secondary)
+            .frame(width: effortColumnWidth)
+            .accessibilityLabel(row.effort?.title ?? "")
+            .accessibilityHidden(row.effort == nil)
+    }
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(entry.exercise?.name ?? "Unbekannte Übung")
+            Text(row.exerciseName ?? "Unbekannte Übung")
                 .fontWeight(.medium)
                 .lineLimit(1)
             Spacer(minLength: 4)
-            if !entry.activityType.usesSets {
-                Text(entry.effort?.symbol ?? "")
-                    .font(.system(.subheadline, design: .monospaced).weight(.semibold))
-                    .foregroundStyle(entry.effort?.displayColor ?? Color.secondary)
-                    .frame(width: effortColumnWidth)
-                    .accessibilityLabel(entry.effort?.title ?? "")
-                    .accessibilityHidden(entry.effort == nil)
-                Text(entry.freeTextSummary)
+            switch row.details {
+            case let .freeText(summary):
+                effortBadge
+                Text(summary)
                     .multilineTextAlignment(.trailing)
                     .lineLimit(2)
-            } else if let group = entry.workingGroup {
-                Text(entry.effort?.symbol ?? "")
-                    .font(.system(.subheadline, design: .monospaced).weight(.semibold))
-                    .foregroundStyle(entry.effort?.displayColor ?? Color.secondary)
-                    .frame(width: effortColumnWidth)
-                    .accessibilityLabel(entry.effort?.title ?? "")
-                    .accessibilityHidden(entry.effort == nil)
-                Text("\(group.prescription) @")
+            case let .workingGroup(prescription, value):
+                effortBadge
+                Text("\(prescription) @")
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                Text(group.valueText(for: entry.activityType))
+                Text(value)
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                     .layoutPriority(1)
-            } else {
-                Text(entry.activityType.usesWeights ? "Kein Arbeitsgewicht" : "Keine Arbeitsgruppe").foregroundStyle(.secondary)
+            case let .missingWorkingGroup(usesWeights):
+                Text(usesWeights ? "Kein Arbeitsgewicht" : "Keine Arbeitsgruppe").foregroundStyle(.secondary)
             }
         }
         .font(.subheadline)

@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.26.1 – Vorabversion**
+**Interner Entwicklungsstand: 0.26.2 – Vorabversion**
 
 ## Übungstypen
 

@@ -14,6 +14,7 @@ Lies danach die aktuelle [Chat-Übergabe](HandoverChat.md) vollständig. Prüfe 
 - Das ausgewählte Logo zeigt eine schräge weiße Langhantel auf blauem Verlauf. Das App-Icon liegt im Assetkatalog unter AppIcon.
 - Halte die lokale Arbeitskopie auf dem Mac außerhalb von iCloud Drive. Arbeite direkt auf `main` im privaten GitHub-Repository. In ChatGPT Work committet der Assistent vereinbarte Änderungen. Florian pullt und testet in Xcode und setzt und pusht anschließend das Release-Tag. In Codex gilt der Abschnitt [Codex-spezifischer Entwicklungs- und Release-Prozess](AGENTS_general.md#codex-spezifischer-entwicklungs--und-release-prozess).
 - Beschreibe Bedienungsschritte zuerst für Xcode. Gib bei der Übergabe einen konkreten Simulator- oder Gerätetest an und vermerke, wenn kein Xcode-Build oder Gerätetest möglich war.
+- Verwende für Simulator-Builds, App-Starts und Tests die normale Xcode-Signierung mit den CloudKit-Entitlements des Trainuvo-Targets. Setze weder in Xcode noch in `xcodebuild` die Signierung außer Kraft, insbesondere nicht mit `CODE_SIGNING_ALLOWED=NO`. Bei einem Signierungsfehler zuerst die Ursache in Xcode unter **Signing & Capabilities** und in den Build-Argumenten prüfen. Den Lauf erst mit regulärer Signierung wiederholen.
 
 ## Versionierung und Veröffentlichung
 

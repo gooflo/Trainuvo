@@ -10,7 +10,8 @@ Stand: 04.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 
 | Stand | Version / Referenz |
 | --- | --- |
-| Interne Entwicklung | 0.26.1 |
+| Interne Entwicklung | 0.26.2 |
+| Vorgesehener TestFlight-Build | 1.0.0 (19), intern 0.26.2. Buildnummer von Florian als frei bestätigt |
 | Aktueller TestFlight-Upload | 1.0.0 (18), intern 0.26.1, Upload erfolgreich, auf iPad installiert (Crashbericht) |
 | Zuletzt in TestFlight verfügbar | 1.0.0 (18), intern 0.26.1, eigener Test |
 | Letzter geprüfter Release-Tag | v0.26.1, Commit `b42633adad04dbd4d84a75f52ce255d5a94ed3cc` |
@@ -20,6 +21,10 @@ Stand: 04.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 ist gepusht. TestFlight zunächst nur eigener Test; keine weitere Verteilung oder öffentliche Veröffentlichung ohne gesonderte Freigabe.
 
 ## Zuletzt bearbeitet
+
+- Simulator-Builds und Tests verwenden laut [AGENTS.md](AGENTS.md#entwicklung-und-git) die normale Xcode-Signierung. Ein Lauf mit deaktivierter Signierung stürzte beim CloudKit-Start des Testhosts ab. Mit regulärer Signierung liefen alle 78 Unit-Tests.
+
+- t61: Die Tagesübersicht verwendet eine separate SwiftData-Abfrage für gespeicherte Satzgruppen und übergibt Anzeigewerte an die Trainingszeilen. Trainings bleiben bei fehlender Arbeitsgruppe sichtbar. Xcode-Build und 78 Unit-Tests auf dem iPad Pro 11″ (M5), iPadOS 27.2 erfolgreich. Korrektur in 0.26.2 für TestFlight-Build 19.
 
 - `AGENTS_general.md` ist mit Cashuvo abgeglichen. Die TestFlight- und App-Store-Ankündigungen folgen den gemeinsamen Überschriften und Referenzständen. Der Trainuvo-Schlusssatz für TestFlight bleibt dokumentiert. Der Abgleich wurde anhand der Markdown-Diffs und eines bytegenauen Dateivergleichs geprüft.
 
@@ -38,7 +43,7 @@ Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 is
 
 | ID | Prio | Status |
 | --- | ---: | --- |
-| t61 | 1 | SwiftData-Absturz bei iCloud-Abgleich nach neuem Training; Symbolizierung und Korrektur offen |
+| t61 | 1 | Tagesübersicht robuster implementiert. Gerätevalidierung des iCloud-Abgleichs ausstehend |
 | t45 | 5 | Öffentliche App-Store-Veröffentlichung noch offen |
 | t57 | 5 | UI-Tests zurückgestellt |
 | t24 | 9 | Zweisprachigkeit zurückgestellt |
@@ -47,9 +52,9 @@ t52, t53, t54, t55, t56 und t59 am 30.11.2026 durch Florian abgenommen. t50 abge
 
 ## Nächster Schritt
 
-Priorität 1: t61 – Crashlog von Build 18 auf dem Mac mit passendem dSYM symbolizieren. Neues Training auf iPhone angelegt, danach Absturz beim Wechsel zum iPad. Verdacht auf ungültige SwiftData-Referenz während SwiftUI-Update durch iCloud-Abgleich; Ursache noch nicht bestätigt. Siehe Todo.md. Vor öffentlicher Veröffentlichung klären.
+Priorität 1: t61. Die Tagesübersicht auf iPhone und iPad mit synthetischen Daten und iCloud-Abgleich prüfen. Der symbolisierte Build-18-Stack und der Abnahmeschritt stehen in [Todo.md](Todo.md#t61--absturz-in-der-tagesübersicht-nach-geräteübergreifendem-training-prio-1).
 
-Build 18 wurde am 01.12.2026 aus dem signierten Xcode-Archiv erfolgreich hochgeladen. Build 18 auf iPad im Einsatz; weitere Testgruppen-Verfügbarkeit nicht bestätigt. Keine öffentliche Veröffentlichung freigegeben.
+Build 19 für TestFlight archivieren und hochladen. Build 18 ist im eigenen Test auf dem iPad bestätigt. Weitere Testgruppen und die öffentliche Veröffentlichung bleiben separat freizugeben.
 
 ## Maßgebliche Unterlagen
 

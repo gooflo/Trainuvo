@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.26.2 – Tagesübersicht bei fehlender Arbeitsgruppe stabilisiert
+
+- Die Tagesübersicht bleibt bedienbar, wenn die Arbeitsgruppe eines Trainings vorübergehend fehlt, und übernimmt die Satzangaben, sobald die Gruppe in der lokalen Abfrage verfügbar ist (t61).
+- TestFlight-Zuordnung: 1.0.0 (19).
+
 ## 0.26.1 – Anzeige der Trainingstage abgenommen
 
 - Florian hat die Anzeige der Trainingstage in Xcode verifiziert. Archivstand: 1.0.0 (18).
