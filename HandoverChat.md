@@ -1,6 +1,6 @@
 # Trainuvo – Chat-Übergabe
 
-Stand: 01.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
+Stand: 04.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
 
 ## Startprompt für einen neuen Chat
 
@@ -11,8 +11,8 @@ Stand: 01.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 | Stand | Version / Referenz |
 | --- | --- |
 | Interne Entwicklung | 0.26.1 |
-| Aktueller TestFlight-Upload | 1.0.0 (18), intern 0.26.1, Upload erfolgreich, Verarbeitung läuft |
-| Zuletzt in TestFlight verfügbar | 1.0.0 (17), intern 0.25.1 |
+| Aktueller TestFlight-Upload | 1.0.0 (18), intern 0.26.1, Upload erfolgreich, auf iPad installiert (Crashbericht) |
+| Zuletzt in TestFlight verfügbar | 1.0.0 (18), intern 0.26.1, eigener Test |
 | Letzter geprüfter Release-Tag | v0.26.1, Commit `b42633adad04dbd4d84a75f52ce255d5a94ed3cc` |
 | Letzter fachlicher Commit | `b42633adad04dbd4d84a75f52ce255d5a94ed3cc` – Anzahl der Trainingstage |
 | Öffentlicher App Store | Noch nicht veröffentlicht |
@@ -38,6 +38,7 @@ Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 is
 
 | ID | Prio | Status |
 | --- | ---: | --- |
+| t61 | 1 | SwiftData-Absturz bei iCloud-Abgleich nach neuem Training; Symbolizierung und Korrektur offen |
 | t45 | 5 | Öffentliche App-Store-Veröffentlichung noch offen |
 | t57 | 5 | UI-Tests zurückgestellt |
 | t24 | 9 | Zweisprachigkeit zurückgestellt |
@@ -46,7 +47,9 @@ t52, t53, t54, t55, t56 und t59 am 30.11.2026 durch Florian abgenommen. t50 abge
 
 ## Nächster Schritt
 
-Build 18 wurde am 01.12.2026 aus dem signierten Xcode-Archiv erfolgreich hochgeladen. Auf das Ende der Verarbeitung in App Store Connect warten, dann die vorgesehene Testgruppe hinzufügen und gegebenenfalls zur Prüfung übermitteln. Testgruppen-Verfügbarkeit steht aus. Keine öffentliche Veröffentlichung freigegeben.
+Priorität 1: t61 – Crashlog von Build 18 auf dem Mac mit passendem dSYM symbolizieren. Neues Training auf iPhone angelegt, danach Absturz beim Wechsel zum iPad. Verdacht auf ungültige SwiftData-Referenz während SwiftUI-Update durch iCloud-Abgleich; Ursache noch nicht bestätigt. Siehe Todo.md. Vor öffentlicher Veröffentlichung klären.
+
+Build 18 wurde am 01.12.2026 aus dem signierten Xcode-Archiv erfolgreich hochgeladen. Build 18 auf iPad im Einsatz; weitere Testgruppen-Verfügbarkeit nicht bestätigt. Keine öffentliche Veröffentlichung freigegeben.
 
 ## Maßgebliche Unterlagen
 
