@@ -1,6 +1,6 @@
 # Trainuvo – Chat-Übergabe
 
-Stand: 04.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
+Stand: 05.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
 
 ## Startprompt für einen neuen Chat
 
@@ -20,6 +20,8 @@ Stand: 04.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 ist gepusht. TestFlight zunächst nur eigener Test; keine weitere Verteilung oder öffentliche Veröffentlichung ohne gesonderte Freigabe.
 
 ## Zuletzt bearbeitet
+
+- Die gemeinsame Git-Regel nennt Pull-Schritte nur, wenn der Änderungscommit in der Arbeitskopie für den Test noch fehlt.
 
 - Simulator-Builds und Tests verwenden laut [AGENTS.md](AGENTS.md#entwicklung-und-git) die normale Xcode-Signierung. Ein Lauf mit deaktivierter Signierung stürzte beim CloudKit-Start des Testhosts ab. Mit regulärer Signierung liefen alle 78 Unit-Tests.
 

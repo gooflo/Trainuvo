@@ -51,7 +51,7 @@
 - Prüfe vor Änderungen den vereinbarten Branch und den aktuellen Stand des Remotes. Prüfe bei Zugriff auf eine lokale Arbeitskopie auch deren Status und erhalte vorhandene Änderungen.
 - Arbeite auf dem vereinbarten Branch. Weitere Branches und Pull Requests vorher abstimmen.
 - Prüfe die Änderung vor dem Commit. Fasse zusammengehörige Änderungen in einem Commit mit aussagekräftiger Nachricht zusammen.
-- Nenne bei der Übergabe Branch, Commit und die Schritte zum Pullen und Testen in meiner Entwicklungsumgebung.
+- Nenne bei der Übergabe Branch, Commit und die konkreten Testschritte in meiner Entwicklungsumgebung. Gib Pull-Schritte nur an, wenn die Arbeitskopie, in der ich testen werde, den Änderungscommit noch benötigt.
 - Erinnere mich in ChatGPT Work vor einem Release daran, den vorgesehenen Commit zu taggen und das Tag zu pushen. Prüfe auf Wunsch, ob das Remote-Tag auf den richtigen Commit zeigt. Für Codex gilt der folgende Abschnitt.
 - Nimm veröffentlichte Änderungen auf einem gemeinsamen Branch per Revert-Commit zurück. Force-Pushes und Änderungen an gepushten Tags vorher abstimmen. Veröffentlichungen nur auf ausdrücklichen Auftrag ausführen.
 
