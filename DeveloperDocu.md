@@ -1,6 +1,6 @@
 # Trainuvo – Entwicklerdokumentation
 
-Interne Version **0.26.2**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+Interne Version **0.27.0**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
 
 ## Einrichtung und Build
 
@@ -27,7 +27,7 @@ Für **⌘ R**, **⌘ U** und entsprechende `xcodebuild`-Aufrufe die Xcode-Signi
 | TrainingEditors.swift | Eingabeentwürfe, Validierung und explizites Speichern |
 | Item.swift / TrainingDayNote.swift | Verweise auf die in TrainingModels.swift versionierten Modelle |
 
-Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.26.2) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Anzeige: Version 1.0.0 (19), v0.26.2. Fehlende Metadaten erscheinen als „–“. TestFlight-Zuordnung und bestätigte Uploads stehen in [AppStoreRelease.md](AppStoreRelease.md).
+Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.27.0) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Anzeige: Version 1.0.0 (20), v0.27.0. Fehlende Metadaten erscheinen als „–“. TestFlight-Zuordnung und bestätigte Uploads stehen in [AppStoreRelease.md](AppStoreRelease.md).
 
 ### Satzgruppen in der Tagesübersicht t61
 
@@ -105,9 +105,15 @@ Die primäre Akzentfarbe ist Blau. ContentView verwendet die Systemfarbe blue f�
 
 ## Zielkarten auf der Startseite
 
-GoalCard zeigt Übungsname und Prozentwert in der Kopfzeile, darunter den Fortschrittsbalken sowie eine gemeinsame Zeile für Zielgewicht, erreichtes Arbeitsgewicht und Trainingsdatum mit zweistelligem Jahr. Fehlende Werte erscheinen als Gedankenstrich. Die Karte verwendet 12 pt Innenabstand und 8 pt Abstand zwischen ihren Zeilen, das Raster 12 pt Kartenabstand. Ihre Kopfzeile reserviert rechts 44 pt für den separaten Plus-Button und hat mindestens 44 pt Höhe. Vier Karten sollen bei Standardtextgröße im iPhone-15-Hochformat vollständig sichtbar sein. Die Informationszeile bleibt einzeilig und kann auf 70 % ihrer Schriftgröße verkleinert werden.
+GoalCard zeigt in der Kopfzeile den Übungsnamen und bei berechenbarem Fortschritt den Prozentwert. Der Fortschrittsbalken steht darunter. Auf dem iPad stehen Ziel und Datum in einer eigenen Zeile. Bei Satzübungen mit Freitextziel steht dort auch der erreichte Wert. Die Kopfzeile reserviert rechts 44 pt für den separaten Plus-Button und ist mindestens 44 pt hoch. Das Raster verwendet 12 pt Kartenabstand.
 
-Sichtprüfung auf dem iPhone-15-Simulator mit vier Übungen durchführen. Auch lange Namen, Ziele über 100 %, Übungen ohne Trainings, Übungen ohne Ziel sowie größere Bedienungshilfen-Schriften prüfen. Bei großer Textgröße darf die Übersicht scrollen. Simulatorprüfung und Xcode-Build sind ausstehend.
+Die Prozentzahl verwendet bis einschließlich 50 % die System-Textfarbe. Zwischen 50 % und 100 % mischt GoalCard diese Farbe stufenlos in linearem sRGB mit einem Grün für den jeweiligen Hell- oder Dunkelmodus. Ab 100 % verwendet sie den vollen Grünton. Das Häkchen erscheint ab 100 %. Zur Sichtprüfung in Xcode Zielkarten mit 49 %, 50 %, 75 %, 100 % und über 100 % im Hell- und Dunkelmodus vergleichen.
+
+Für t63 wählt ContentView je Übung die neueste Tageszeile anhand der lokalen SwiftData-ID. Es gilt das Trainingsdatum, bei gleichem Datum und gleicher Uhrzeit der Erstellungszeitpunkt. Karten ohne Ziel zeigen das jüngste Ergebnis gemäß seinem gespeicherten Typ. Auf Kraftkarten mit Ziel stammen das Ergebnis und der Prozentwert beide aus der Arbeitsgruppe des jüngsten gespeicherten Krafttrainings dieser Übung. Die Anzeige nutzt die separat abgefragten Satzgruppen der Tagesübersicht und aktualisiert sich, sobald die benötigten Gruppen verfügbar sind. Das V4-Schema bleibt unverändert.
+
+ViewThatFits zeigt das Ergebnis in kleiner grauer Schrift in der Kopfzeile oder bei wenig Platz in einer zweiten Zeile. Bei Krafttrainings besteht das Kartenergebnis in beiden Positionen aus dem Arbeitsgewicht. VoiceOver liest denselben Wert vor.
+
+Zur Sichtprüfung in Xcode Trainuvo auf iPhone und iPad starten. Krafttraining mit Ziel bei 80 % und bei erreichtem Ziel vergleichen. Mit kurzem und langem Namen und größerer Schrift die beiden Positionen des Arbeitsgewichts prüfen. Bei Übungen ohne Ziel je nach Typ Arbeitsgewicht, Arbeitsgruppe bzw. freie Einheiten prüfen. Ein älteres Training nachtragen, das jüngste bearbeiten und löschen, den Zielwechsel und den Plus-Button testen.
 
 ## Gewichtsspalte
 
@@ -136,6 +142,10 @@ ExerciseDetailView verwendet einen einzelnen typisierten Alert-Zustand für Trai
 ## Trainingstage auf der Startseite
 
 Die Anzahl im Trainingskopf verwendet dieselben nach lokalem Kalendertag gruppierten Daten wie der Verlauf. Nur Gruppen mit mindestens einem Trainingseintrag zählen. Trainings ausgeblendeter Übungen zählen mit.
+
+Die Anzahl öffnet über einen NavigationLink die Ansicht „Trainingstage je Übung“ (t62). TrainingDayDisplay zählt für jeden gruppierten Kalendertag jede zugeordnete Übung einmal anhand ihrer lokalen SwiftData-ID. Ein Tag mit mehreren Übungen zählt für jede dieser Übungen. Die Liste umfasst auch ausgeblendete Übungen mit Trainings und sortiert absteigend nach Tageszahl, bei Gleichstand nach Namen. Reine Notiztage liefern keine Einträge. Das V4-Schema bleibt unverändert.
+
+Zur Sichtprüfung in Xcode Trainuvo auf iPhone und iPad starten. Zwei Trainings derselben Übung an einem Tag, ein weiteres Training einer anderen Übung am selben Tag und einen reinen Notiztag anlegen. Eine Übung ausblenden. Neben „Trainings“ muss „1 Trainingstag“ stehen. Antippen muss zwei Übungen mit je einem Trainingstag zeigen, alphabetisch sortiert. Ein Training der zweiten Übung an einem weiteren Tag ergänzen und erneut öffnen. Die zweite Übung steht mit zwei Tagen oben. Auch die leere Ansicht von „0 Trainingstage“ und die Zurücknavigation prüfen.
 
 TrainingDaySummary.grouped verwendet Calendar.startOfDay mit dem lokalen Kalender. DayTrainingRow zeigt pro Trainingseintrag Übungsname, die optionale Anstrengungsbewertung, den Text der markierten Arbeitsgruppe, @ und das Gewicht. Ohne markierte Gruppe wird Kein Arbeitsgewicht angezeigt. Vier Übungen mit je einem Eintrag ergeben vier Zeilen. Eine Tageszeile öffnet direkt TrainingEditor für diesen Datensatz. Die vollständigen Satzgruppen und der sichtbare Löschbutton sind dort verfügbar. Der gesamte Übungsverlauf wird über die Zielkarte geöffnet. Ein Eintrag ohne Übungszuordnung zeigt Unbekannte Übung und bleibt sichtbar.
 
@@ -278,7 +288,7 @@ Für die Abnahme bei Krafttraining, Satzübung und Andere alle fünf Bewertungen
 
 ## Veröffentlichung
 
-Für die technischen Releases mit Codex gilt der Abschnitt [Codex-spezifischer Entwicklungs- und Release-Prozess](AGENTS_general.md#codex-spezifischer-entwicklungs--und-release-prozess). In ChatGPT Work setzt und pusht Florian nach erfolgreichem Xcode-Test das Versions-Tag und archiviert den Build in Xcode. Externe App-Version und freie Buildnummer vor dem Upload prüfen. TestFlight-Verfügbarkeit nach Verarbeitung und Testgruppenfreigabe gesondert bestätigen. Die öffentliche App-Store-Veröffentlichung bleibt ein manueller Schritt. Die versionsbezogenen Anweisungen in den folgenden Abschnitten dokumentieren den jeweiligen historischen Stand.
+Für die technischen Releases mit Codex gilt der Abschnitt [Codex-spezifischer Entwicklungs- und Release-Prozess](AGENTS_general.md#codex-spezifischer-entwicklungs--und-release-prozess). In ChatGPT Work setzt und pusht Florian nach erfolgreichem Xcode-Test das Versions-Tag und archiviert den Build in Xcode. Vor dem Upload die externe App-Version abgleichen und die nächste Buildnummer aus dem protokollierten Upload-Stand ableiten. Bei unklarer Historie zuerst Florian fragen. Für die Statusausgabe nach dem Upload gilt die TestFlight-Regel im Abschnitt [Versionierung](AGENTS_general.md#versionierung). Die öffentliche App-Store-Veröffentlichung bleibt ein manueller Schritt. Die versionsbezogenen Anweisungen in den folgenden Abschnitten dokumentieren den jeweiligen historischen Stand.
 
 ## Export in 0.10.0
 

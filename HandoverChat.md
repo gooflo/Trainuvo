@@ -8,26 +8,33 @@ Stand: 07.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 
 ## Versions- und Release-Stand
 
-| Stand | Version / Referenz |
-| --- | --- |
-| Interne Entwicklung | 0.26.2 |
-| Aktueller TestFlight-Upload | 1.0.0 (19), intern 0.26.2, Upload erfolgreich, Verarbeitung gestartet |
-| Zuletzt in TestFlight verfügbar | 1.0.0 (18), intern 0.26.1, eigener Test |
-| Letzter geprüfter Release-Tag | v0.26.2, Commit `f2ec38b5ed60253273b8d29be77815fd73d3a11d` |
-| Letzter fachlicher Commit | `f2ec38b5ed60253273b8d29be77815fd73d3a11d` – Tagesübersicht bei fehlender Arbeitsgruppe stabilisiert |
-| Öffentlicher App Store | Noch nicht veröffentlicht |
+- **Interne Entwicklungsversion** 0.27.0.
+- **TestFlight** 1.0.0 (20), intern 0.27.0, für den eigenen Test vorgesehen. Letzter Upload 1.0.0 (19), intern 0.26.2, am 04.12.2026, geprüfter Tag v0.26.2 auf `f2ec38b5ed60253273b8d29be77815fd73d3a11d`.
+- **Öffentlicher App Store** noch nicht veröffentlicht.
 
-Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 ist gepusht. TestFlight zunächst nur eigener Test; keine weitere Verteilung oder öffentliche Veröffentlichung ohne gesonderte Freigabe.
+Letzter fachlicher Commit: `f2ec38b5ed60253273b8d29be77815fd73d3a11d` – Tagesübersicht bei fehlender Arbeitsgruppe stabilisiert. Weitere Testgruppen und die öffentliche Veröffentlichung bleiben separat freizugeben.
 
 ## Zuletzt bearbeitet
+
+- t62: Die Anzahl der Trainingstage öffnet „Trainingstage je Übung“. Die Ansicht verwendet die Kalendertage der Tagesübersicht, zählt jede Übung pro Tag einmal und berücksichtigt ausgeblendete Übungen. Signierter Xcode-Build und 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Die Sichtprüfung steht aus. Umsetzung nach TestFlight-Build 19.
+
+- Die Prozentzahl auf Zielkarten geht von 50 % bis 100 % stufenlos von der System-Textfarbe in Grün über. Signierter Xcode-Build und 79 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Die Sichtprüfung in Hell und Dunkel steht aus.
+
+- t63: Startkarten ohne Ziel zeigen das letzte Trainingsergebnis. Kraftkarten mit oder ohne Ziel zeigen dafür einheitlich das Arbeitsgewicht, bei wenig Platz in der zweiten Zeile. Signierter Xcode-Build und 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Die Sichtprüfung steht aus. Umsetzung nach TestFlight-Build 19.
+
+- Die lokalen Dokumentationsanpassungen wurden mit GitHub abgeglichen. Die Aufgaben t62 und t63 sind mit eigenen Kennungen erfasst.
 
 - Gemeinsamer Arbeitsablauf für lokalen Codex und ChatGPT Work vereinbart und in `AGENTS_general.md` dokumentiert: GitHub als gemeinsame Basis, Remote-/Arbeitsbaumprüfung vor Änderungen, keine parallele Bearbeitung derselben Dateien, Work für Ideen und kleinere Änderungen, lokale Validierung und Releases bevorzugt in Codex. Offene Prüfungen und Übergaben im Repository festhalten; Release-Kurzbefehle unverändert.
 
 - Die gemeinsame Git-Regel nennt Pull-Schritte nur, wenn der Änderungscommit in der Arbeitskopie für den Test noch fehlt.
 
+- Die nächste TestFlight-Buildnummer ergibt sich bei eindeutiger Historie aus dem Release-Protokoll. Bei Unklarheiten fragt Codex nach. Diese Regel ist mit Cashuvo abgestimmt.
+
+- Gemeinsame Regeln mit Cashuvo abgeglichen. Versionsübersichten sind Stichpunktlisten. Bei erfolgreichem TestFlight-Upload gilt die Verteilung an die vorgesehene Testgruppe als Regelfall. Konkrete Abweichungen werden ausgewiesen.
+
 - Simulator-Builds und Tests verwenden laut [AGENTS.md](AGENTS.md#entwicklung-und-git) die normale Xcode-Signierung. Ein Lauf mit deaktivierter Signierung stürzte beim CloudKit-Start des Testhosts ab. Mit regulärer Signierung liefen alle 78 Unit-Tests.
 
-- t61: Die Tagesübersicht verwendet eine separate SwiftData-Abfrage für gespeicherte Satzgruppen und übergibt Anzeigewerte an die Trainingszeilen. Trainings bleiben bei fehlender Arbeitsgruppe sichtbar. Xcode-Build und 78 Unit-Tests auf dem iPad Pro 11″ (M5), iPadOS 27.2 erfolgreich. Korrektur in 0.26.2 für TestFlight-Build 19.
+- t61: Die Tagesübersicht verwendet eine separate SwiftData-Abfrage für gespeicherte Satzgruppen und übergibt Anzeigewerte an die Trainingszeilen. Trainings bleiben bei fehlender Arbeitsgruppe sichtbar. Korrektur in 0.26.2 für TestFlight-Build 19. Florian hat die Geräteprüfung am 07.12.2026 bestätigt.
 
 - `AGENTS_general.md` ist mit Cashuvo abgeglichen. Die TestFlight- und App-Store-Ankündigungen folgen den gemeinsamen Überschriften und Referenzständen. Der Trainuvo-Schlusssatz für TestFlight bleibt dokumentiert. Der Abgleich wurde anhand der Markdown-Diffs und eines bytegenauen Dateivergleichs geprüft.
 
@@ -44,21 +51,19 @@ Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 is
 
 ## Aufgaben
 
-| ID | Prio | Status |
-| --- | ---: | --- |
-| t61 | 1 | Tagesübersicht robuster implementiert. Gerätevalidierung des iCloud-Abgleichs ausstehend |
-| t62 | 3 | Trainingstage je Übung: Detailansicht durch Antippen der Tagesanzahl; Priorität vorgeschlagen |
-| t45 | 5 | Öffentliche App-Store-Veröffentlichung noch offen |
-| t57 | 5 | UI-Tests zurückgestellt |
-| t24 | 9 | Zweisprachigkeit zurückgestellt |
+| ID | Prio | Beschreibung | Status |
+| --- | ---: | --- | --- |
+| t62 | 3 | Detailansicht mit Trainingstagen je Übung | Sichtprüfung von Einstieg, Sortierung, leerer Ansicht und Zurücknavigation auf iPhone und iPad ausstehend |
+| t63 | 3 | Letztes Ergebnis auf Startkarten ohne Ziel und neben dem Zielprozent | Sichtprüfung der beiden Gewichtspositionen sowie Bearbeiten/Löschen und Zielwechsel auf iPhone und iPad ausstehend |
+| t45 | 5 | Öffentliche App-Store-Veröffentlichung | Noch zu bearbeiten |
+| t57 | 5 | UI-Tests auf Laufzeit und Zuverlässigkeit prüfen | Zurückgestellt |
+| t24 | 9 | Zweisprachigkeit Deutsch und Englisch | Zurückgestellt |
 
 t52, t53, t54, t55, t56 und t59 am 30.11.2026 durch Florian abgenommen. t50 abgeschlossen; t51/t58 Wischen gut, Zoom vorläufig akzeptiert. Weitere historische ausstehende Validierungen siehe Todo.md.
 
 ## Nächster Schritt
 
-Priorität 1: t61. Die Tagesübersicht auf iPhone und iPad mit synthetischen Daten und iCloud-Abgleich prüfen. Der symbolisierte Build-18-Stack und der Abnahmeschritt stehen in [Todo.md](Todo.md#t61--absturz-in-der-tagesübersicht-nach-geräteübergreifendem-training-prio-1).
-
-Build 19 wurde am 04.12.2026 mit geprüftem Remote-Tag, signiertem Archiv und 78 erfolgreichen Unit-Tests hochgeladen. Nach der Verarbeitung die vorgesehene Testgruppe hinzufügen und gegebenenfalls zur TestFlight-Prüfung übermitteln. Weitere Testgruppen und die öffentliche Veröffentlichung bleiben separat freizugeben.
+Der signierte Simulator-Build und 80 Unit-Tests für 0.27.0 / 1.0.0 (20) waren am 07.12.2026 erfolgreich. Die drei Versionswerte wurden im App-Bundle geprüft. Nächster Schritt im Release ist der Push von Commit und Tag, danach Archiv und Upload. Mit dem neuen Build die Sichtprüfung für t62 und t63 durchführen.
 
 ## Maßgebliche Unterlagen
 

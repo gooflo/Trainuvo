@@ -34,6 +34,8 @@ struct ContentView: View {
     var body: some View {
         let days = TrainingDayDisplay.grouped(entries, notes: dayNotes, fetchedGroups: setGroups)
         let trainingDayCount = days.count { !$0.rows.isEmpty }
+        let latestTrainings = TrainingDayDisplay.latestRowsByExercise(in: days)
+        let latestStrengthTrainings = TrainingDayDisplay.latestRowsByExercise(in: days, activityType: .strength)
 
         return NavigationStack {
             ScrollView {
@@ -83,7 +85,11 @@ struct ContentView: View {
                                     NavigationLink {
                                         ExerciseDetailView(exercise: exercise)
                                     } label: {
-                                        GoalCard(exercise: exercise)
+                                        GoalCard(
+                                            exercise: exercise,
+                                            latestTraining: latestTrainings[exercise.persistentModelID],
+                                            latestStrengthTraining: latestStrengthTrainings[exercise.persistentModelID]
+                                        )
                                     }
                                     .buttonStyle(.plain)
                                     Button {
@@ -112,10 +118,23 @@ struct ContentView: View {
                                     .font(.title2.bold())
                                     .accessibilityAddTraits(.isHeader)
                                 Spacer(minLength: 8)
-                                Text(trainingDayCount == 1 ? "1 Trainingstag" : "\(trainingDayCount) Trainingstage")
+                                NavigationLink {
+                                    ExerciseTrainingDaysView(days: days)
+                                } label: {
+                                    HStack(spacing: 4) {
+                                        Text(trainingDayCount == 1 ? "1 Trainingstag" : "\(trainingDayCount) Trainingstage")
+                                            .multilineTextAlignment(.trailing)
+                                        Image(systemName: "chevron.right")
+                                            .font(.caption2.weight(.semibold))
+                                            .accessibilityHidden(true)
+                                    }
                                     .font(.footnote)
-                                    .foregroundStyle(.secondary)
-                                    .multilineTextAlignment(.trailing)
+                                    .foregroundStyle(.blue)
+                                    .frame(minWidth: 44, minHeight: 44)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityHint("Öffnet die Auswertung je Übung")
                                 Button {
                                     addingDayNote = true
                                 } label: {
@@ -206,9 +225,48 @@ struct ContentView: View {
     }
 }
 
+private struct ExerciseTrainingDaysView: View {
+    let days: [TrainingDayDisplay]
+
+    var body: some View {
+        let counts = TrainingDayDisplay.dayCountsByExercise(in: days)
+        Group {
+            if counts.isEmpty {
+                ContentUnavailableView("Noch keine Trainingstage", systemImage: "calendar")
+            } else {
+                List(counts) { exercise in
+                    LabeledContent {
+                        Text(exercise.count, format: .number)
+                            .monospacedDigit()
+                            .accessibilityLabel(exercise.count == 1 ? "1 Trainingstag" : "\(exercise.count) Trainingstage")
+                    } label: {
+                        Text(exercise.name)
+                    }
+                }
+            }
+        }
+        .navigationTitle("Trainingstage je Übung")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
 private struct GoalCard: View {
+    @Environment(\.self) private var environment
     let exercise: Exercise
+    let latestTraining: TrainingDayDisplay.Row?
+    let latestStrengthTraining: TrainingDayDisplay.Row?
     private var compact: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+
+    private var hasTarget: Bool {
+        switch exercise.activityType {
+        case .strength:
+            exercise.targetWeight != nil
+        case .sets:
+            !(exercise.targetDescription ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case .other:
+            false
+        }
+    }
 
     private var targetText: String {
         if exercise.activityType.usesWeights {
@@ -218,83 +276,117 @@ private struct GoalCard: View {
         return target
     }
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: compact ? 4 : 8) {
-            HStack(spacing: 8) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(exercise.name)
-                        .font(.headline)
-                        .lineLimit(1)
-                    if exercise.isHiddenFromHome {
-                        Label("Ausgeblendet", systemImage: "eye.slash")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Color.secondary.opacity(0.1), in: Capsule())
-                            .accessibilityLabel("Auf Startseite ausgeblendet")
-                    }
+    private func progressTextColor(for progress: Double) -> Color {
+        guard progress > 0.5 else { return .primary }
+
+        let targetGreen = environment.colorScheme == .dark
+            ? Color(red: 0.18, green: 0.78, blue: 0.35)
+            : Color(red: 0.05, green: 0.40, blue: 0.20)
+        let green = targetGreen.resolve(in: environment)
+        let fraction = Float(min((progress - 0.5) * 2, 1))
+        var color = Color.primary.resolve(in: environment)
+        color.linearRed = color.linearRed * (1 - fraction) + green.linearRed * fraction
+        color.linearGreen = color.linearGreen * (1 - fraction) + green.linearGreen * fraction
+        color.linearBlue = color.linearBlue * (1 - fraction) + green.linearBlue * fraction
+        return Color(color)
+    }
+
+    private func header(progress: Double?, result: String? = nil) -> some View {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(exercise.name)
+                    .font(.headline)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: result != nil, vertical: false)
+                if exercise.isHiddenFromHome {
+                    Label("Ausgeblendet", systemImage: "eye.slash")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Color.secondary.opacity(0.1), in: Capsule())
+                        .accessibilityLabel("Auf Startseite ausgeblendet")
                 }
-                Spacer(minLength: 4)
-                if let progress = exercise.progress {
-                    Text(progress, format: .percent.precision(.fractionLength(0)))
-                        .font(.title3.bold())
-                        .monospacedDigit()
-                        .foregroundStyle(progress >= 1 ? Color.green : Color.primary)
-                        .layoutPriority(1)
-                    if progress >= 1 {
-                        Image(systemName: "checkmark.seal.fill")
-                            .foregroundStyle(.green)
-                            .accessibilityLabel("Ziel erreicht")
-                    }
-                }
-                Image(systemName: "chevron.right")
+            }
+            Spacer(minLength: 4)
+            if let result {
+                Text(result)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .accessibilityLabel("Letztes Training: \(result)")
             }
-            .padding(.trailing, 44)
-            .frame(minHeight: 44)
-            if let progress = exercise.progress {
+            if let progress {
+                Text(progress, format: .percent.precision(.fractionLength(0)))
+                    .font(.title3.bold())
+                    .monospacedDigit()
+                    .foregroundStyle(progressTextColor(for: progress))
+                    .layoutPriority(1)
+                if progress >= 1 {
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(.green)
+                        .accessibilityLabel("Ziel erreicht")
+                }
+            }
+            Image(systemName: "chevron.right")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.trailing, 44)
+        .frame(minHeight: 44)
+    }
+
+    var body: some View {
+        let strengthGoal = exercise.activityType.usesWeights && hasTarget
+        let resultTraining = strengthGoal ? latestStrengthTraining : latestTraining
+        let progress = strengthGoal ? latestStrengthTraining?.progress(toward: exercise.targetWeight) : nil
+        VStack(alignment: .leading, spacing: compact ? 4 : 8) {
+            if let result = resultTraining?.cardResultText, !hasTarget || strengthGoal {
+                ViewThatFits(in: .horizontal) {
+                    header(progress: progress, result: result)
+                    VStack(alignment: .leading, spacing: compact ? 4 : 8) {
+                        header(progress: progress)
+                        Text(result)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                            .accessibilityLabel("Letztes Training: \(result)")
+                    }
+                }
+            } else {
+                header(progress: progress)
+            }
+            if let progress {
                 ProgressView(value: min(progress, 1))
                     .tint(progress >= 1 ? .green : .blue)
             }
             if !compact {
-                if exercise.activityType.usesSets {
-                    HStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    if hasTarget {
                         Text("Ziel: \(targetText)")
-                        Text("Erreicht: \(exercise.latestEntryForCurrentType?.workingGroup?.valueText(for: exercise.activityType) ?? "–")")
-                        Spacer(minLength: 0)
-                        if let latest = exercise.latestEntryForCurrentType {
-                            Text(latest.date, format: .dateTime.day(.twoDigits).month(.twoDigits).year(.twoDigits))
-                                .accessibilityLabel("Letztes Training")
-                                .accessibilityValue(latest.date.formatted(date: .long, time: .omitted))
-                        } else {
-                            Text("–").accessibilityLabel("Noch kein Training")
+                        if !strengthGoal {
+                            Text("Erreicht: \(exercise.latestEntryForCurrentType?.workingGroup?.valueText(for: exercise.activityType) ?? "–")")
                         }
+                    } else {
+                        Text(exercise.activityType.title)
                     }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                } else {
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            Text(exercise.activityType.title)
-                            Spacer()
-                            if let latest = exercise.latestEntryForCurrentType {
-                                Text(latest.date, format: .dateTime.day().month().year(.twoDigits))
-                            }
-                        }
-                        if let latest = exercise.latestEntryForCurrentType {
-                            Text(latest.freeTextSummary)
-                                .lineLimit(2)
-                        } else {
-                            Text("Noch kein Training")
-                        }
+                    Spacer(minLength: 0)
+                    let date = hasTarget && !strengthGoal ? exercise.latestEntryForCurrentType?.date : resultTraining?.date
+                    if let date {
+                        Text(date, format: .dateTime.day(.twoDigits).month(.twoDigits).year(.twoDigits))
+                            .accessibilityLabel("Letztes Training")
+                            .accessibilityValue(date.formatted(date: .long, time: .omitted))
+                    } else if hasTarget {
+                        Text("–").accessibilityLabel("Noch kein Training")
+                    } else {
+                        Text("Noch kein Training")
                     }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
                 }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             }
         }
         .padding(.horizontal, 12)

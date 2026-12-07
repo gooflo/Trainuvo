@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.26.2 – Vorabversion**
+**Interner Entwicklungsstand: 0.27.0 – Vorabversion**
 
 ## Übungstypen
 
@@ -22,7 +22,7 @@ Jeder Eintrag speichert seinen Typ. Beim Wechsel des Übungstyps bleiben bestehe
 
 ## Funktionen
 
-- Neben **Trainings** steht die Anzahl der Kalendertage mit mindestens einem Training.
+- Ein Tipp auf die Anzahl neben **Trainings** öffnet **Trainingstage je Übung**. Pro Übung zählt jeder Kalendertag mit Training einmal. Die Liste enthält auch ausgeblendete Übungen und ist nach Anzahl und bei Gleichstand alphabetisch sortiert.
 - Notiz-Plus neben Trainings: Tagesnotiz mit frei wählbarem Datum direkt anlegen, auch ohne ein Training; vorhandene Notizen bearbeiten.
 
 - Trainings aller Übungen über **Einstellungen → Trainings nach Zeitraum löschen** mit Von–Bis-Auswahl entfernen. Beide Tage zählen mit; Vorschau und ausdrückliche Bestätigung vor der Löschung. Übungen, Ziele, Vorlagen und Tagesnotizen bleiben erhalten. Die Löschung synchronisiert über iCloud.
@@ -38,6 +38,8 @@ Jeder Eintrag speichert seinen Typ. Beim Wechsel des Übungstyps bleiben bestehe
 - Mehrere Satzgruppen mit unterschiedlichen Gewichten erfassen. Die Vorauswahl bietet 1 × 3, 1 × 5, 3 × 5, 3 × 3 und 5 × 3. Freitext ist möglich.
 - Bei Krafttraining und Satzübungen eine Arbeitsgruppe markieren. Bei allen drei Typen das gesamte Training optional bewerten.
 - Kompakte iPhone-Übungskarten mit Name, Prozentwert, Plus und schmalem Fortschrittsbalken. Ziel, erreichter Wert und Datum stehen in der Übungsansicht; das iPad behält zusätzliche Karteninfos.
+- Die Prozentzahl verwendet bis 50 % die normale Textfarbe, geht danach stufenlos in Grün über und ist ab 100 % voll grün.
+- Krafttrainingskarten zeigen als Ergebnis nur das letzte Arbeitsgewicht, bei einem Ziel neben der Prozentzahl. Bei wenig Platz steht das Gewicht in einer zweiten Zeile. Karten für Satzübungen und Andere ohne Ziel zeigen ihre jeweiligen Trainingsangaben.
 - Startseite mit Zielfortschritt und nach Datum zusammengefassten Trainingstagen. Jede Trainingszeile zeigt nur die Arbeitsgruppe, zum Beispiel Kniebeuge 3 × 5 @ 60 kg.
 - Trainingsverlauf pro Übung. Neue Trainings übernehmen die Standardsätze mit leeren Gewichtsfeldern. Ohne Standardsätze dient das letzte Training als Vorschlag.
 - Einstellungen über das Zahnrad mit **Beispieldaten anlegen** und dem bestätigten **Alles löschen**.
@@ -55,7 +57,7 @@ Seit 0.16.0 trennt die Startseite „Trainings“ durch horizontale Linien von d
 
 Bei Krafttraining und Satzübungen kannst du in der Trainingserfassung einzelne Sätze direkt in der Zeile abhaken: 1×5 zeigt ein Kästchen, 3×5 drei und 5×5 oder 5×3 fünf. Erneutes Antippen entfernt das Häkchen. Speichern übernimmt den Status, Abbrechen verwirft Änderungen. Neue Trainings starten leer; alte Trainings werden nicht automatisch abgehakt. Bei mehr als fünf Sätzen seitlich durch die Kästchen scrollen. Freitext ohne eindeutige Sätze×Wiederholungen und Andere zeigen keine Checkboxen. Der Abhakstatus ändert keine Gewichte oder Fortschrittsberechnungen.
 
-Die Hilfe unter **?** zeigt externe Version, Buildnummer und interne Version als eine dezente Textzeile in einem eigenen Abschnitt: **Version 1.0.0 (16), v0.23.0**.
+Die Hilfe unter **?** zeigt die Versionsangaben aus dem App-Bundle. Für den vorgesehenen Build lautet die Zeile **Version 1.0.0 (20), v0.27.0**.
 
 Nach „Text kopieren“ bestätigt die App „Text in die Zwischenablage kopiert“.
 
@@ -152,7 +154,7 @@ Der nach Tagen gruppierte Verlauf auf der Startseite trägt die Überschrift „
 
 Vor dem Teilen von Textdatei, Excel und JSON erscheint die Dateinamen-Eingabe analog Cashuvo. Standard ist Trainuvo_Export.txt, Trainuvo_Export.xlsx bzw. Trainuvo_Export.json. Der Name ist frei änderbar; die feste Dateiendung steht rechts daneben und wird automatisch ergänzt. Eine bereits eingegebene passende Endung wird nicht doppelt angehängt. Abbrechen verwirft den Dialog. Leere Namen, Pfadtrenner, Doppelpunkte und Steuerzeichen sind nicht erlaubt. Text kopieren benötigt keinen Dateinamen.
 
-Letzter bestätigter TestFlight-Stand **1.0.0 (17)** / intern **0.25.1**, Tag `v0.25.1`, Commit `663cbcc`. Zunächst nur eigener Test, keine öffentliche Veröffentlichung. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
+Nächster TestFlight-Build **1.0.0 (20)** / intern **0.27.0** für den eigenen Test vorgesehen. Letzter bestätigter Upload: **1.0.0 (19)** / intern **0.26.2**. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
 
 
 ## iCloud ab 0.13.0

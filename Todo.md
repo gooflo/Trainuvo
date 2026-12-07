@@ -4,12 +4,6 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Open
 
-### t62 – Trainingstage nach Übung auswerten (Prio 3, Vorschlag)
-
-- Antippen der Anzahl der Trainingstage auf der Startseite öffnet eine Detailansicht mit der Anzahl der Trainingstage je Übung.
-- Je Übung eindeutige lokale Kalendertage zählen, unabhängig von der Anzahl der Trainings oder Satzgruppen an einem Tag; reine Notiztage nicht mitzählen. Ein Tag mit mehreren Übungen zählt für jede beteiligte Übung, insgesamt aber nur einmal.
-- Detailansicht als erweiterbaren Einstieg für spätere Filter und weitere Auswertungen gestalten. Zunächst nur Tage je Übung; zusätzliche Filter und Darstellung bei Umsetzung abstimmen.
-
 ### t45 – Öffentliche App-Store-Veröffentlichung (Prio 5)
 
 - Erste öffentliche Veröffentlichung von Trainuvo vorbereiten und gemeinsam durchführen; separat von TestFlight.
@@ -32,13 +26,25 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Done
 
+### t62 – Trainingstage nach Übung auswerten (Prio 3)
+
+- Implementiert in 0.27.0 für TestFlight 1.0.0 (20). Ein Tipp auf die Anzahl öffnet „Trainingstage je Übung“. Pro Übung und lokalem Kalendertag zählt ein Trainingstag. Ausgeblendete Übungen zählen mit. Sortierung nach Tageszahl absteigend, bei Gleichstand alphabetisch.
+- Signierter Xcode-Build und alle 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Der Regressionstest prüft Mehrfachtrainings, mehrere Übungen an einem Tag, Satzgruppen, reine Notiztage, ausgeblendete Übungen und die Sortierung.
+- Sichtprüfung von Einstieg, Liste, leerer Ansicht und Zurücknavigation auf iPhone und iPad ausstehend. Schritte in [DeveloperDocu.md](DeveloperDocu.md#trainingstage-auf-der-startseite).
+
+### t63 – Letztes Ergebnis für Übungen ohne Ziel anzeigen (Prio 3)
+
+- Implementiert in 0.27.0 für TestFlight 1.0.0 (20). Startkarten ohne Ziel zeigen das jüngste Ergebnis gemäß dem gespeicherten Übungstyp. Bei Krafttraining steht das Arbeitsgewicht bei einem Ziel neben dem Prozentwert. Bei wenig Platz steht dasselbe Gewicht in einer zweiten Zeile.
+- Signierter Xcode-Build und alle 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Die Regressionstests prüfen die Gewichtsanzeige auf der Karte, die jüngste Auswahl, gleichnamige Übungen und die Anzeige nach einem Typwechsel.
+- Sichtprüfung auf iPhone und iPad ausstehend. Die beiden Positionen des Arbeitsgewichts bei kurzen und langen Übungsnamen, großer Schrift und erreichtem Ziel prüfen. Außerdem die drei Übungstypen, Nachtrag, Bearbeiten/Löschen und Zielwechsel prüfen. Schritte in [DeveloperDocu.md](DeveloperDocu.md#zielkarten-auf-der-startseite).
+
 ### t61 – Absturz in der Tagesübersicht nach geräteübergreifendem Training (Prio 1)
 
 - Implementiert in 0.26.2 für TestFlight 1.0.0 (19).
 - Befund 04.12.2026: Training auf dem iPhone neu angelegt; beim Wechsel zurück zum iPad Absturzmeldung (iPad16,4, iPadOS 27.2.1, TestFlight 1.0.0 (18), intern 0.26.1). Crash auf Hauptthread: EXC_BREAKPOINT (SIGTRAP), SwiftData `_InvalidFutureBackingData.getValue` während SwiftUI-View-Update. Mit passendem dSYM symbolisiert. `DayTrainingRow.body` ruft `workingGroup` auf; die Sortierung liest `SetGroup.position` und löst den Abbruch aus. Der iCloud-Abgleich ist ein plausibler Auslöser. Wie die Referenz ungültig wurde, bleibt offen. Crashlog mit privaten Daten bleibt außerhalb des Repositorys.
 - Die Tagesübersicht lädt gespeicherte Satzgruppen separat und rendert fertige Anzeigewerte. Ein Training bleibt sichtbar, solange seine Arbeitsgruppe in der lokalen Abfrage fehlt. Regressionstest für die nachträglich zugeordnete Arbeitsgruppe mit separaten SwiftData-Kontexten ergänzt.
 - Xcode-Build und alle 78 Unit-Tests einschließlich t61 auf dem iPad Pro 11″ (M5) mit iPadOS 27.2 erfolgreich. Der Regressionstest deckt auch den Fall ab, dass das Gruppenergebnis der gespeicherten Zuordnung hinterherläuft.
-- Gerätevalidierung ausstehend. In Xcode mit zwei Geräten desselben Accounts und synthetischen Daten prüfen: Tagesübersicht am iPad öffnen, iPad inaktiv werden lassen, am iPhone ein Krafttraining mit Aufwärm- und Arbeitsgruppe speichern und zum iPad zurückkehren. Stabilität und Anzeige der richtigen Arbeitsgruppe nach dem Sync prüfen. Mit aktiver iPad-Ansicht sowie nach Bearbeiten und Löschen wiederholen.
+- Gerätevalidierung am 07.12.2026 durch Florian bestätigt. Prüfszenario: Tagesübersicht am iPad öffnen, iPad inaktiv werden lassen, am iPhone ein Krafttraining mit Aufwärm- und Arbeitsgruppe speichern und zum iPad zurückkehren. Stabilität und Anzeige der richtigen Arbeitsgruppe nach dem Sync prüfen. Mit aktiver iPad-Ansicht sowie nach Bearbeiten und Löschen wiederholen.
 
 | ID | Priorität | Beschreibung | Status |
 | --- | ---: | --- | --- |

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.0 – Trainingstage je Übung und Arbeitsgewicht auf Startkarten
+
+- Die Anzahl der Trainingstage auf der Startseite öffnet eine Auswertung der Trainingstage je Übung (t62).
+- Startkarten zeigen das letzte Ergebnis bei Übungen ohne Ziel und neben dem Prozentwert bei Kraftübungen mit Ziel. Kraftübungen zeigen das Arbeitsgewicht, bei wenig Platz in einer zweiten Zeile (t63).
+- Die Prozentzahl auf Zielkarten geht zwischen 50 % und 100 % stufenlos von der normalen Textfarbe in Grün über.
+- TestFlight-Zuordnung: 1.0.0 (20).
+
 ## 0.26.2 – Tagesübersicht bei fehlender Arbeitsgruppe stabilisiert
 
 - Die Tagesübersicht bleibt bedienbar, wenn die Arbeitsgruppe eines Trainings vorübergehend fehlt, und übernimmt die Satzangaben, sobald die Gruppe in der lokalen Abfrage verfügbar ist (t61).

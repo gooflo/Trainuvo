@@ -1,6 +1,6 @@
 # Trainuvo – App-Store-Veröffentlichung
 
-Der technische Ablauf in Codex steht in [Codex-spezifischer Entwicklungs- und Release-Prozess](AGENTS_general.md#codex-spezifischer-entwicklungs--und-release-prozess). Für ChatGPT Work gilt der bisherige manuelle Tag- und Upload-Ablauf. TestFlight-Verfügbarkeit separat bestätigen. Die öffentliche App-Store-Veröffentlichung führt Florian manuell durch.
+Der technische Ablauf in Codex steht in [Codex-spezifischer Entwicklungs- und Release-Prozess](AGENTS_general.md#codex-spezifischer-entwicklungs--und-release-prozess). Für ChatGPT Work gilt der bisherige manuelle Tag- und Upload-Ablauf. Für die Statusausgabe nach dem Upload gilt die TestFlight-Regel im Abschnitt [Versionierung](AGENTS_general.md#versionierung). Die öffentliche App-Store-Veröffentlichung führt Florian manuell durch.
 
 ## Referenzstand für öffentliche Versionshinweise
 
@@ -9,9 +9,11 @@ Der technische Ablauf in Codex steht in [Codex-spezifischer Entwicklungs- und Re
 
 ## Aktuelle TestFlight-Versionszuordnung
 
-- Aktueller Upload: extern 1.0.0 (19), intern 0.26.2, mit der Korrektur t61. Xcode meldet am 04.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.26.2 / Commit f2ec38b5ed60253273b8d29be77815fd73d3a11d vor der Archivierung auf GitHub geprüft. Verfügbarkeit für die Testgruppe ausstehend. SwiftData-/CloudKit-Schema V4 unverändert.
+- Vorbereitet für den eigenen Test: extern 1.0.0 (20), intern 0.27.0, mit t62, t63 und dem Farbverlauf der Zielanzeige. Vorgesehener Tag v0.27.0. SwiftData-/CloudKit-Schema V4 unverändert.
 
-- Zuletzt im eigenen Test bestätigter TestFlight-Stand: extern 1.0.0 (18), intern 0.26.1. Erfolgreicher Upload am 01.12.2026. Tag v0.26.1 / Commit b42633adad04dbd4d84a75f52ce255d5a94ed3cc auf GitHub geprüft. Der Crashbericht vom 04.12.2026 bestätigt den Einsatz auf dem iPad im eigenen Test. Verfügbarkeit für weitere Testgruppen ist offen. Siehe t61 in [Todo.md](Todo.md).
+- Aktueller Upload: extern 1.0.0 (19), intern 0.26.2, mit der Korrektur t61. Xcode meldet am 04.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.26.2 / Commit f2ec38b5ed60253273b8d29be77815fd73d3a11d vor der Archivierung auf GitHub geprüft. Vorgesehen für den eigenen Test. SwiftData-/CloudKit-Schema V4 unverändert.
+
+- Vorheriger Build im eigenen Test: extern 1.0.0 (18), intern 0.26.1. Erfolgreicher Upload am 01.12.2026. Tag v0.26.1 / Commit b42633adad04dbd4d84a75f52ce255d5a94ed3cc auf GitHub geprüft. Der Crashbericht vom 04.12.2026 bestätigt den Einsatz auf dem iPad im eigenen Test. Siehe t61 in [Todo.md](Todo.md).
 
 - Vorheriger bestätigter TestFlight-Stand: extern 1.0.0 (17), intern 0.25.1 (CSV-Tagesnotizen und Notiz-Plus). Florian bestätigt die Veröffentlichung in TestFlight. Tag v0.25.1 / Commit 663cbcca695b95b4ecadb691508d74dead406c21. Keine Freigabe weiterer Testgruppen oder öffentliche Veröffentlichung. Vor dem nächsten Upload die nächste freie Buildnummer prüfen.
 

@@ -59,17 +59,17 @@ Lies danach die aktuelle [Chat-Übergabe](HandoverChat.md) vollständig. Prüfe 
 
 ## TestFlight und Ankündigungen
 
-- Interne SemVer-Version, externe App-Version und Buildnummer getrennt führen. Während der Testphase die externe Version möglichst stabil halten; Änderungen vorher abstimmen. Die nächste Buildnummer muss in App Store Connect noch frei sein. Der Repositorywert allein beweist nicht, welche Builds schon hochgeladen wurden; Angaben von Florian zu belegten Builds berücksichtigen.
+- Interne SemVer-Version, externe App-Version und Buildnummer getrennt führen. Während der Testphase die externe Version möglichst stabil halten; Änderungen vorher abstimmen. Die nächste Buildnummer anhand des Release-Protokolls in [AppStoreRelease.md](AppStoreRelease.md) bestimmen. Bei eindeutiger Historie nach dem letzten erfolgreichen Upload die nächste fortlaufende Nummer verwenden. Bei einer Lücke, widersprüchlichen Angaben oder einem unklaren Uploadstatus Florian zuerst nach der freien Nummer fragen. Eine routinemäßige Abfrage in App Store Connect entfällt.
 - Versionsstand siehe [AppStoreRelease.md](AppStoreRelease.md). Weitere Testgruppen und öffentliche App-Store-Veröffentlichung nicht freigegeben.
 - Wenn Florian „publishen“, „publizieren“, „veröffentlichen“ oder Ähnliches sagt, die kurze TestFlight-Checkliste und den vollständigen WhatsApp-Entwurf für den vorgesehenen Build in derselben Antwort ausgeben:
   1. Den Release-Commit taggen und das Tag pushen. In ChatGPT Work übernimmt Florian diesen Schritt, in Codex übernimmt ihn Codex bei entsprechender Beauftragung.
   2. Archivieren und hochladen; externe Version und Build im Organizer prüfen. Automatische Buildnummernverwaltung für eine eindeutige Zuordnung abwählen, sofern angeboten.
   3. In App Store Connect unter der vorgesehenen externen Version beim bereiten Build die Testgruppe hinzufügen. Build-Uploads kann währenddessen noch Verarbeitung läuft zeigen.
   4. Zur Prüfung übermitteln, wenn die Schaltfläche angezeigt wird.
-  5. Erst nach Verfügbarkeit für die Testgruppe in WhatsApp ankündigen.
+  5. Update in WhatsApp nach den gemeinsamen TestFlight-Regeln ankündigen.
 - In ChatGPT Work vor dem Upload an Tag und Push mit Include tags erinnern. In Codex den Tag gemäß dem vereinbarten Release-Ablauf auf GitHub prüfen. Bereits veröffentlichte Tags nicht verschieben. Öffentliche App-Store-Veröffentlichung separat abstimmen.
 - WhatsApp-Ankündigungen nach den [gemeinsamen Regeln](AGENTS_general.md#whatsapp-ankündigungen-für-ios-apps) verfassen. TestFlight-Ankündigungen mit dem exakten Satz „Viel Spaß beim Testen!“ abschließen. Auf Rückmeldungs- und Screenshot-Aufrufe verzichten.
-- Verfügbarkeit nur behaupten, wenn der Build für die Testgruppe bereitsteht oder der Entwurf ausdrücklich für diesen Zeitpunkt gedacht ist. Keine Nachrichten ohne gesonderten Auftrag versenden.
+- Für die Verfügbarkeit gelten die gemeinsamen TestFlight-Regeln. Keine Nachrichten ohne gesonderten Auftrag versenden.
 
 ## SwiftData und CloudKit
 
