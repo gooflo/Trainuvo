@@ -9,10 +9,10 @@ Stand: 07.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 ## Versions- und Release-Stand
 
 - **Interne Entwicklungsversion** 0.27.0.
-- **TestFlight** 1.0.0 (20), intern 0.27.0, für den eigenen Test vorgesehen. Letzter Upload 1.0.0 (19), intern 0.26.2, am 04.12.2026, geprüfter Tag v0.26.2 auf `f2ec38b5ed60253273b8d29be77815fd73d3a11d`.
+- **TestFlight** 1.0.0 (20), intern 0.27.0. Am 07.12.2026 erfolgreich hochgeladen, Verarbeitung begonnen. Für den eigenen Test vorgesehen. Geprüfter Tag v0.27.0 auf `8192b499cdb97ef230195b06a5f74a8a6d656cad`.
 - **Öffentlicher App Store** noch nicht veröffentlicht.
 
-Letzter fachlicher Commit: `f2ec38b5ed60253273b8d29be77815fd73d3a11d` – Tagesübersicht bei fehlender Arbeitsgruppe stabilisiert. Weitere Testgruppen und die öffentliche Veröffentlichung bleiben separat freizugeben.
+Letzter fachlicher Commit: `8192b499cdb97ef230195b06a5f74a8a6d656cad` – Trainingstage je Übung und Arbeitsgewicht auf Startkarten. Weitere Testgruppen und die öffentliche Veröffentlichung bleiben separat freizugeben.
 
 ## Zuletzt bearbeitet
 
@@ -63,7 +63,7 @@ t52, t53, t54, t55, t56 und t59 am 30.11.2026 durch Florian abgenommen. t50 abge
 
 ## Nächster Schritt
 
-Der signierte Simulator-Build und 80 Unit-Tests für 0.27.0 / 1.0.0 (20) waren am 07.12.2026 erfolgreich. Die drei Versionswerte wurden im App-Bundle geprüft. Nächster Schritt im Release ist der Push von Commit und Tag, danach Archiv und Upload. Mit dem neuen Build die Sichtprüfung für t62 und t63 durchführen.
+Der signierte Simulator-Build und 80 Unit-Tests für 0.27.0 / 1.0.0 (20) waren am 07.12.2026 erfolgreich. Versionswerte im Simulator-Bundle und im Release-Archiv geprüft. Push von Commit und Tag, Archivierung, Validierung und Upload abgeschlossen. Sobald Build 20 für den eigenen Test bereitsteht, die Sichtprüfung für t62 und t63 durchführen.
 
 ## Maßgebliche Unterlagen
 
