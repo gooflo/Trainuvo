@@ -21,6 +21,8 @@ Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 is
 
 ## Zuletzt bearbeitet
 
+- Gemeinsamer Arbeitsablauf für lokalen Codex und ChatGPT Work vereinbart und in `AGENTS_general.md` dokumentiert: GitHub als gemeinsame Basis, Remote-/Arbeitsbaumprüfung vor Änderungen, keine parallele Bearbeitung derselben Dateien, Work für Ideen und kleinere Änderungen, lokale Validierung und Releases bevorzugt in Codex. Offene Prüfungen und Übergaben im Repository festhalten; Release-Kurzbefehle unverändert.
+
 - Die gemeinsame Git-Regel nennt Pull-Schritte nur, wenn der Änderungscommit in der Arbeitskopie für den Test noch fehlt.
 
 - Simulator-Builds und Tests verwenden laut [AGENTS.md](AGENTS.md#entwicklung-und-git) die normale Xcode-Signierung. Ein Lauf mit deaktivierter Signierung stürzte beim CloudKit-Start des Testhosts ab. Mit regulärer Signierung liefen alle 78 Unit-Tests.

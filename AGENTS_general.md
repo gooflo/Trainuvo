@@ -55,6 +55,16 @@
 - Erinnere mich in ChatGPT Work vor einem Release daran, den vorgesehenen Commit zu taggen und das Tag zu pushen. Prüfe auf Wunsch, ob das Remote-Tag auf den richtigen Commit zeigt. Für Codex gilt der folgende Abschnitt.
 - Nimm veröffentlichte Änderungen auf einem gemeinsamen Branch per Revert-Commit zurück. Force-Pushes und Änderungen an gepushten Tags vorher abstimmen. Veröffentlichungen nur auf ausdrücklichen Auftrag ausführen.
 
+## Zusammenarbeit zwischen lokalem Codex und ChatGPT Work
+
+- GitHub ist die gemeinsame verbindliche Informationsbasis für beide Arbeitsumgebungen. Der vereinbarte Branch (in diesen Projekten `main`), die aktuelle Projektdokumentation und `HandoverChat.md` verbinden die getrennten Chats und Arbeitskopien.
+- Vor jeder Bearbeitung den aktuellen Remote-Stand und die relevanten Projektregeln prüfen. In lokalem Codex zusätzlich den Arbeitsbaum und lokale Commits prüfen, den Remote-Stand abrufen und bei einem sauberen Arbeitsbaum fehlende Remote-Änderungen übernehmen. Bei ungesicherten oder divergierenden Änderungen nicht automatisch überschreiben, zurücksetzen oder Konflikte auflösen; zunächst abstimmen.
+- ChatGPT Work unterwegs bevorzugt für Ideen, Anforderungen, Analysen, Todo-Pflege und kleinere Code-/Dokumentationsänderungen verwenden. Größere Implementierungen, Xcode-Builds, Simulator-/Gerätetests, Archivierung und Upload bevorzugt in lokalem Codex durchführen. Die Wahl der Umgebung ändert weder den vereinbarten Auftragsumfang noch Freigabe- und Release-Regeln.
+- Nicht gleichzeitig dieselben Dateien in beiden Umgebungen bearbeiten. Vor einem Wechsel möglichst ein abgeschlossenes Änderungspaket gemäß den Git-Regeln committen und pushen; noch nicht gesicherte lokale Arbeit ausdrücklich kennzeichnen. GitHub zeigt nur gepushte Änderungen, nicht den Zustand der anderen Arbeitskopie.
+- Relevante Anforderungen, Entscheidungen, Prioritäten und offene Tests in den führenden Markdown-Dateien festhalten. `HandoverChat.md` bei abgeschlossenen Änderungspaketen und wichtigen Zwischenständen mitpflegen; insbesondere ausstehende lokale Builds, Tests und Freigaben sowie den nächsten Schritt angeben.
+- In Work vorgenommene Codeänderungen ohne lokal nachgewiesenen Build/Test ausdrücklich als noch zu validieren kennzeichnen. Beim Wechsel zu Codex den aktuellen Stand übernehmen und die offenen Prüfungen durchführen, bevor ein Release angestoßen wird.
+- Die bestehenden Codex-Release-Kurzbefehle, Versionsregeln und Zuständigkeiten für Tags und Veröffentlichungen bleiben unverändert.
+
 ## Codex-spezifischer Entwicklungs- und Release-Prozess
 
 Dieser Abschnitt gilt ausschließlich in Codex. Für ChatGPT Work gelten die bisherigen Entwicklungs-, Git-, Versions- und Release-Regeln einschließlich der manuellen Tag-Erstellung durch Florian.
