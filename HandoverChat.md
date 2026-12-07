@@ -1,6 +1,6 @@
 # Trainuvo – Chat-Übergabe
 
-Stand: 05.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
+Stand: 07.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
 
 ## Startprompt für einen neuen Chat
 
@@ -45,6 +45,7 @@ Florian bestätigt die TestFlight-Veröffentlichung von Build 17. Tag v0.25.1 is
 | ID | Prio | Status |
 | --- | ---: | --- |
 | t61 | 1 | Tagesübersicht robuster implementiert. Gerätevalidierung des iCloud-Abgleichs ausstehend |
+| t62 | 3 | Trainingstage je Übung: Detailansicht durch Antippen der Tagesanzahl; Priorität vorgeschlagen |
 | t45 | 5 | Öffentliche App-Store-Veröffentlichung noch offen |
 | t57 | 5 | UI-Tests zurückgestellt |
 | t24 | 9 | Zweisprachigkeit zurückgestellt |

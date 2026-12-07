@@ -4,6 +4,12 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Open
 
+### t62 – Trainingstage nach Übung auswerten (Prio 3, Vorschlag)
+
+- Antippen der Anzahl der Trainingstage auf der Startseite öffnet eine Detailansicht mit der Anzahl der Trainingstage je Übung.
+- Je Übung eindeutige lokale Kalendertage zählen, unabhängig von der Anzahl der Trainings oder Satzgruppen an einem Tag; reine Notiztage nicht mitzählen. Ein Tag mit mehreren Übungen zählt für jede beteiligte Übung, insgesamt aber nur einmal.
+- Detailansicht als erweiterbaren Einstieg für spätere Filter und weitere Auswertungen gestalten. Zunächst nur Tage je Übung; zusätzliche Filter und Darstellung bei Umsetzung abstimmen.
+
 ### t45 – Öffentliche App-Store-Veröffentlichung (Prio 5)
 
 - Erste öffentliche Veröffentlichung von Trainuvo vorbereiten und gemeinsam durchführen; separat von TestFlight.
