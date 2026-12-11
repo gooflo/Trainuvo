@@ -9,7 +9,9 @@ Der technische Ablauf in Codex steht in [Codex-spezifischer Entwicklungs- und Re
 
 ## Aktuelle TestFlight-Versionszuordnung
 
-- Aktueller Upload: extern 1.0.0 (20), intern 0.27.0, mit t62, t63 und dem Farbverlauf der Zielanzeige. Xcode meldet am 07.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.27.0 / Commit 8192b499cdb97ef230195b06a5f74a8a6d656cad vor der Archivierung auf GitHub geprüft. Signiertes Release-Archiv mit geprüften Versionswerten und CloudKit-Entitlements. Automatische Buildnummernverwaltung beim Upload deaktiviert. Vorgesehen für den eigenen Test. SwiftData-/CloudKit-Schema V4 unverändert.
+- Aktueller Upload: extern 1.0.0 (21), intern 0.27.1, mit t64. Xcode meldet am 11.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.27.1 / Commit 826f8335432a8b27b638b17d808bdcedee9a0d9e vor der Archivierung auf GitHub geprüft. Signiertes Release-Archiv mit geprüften Versionswerten und CloudKit-Entitlements. Automatische Buildnummernverwaltung beim Upload deaktiviert. Vorgesehen für den eigenen Test. SwiftData-/CloudKit-Schema V4 unverändert.
+
+- Vorheriger Upload: extern 1.0.0 (20), intern 0.27.0, mit t62, t63 und dem Farbverlauf der Zielanzeige. Xcode meldet am 07.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.27.0 / Commit 8192b499cdb97ef230195b06a5f74a8a6d656cad vor der Archivierung auf GitHub geprüft. Signiertes Release-Archiv mit geprüften Versionswerten und CloudKit-Entitlements. Automatische Buildnummernverwaltung beim Upload deaktiviert. Vorgesehen für den eigenen Test. SwiftData-/CloudKit-Schema V4 unverändert.
 
 - Vorheriger Upload: extern 1.0.0 (19), intern 0.26.2, mit der Korrektur t61. Xcode meldet am 04.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.26.2 / Commit f2ec38b5ed60253273b8d29be77815fd73d3a11d vor der Archivierung auf GitHub geprüft. Vorgesehen für den eigenen Test. SwiftData-/CloudKit-Schema V4 unverändert.
 
