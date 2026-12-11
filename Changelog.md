@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.27.1 – Kürzerer Startzeitraum im Gewichtsdiagramm
+
+- Das Gewichtsdiagramm startet mit einem Monat bis einschließlich heute (t64).
+- Vorgesehene TestFlight-Zuordnung: 1.0.0 (21).
+
 ## 0.27.0 – Trainingstage je Übung und Arbeitsgewicht auf Startkarten
 
 - Die Anzahl der Trainingstage auf der Startseite öffnet eine Auswertung der Trainingstage je Übung (t62).

@@ -26,17 +26,23 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Done
 
-### t62 – Trainingstage nach Übung auswerten (Prio 3)
+### t64 – Gewichtsdiagramm mit einem Monat öffnen (Prio 3, abgenommen)
+
+- Implementiert in 0.27.1 für TestFlight 1.0.0 (21). Das Gewichtsdiagramm öffnet mit „1 Monat“ und zeigt den kalendarischen Zeitraum bis einschließlich heute.
+- Signierter Xcode-Build und alle 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich, einschließlich der 13 Diagrammtests.
+- Florian hat die Änderung am 11.12.2026 abgenommen.
+
+### t62 – Trainingstage nach Übung auswerten (Prio 3, abgenommen)
 
 - Implementiert in 0.27.0 für TestFlight 1.0.0 (20). Ein Tipp auf die Anzahl öffnet „Trainingstage je Übung“. Pro Übung und lokalem Kalendertag zählt ein Trainingstag. Ausgeblendete Übungen zählen mit. Sortierung nach Tageszahl absteigend, bei Gleichstand alphabetisch.
 - Signierter Xcode-Build und alle 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Der Regressionstest prüft Mehrfachtrainings, mehrere Übungen an einem Tag, Satzgruppen, reine Notiztage, ausgeblendete Übungen und die Sortierung.
-- Sichtprüfung von Einstieg, Liste, leerer Ansicht und Zurücknavigation auf iPhone und iPad ausstehend. Schritte in [DeveloperDocu.md](DeveloperDocu.md#trainingstage-auf-der-startseite).
+- Florian hat t62 am 07.12.2026 auf dem iPhone und dem iPad abgenommen. Prüfschritte in [DeveloperDocu.md](DeveloperDocu.md#trainingstage-auf-der-startseite).
 
-### t63 – Letztes Ergebnis für Übungen ohne Ziel anzeigen (Prio 3)
+### t63 – Letztes Ergebnis für Übungen ohne Ziel anzeigen (Prio 3, abgenommen)
 
 - Implementiert in 0.27.0 für TestFlight 1.0.0 (20). Startkarten ohne Ziel zeigen das jüngste Ergebnis gemäß dem gespeicherten Übungstyp. Bei Krafttraining steht das Arbeitsgewicht bei einem Ziel neben dem Prozentwert. Bei wenig Platz steht dasselbe Gewicht in einer zweiten Zeile.
 - Signierter Xcode-Build und alle 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Die Regressionstests prüfen die Gewichtsanzeige auf der Karte, die jüngste Auswahl, gleichnamige Übungen und die Anzeige nach einem Typwechsel.
-- Sichtprüfung auf iPhone und iPad ausstehend. Die beiden Positionen des Arbeitsgewichts bei kurzen und langen Übungsnamen, großer Schrift und erreichtem Ziel prüfen. Außerdem die drei Übungstypen, Nachtrag, Bearbeiten/Löschen und Zielwechsel prüfen. Schritte in [DeveloperDocu.md](DeveloperDocu.md#zielkarten-auf-der-startseite).
+- Florian hat t63 am 07.12.2026 auf dem iPhone und dem iPad abgenommen. Prüfschritte in [DeveloperDocu.md](DeveloperDocu.md#zielkarten-auf-der-startseite).
 
 ### t61 – Absturz in der Tagesübersicht nach geräteübergreifendem Training (Prio 1)
 

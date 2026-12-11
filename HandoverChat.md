@@ -1,6 +1,6 @@
 # Trainuvo – Chat-Übergabe
 
-Stand: 07.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
+Stand: 11.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Repository `gooflo/Trainuvo`, Branch `main`.
 
 ## Startprompt für einen neuen Chat
 
@@ -8,19 +8,22 @@ Stand: 07.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 
 ## Versions- und Release-Stand
 
-- **Interne Entwicklungsversion** 0.27.0.
+- **Interne Entwicklungsversion** 0.27.1.
 - **TestFlight** 1.0.0 (20), intern 0.27.0. Am 07.12.2026 erfolgreich hochgeladen, Verarbeitung begonnen. Für den eigenen Test vorgesehen. Geprüfter Tag v0.27.0 auf `8192b499cdb97ef230195b06a5f74a8a6d656cad`.
+- **Geplanter TestFlight-Upload** 1.0.0 (21), intern 0.27.1.
 - **Öffentlicher App Store** noch nicht veröffentlicht.
 
 Letzter fachlicher Commit: `8192b499cdb97ef230195b06a5f74a8a6d656cad` – Trainingstage je Übung und Arbeitsgewicht auf Startkarten. Weitere Testgruppen und die öffentliche Veröffentlichung bleiben separat freizugeben.
 
 ## Zuletzt bearbeitet
 
-- t62: Die Anzahl der Trainingstage öffnet „Trainingstage je Übung“. Die Ansicht verwendet die Kalendertage der Tagesübersicht, zählt jede Übung pro Tag einmal und berücksichtigt ausgeblendete Übungen. Signierter Xcode-Build und 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Die Sichtprüfung steht aus. Umsetzung nach TestFlight-Build 19.
+- t64: Das Gewichtsdiagramm öffnet mit „1 Monat“. Florian hat die Änderung am 11.12.2026 abgenommen. Signierter Xcode-Build und alle 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Versionswerte 1.0.0 (21), v0.27.1 im Simulator-Bundle geprüft.
+
+- t62: Die Anzahl der Trainingstage öffnet „Trainingstage je Übung“. Die Ansicht verwendet die Kalendertage der Tagesübersicht, zählt jede Übung pro Tag einmal und berücksichtigt ausgeblendete Übungen. Signierter Xcode-Build und 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Florian hat die Anzeige am 07.12.2026 auf dem iPhone und dem iPad abgenommen.
 
 - Die Prozentzahl auf Zielkarten geht von 50 % bis 100 % stufenlos von der System-Textfarbe in Grün über. Signierter Xcode-Build und 79 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Die Sichtprüfung in Hell und Dunkel steht aus.
 
-- t63: Startkarten ohne Ziel zeigen das letzte Trainingsergebnis. Kraftkarten mit oder ohne Ziel zeigen dafür einheitlich das Arbeitsgewicht, bei wenig Platz in der zweiten Zeile. Signierter Xcode-Build und 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Die Sichtprüfung steht aus. Umsetzung nach TestFlight-Build 19.
+- t63: Startkarten ohne Ziel zeigen das letzte Trainingsergebnis. Kraftkarten mit oder ohne Ziel zeigen dafür einheitlich das Arbeitsgewicht, bei wenig Platz in der zweiten Zeile. Signierter Xcode-Build und 80 Unit-Tests auf dem iPhone 17 Pro Max (iOS 27.2) erfolgreich. Florian hat die Anzeige am 07.12.2026 auf dem iPhone und dem iPad abgenommen.
 
 - Die lokalen Dokumentationsanpassungen wurden mit GitHub abgeglichen. Die Aufgaben t62 und t63 sind mit eigenen Kennungen erfasst.
 
@@ -53,8 +56,6 @@ Letzter fachlicher Commit: `8192b499cdb97ef230195b06a5f74a8a6d656cad` – Traini
 
 | ID | Prio | Beschreibung | Status |
 | --- | ---: | --- | --- |
-| t62 | 3 | Detailansicht mit Trainingstagen je Übung | Sichtprüfung von Einstieg, Sortierung, leerer Ansicht und Zurücknavigation auf iPhone und iPad ausstehend |
-| t63 | 3 | Letztes Ergebnis auf Startkarten ohne Ziel und neben dem Zielprozent | Sichtprüfung der beiden Gewichtspositionen sowie Bearbeiten/Löschen und Zielwechsel auf iPhone und iPad ausstehend |
 | t45 | 5 | Öffentliche App-Store-Veröffentlichung | Noch zu bearbeiten |
 | t57 | 5 | UI-Tests auf Laufzeit und Zuverlässigkeit prüfen | Zurückgestellt |
 | t24 | 9 | Zweisprachigkeit Deutsch und Englisch | Zurückgestellt |
@@ -63,7 +64,7 @@ t52, t53, t54, t55, t56 und t59 am 30.11.2026 durch Florian abgenommen. t50 abge
 
 ## Nächster Schritt
 
-Der signierte Simulator-Build und 80 Unit-Tests für 0.27.0 / 1.0.0 (20) waren am 07.12.2026 erfolgreich. Versionswerte im Simulator-Bundle und im Release-Archiv geprüft. Push von Commit und Tag, Archivierung, Validierung und Upload abgeschlossen. Sobald Build 20 für den eigenen Test bereitsteht, die Sichtprüfung für t62 und t63 durchführen.
+Release-Commit und Tag v0.27.1 auf GitHub prüfen, anschließend TestFlight-Build 21 archivieren, validieren und hochladen. Die öffentliche App-Store-Veröffentlichung (t45) steht zur separaten Abstimmung an.
 
 ## Maßgebliche Unterlagen
 

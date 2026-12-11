@@ -5,13 +5,13 @@ struct TrainingProgressView: View {
     let exercise: Exercise
     @Environment(\.calendar) private var calendar
     @ScaledMetric(relativeTo: .body) private var chartHeight = 220.0
-    @State private var period: TrainingProgressPeriod? = .sixMonths
+    @State private var period: TrainingProgressPeriod? = .month
     @State private var editingCustomRange = false
     @State private var customStart: Date?
     @State private var hasInitialized = false
     @State private var selectedDate: Date?
     @State private var scrollPosition = Date()
-    @State private var visibleLength: TimeInterval = 180 * 86400
+    @State private var visibleLength: TimeInterval = 31 * 86400
     @State private var zoomStart: TrainingProgressWindow?
     @GestureState private var isMagnifying = false
 
@@ -77,9 +77,9 @@ struct TrainingProgressView: View {
         }
         .padding(.vertical, 4)
         .onAppear {
-            guard !hasInitialized else { return }
+            guard !hasInitialized, let period else { return }
             hasInitialized = true
-            resetWindow(.sixMonths, points: points)
+            resetWindow(period, points: points)
         }
         .sheet(isPresented: $editingCustomRange) {
             TrainingProgressRangeEditor(window: window, calendar: calendar) { value in

@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.27.0 – Vorabversion**
+**Interner Entwicklungsstand: 0.27.1 – Vorabversion**
 
 ## Übungstypen
 
@@ -29,7 +29,7 @@ Jeder Eintrag speichert seinen Typ. Beim Wechsel des Übungstyps bleiben bestehe
 - Nach erfolgreichem CSV-Import schließt sich der Importdialog automatisch; eine einmalige Erfolgsmeldung erscheint in den Einstellungen bzw. der Übungsansicht. Fehler lassen den Import geöffnet.
 - Nach erfolgreichem Datei-Export schließen Dateinamendialog und Exportansicht automatisch bis zu den Einstellungen bzw. der Übungsansicht. Beim Abbrechen des Teilen-Menüs bleibt die Exportbearbeitung offen.
 
-- Gewichtsdiagramm in der Kraftübungsansicht: höchstes Arbeitsgewicht je lokalem Kalendertag, Zeitraum 1/3/6 Monate, 1 Jahr oder Alles (Standard 6 Monate), Zielgewicht als gestrichelte Linie. Horizontal wischen verschiebt den Zeitraum, Zwei-Finger-Zoom verändert den Ausschnitt (mindestens sieben Tage). Die Zeitraumwahl setzt den Ausschnitt zurück. Antippen zeigt alle Trainings des Tages mit Satzvorgabe und Bewertung.
+- Gewichtsdiagramm in der Kraftübungsansicht: höchstes Arbeitsgewicht je lokalem Kalendertag, Zeitraum 1/3/6 Monate, 1 Jahr oder Alles (Standard 1 Monat), Zielgewicht als gestrichelte Linie. Horizontal wischen verschiebt den Zeitraum, Zwei-Finger-Zoom verändert den Ausschnitt (mindestens sieben Tage). Die Zeitraumwahl setzt den Ausschnitt zurück. Antippen zeigt alle Trainings des Tages mit Satzvorgabe und Bewertung.
 
 - Übungen mit optionalem Zielgewicht und geordneten Standardsatzgruppen anlegen, bearbeiten und löschen.
 - Zielkarten auf der Startseite in einer selbst festgelegten Reihenfolge anzeigen.
@@ -57,7 +57,7 @@ Seit 0.16.0 trennt die Startseite „Trainings“ durch horizontale Linien von d
 
 Bei Krafttraining und Satzübungen kannst du in der Trainingserfassung einzelne Sätze direkt in der Zeile abhaken: 1×5 zeigt ein Kästchen, 3×5 drei und 5×5 oder 5×3 fünf. Erneutes Antippen entfernt das Häkchen. Speichern übernimmt den Status, Abbrechen verwirft Änderungen. Neue Trainings starten leer; alte Trainings werden nicht automatisch abgehakt. Bei mehr als fünf Sätzen seitlich durch die Kästchen scrollen. Freitext ohne eindeutige Sätze×Wiederholungen und Andere zeigen keine Checkboxen. Der Abhakstatus ändert keine Gewichte oder Fortschrittsberechnungen.
 
-Die Hilfe unter **?** zeigt die Versionsangaben aus dem App-Bundle. Für den aktuellen Build lautet die Zeile **Version 1.0.0 (20), v0.27.0**.
+Die Hilfe unter **?** zeigt die Versionsangaben aus dem App-Bundle. Für den aktuellen Build lautet die Zeile **Version 1.0.0 (21), v0.27.1**.
 
 Nach „Text kopieren“ bestätigt die App „Text in die Zwischenablage kopiert“.
 
@@ -233,4 +233,4 @@ Seit 0.20.2 heißt die Diagrammüberschrift in der Kraftübungsansicht Trainings
 
 Seit 0.22.1 werden Punktwahl und Zoom direkt an Swift Charts registriert; die zusätzliche interaktive Fläche über dem Diagramm entfällt. Hintergrund ist der gemeldete Ausfall von Wischen/Zoom auf Simulator und iPhone. Erneute Gestenprüfung des korrigierten Stands auf dem Gerät ausstehend.
 
-Seit 0.23.0 zeigt das Zeitraum-Dropdown die gewählte Voreinstellung. Wischen verschiebt nur den Ausschnitt und erhält die gewählte Länge samt Dropdown-Anzeige. Nach einem Zoom mit geänderter Länge oder nach Übernehmen eigener Von–Bis-Daten steht dort Eigener Zeitraum. Diese Option öffnet Von/Bis mit Übernehmen und Abbrechen. Beide Tage einschließlich, auch ein einzelner Tag; ungültige Bereiche sind gesperrt. Den angezeigten Datumsbereich kannst du jederzeit antippen, um ihn neu zu bearbeiten. Standard beim ersten Öffnen bleibt 6 Monate.
+Seit 0.23.0 zeigt das Zeitraum-Dropdown die gewählte Voreinstellung. Wischen verschiebt nur den Ausschnitt und erhält die gewählte Länge samt Dropdown-Anzeige. Nach einem Zoom mit geänderter Länge oder nach Übernehmen eigener Von–Bis-Daten steht dort Eigener Zeitraum. Diese Option öffnet Von/Bis mit Übernehmen und Abbrechen. Beide Tage einschließlich, auch ein einzelner Tag; ungültige Bereiche sind gesperrt. Den angezeigten Datumsbereich kannst du jederzeit antippen, um ihn neu zu bearbeiten. Beim ersten Öffnen ist 1 Monat voreingestellt.
