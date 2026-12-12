@@ -3,7 +3,7 @@
 ## 0.27.2 – Diagrammskala und grüne Ziellinie
 
 - Das Gewichtsdiagramm passt die kg-Skala beim Wechsel des sichtbaren Zeitraums an die kleinsten und größten sichtbaren Arbeitsgewichte an. Das Zielgewicht erscheint als grüne, gestrichelte Linie oder bei einem Ziel außerhalb der Skala mit einem Richtungspfeil neben der Zielangabe (t65).
-- TestFlight-Zuordnung für den vorgesehenen Upload 1.0.0 (22).
+- TestFlight-Zuordnung 1.0.0 (22), am 12.12.2026 erfolgreich hochgeladen.
 
 ## 0.27.1 – Kürzerer Startzeitraum im Gewichtsdiagramm
 

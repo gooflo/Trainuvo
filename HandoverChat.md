@@ -9,11 +9,10 @@ Stand: 12.12.2026. Aktuelles Projekt: native iOS-/iPadOS-Krafttrainings-App, Rep
 ## Versions- und Release-Stand
 
 - **Interne Entwicklungsversion** 0.27.2.
-- **TestFlight** 1.0.0 (21), intern 0.27.1. Am 11.12.2026 erfolgreich hochgeladen, Verarbeitung begonnen. Für den eigenen Test vorgesehen. Geprüfter Tag v0.27.1 auf `826f8335432a8b27b638b17d808bdcedee9a0d9e`.
-- **Nächster TestFlight-Upload** 1.0.0 (22), intern 0.27.2, für den eigenen Test vorgesehen.
+- **TestFlight** 1.0.0 (22), intern 0.27.2. Am 12.12.2026 erfolgreich hochgeladen, Verarbeitung begonnen. Für den eigenen Test vorgesehen. Geprüfter Tag v0.27.2 auf `a95d3ef52be22acc550fab782fa0a2faf02d0b6d`.
 - **Öffentlicher App Store** noch nicht veröffentlicht.
 
-Letzter fachlicher Commit: `826f8335432a8b27b638b17d808bdcedee9a0d9e` – Ein Monat als Startzeitraum im Gewichtsdiagramm. Weitere Testgruppen und die öffentliche Veröffentlichung bleiben separat freizugeben.
+Letzter fachlicher Commit ist `a95d3ef52be22acc550fab782fa0a2faf02d0b6d` mit dynamischer kg-Skala und grüner Ziellinie. Weitere Testgruppen und die öffentliche Veröffentlichung bleiben separat freizugeben.
 
 ## Zuletzt bearbeitet
 
@@ -67,7 +66,7 @@ t52, t53, t54, t55, t56 und t59 am 30.11.2026 durch Florian abgenommen. t50 abge
 
 ## Nächster Schritt
 
-Release-Commit und Tag auf GitHub prüfen, dann archivieren und TestFlight-Build 22 hochladen. Für die Gestenprüfung auf dem iPhone eine Kraftübung öffnen und die Anpassung der kg-Skala beim Wischen und Zoomen prüfen. Die öffentliche App-Store-Veröffentlichung (t45) steht zur separaten Abstimmung an.
+TestFlight-Build 22 ist hochgeladen. Sobald er bereitsteht, bei Bedarf in App Store Connect der vorgesehenen Testgruppe zuordnen. Auf dem iPhone eine Kraftübung öffnen und die Anpassung der kg-Skala beim Wischen und Zoomen prüfen. Die öffentliche App-Store-Veröffentlichung (t45) steht zur separaten Abstimmung an.
 
 ## Maßgebliche Unterlagen
 

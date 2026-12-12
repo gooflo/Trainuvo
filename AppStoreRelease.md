@@ -9,9 +9,9 @@ Der technische Ablauf in Codex steht in [Codex-spezifischer Entwicklungs- und Re
 
 ## Aktuelle TestFlight-Versionszuordnung
 
-- Vorgesehener Upload für den eigenen Test: extern 1.0.0 (22), intern 0.27.2, mit t65. Build 22 folgt auf den bestätigten Upload von Build 21. Kein neues SwiftData-/CloudKit-Schema.
+- Aktueller Upload: extern 1.0.0 (22), intern 0.27.2, mit t65. Xcode meldet am 12.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.27.2 / Commit a95d3ef52be22acc550fab782fa0a2faf02d0b6d vor der Archivierung auf GitHub geprüft. Signiertes Release-Archiv mit geprüften Versionswerten und CloudKit-Entitlements. Automatische Buildnummernverwaltung beim Upload deaktiviert. Vorgesehen für den eigenen Test. SwiftData-/CloudKit-Schema V4 unverändert.
 
-- Aktueller Upload: extern 1.0.0 (21), intern 0.27.1, mit t64. Xcode meldet am 11.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.27.1 / Commit 826f8335432a8b27b638b17d808bdcedee9a0d9e vor der Archivierung auf GitHub geprüft. Signiertes Release-Archiv mit geprüften Versionswerten und CloudKit-Entitlements. Automatische Buildnummernverwaltung beim Upload deaktiviert. Vorgesehen für den eigenen Test. SwiftData-/CloudKit-Schema V4 unverändert.
+- Vorheriger Upload: extern 1.0.0 (21), intern 0.27.1, mit t64. Xcode meldet am 11.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.27.1 / Commit 826f8335432a8b27b638b17d808bdcedee9a0d9e vor der Archivierung auf GitHub geprüft. Signiertes Release-Archiv mit geprüften Versionswerten und CloudKit-Entitlements. Automatische Buildnummernverwaltung beim Upload deaktiviert. Vorgesehen für den eigenen Test. SwiftData-/CloudKit-Schema V4 unverändert.
 
 - Vorheriger Upload: extern 1.0.0 (20), intern 0.27.0, mit t62, t63 und dem Farbverlauf der Zielanzeige. Xcode meldet am 07.12.2026 erfolgreichen Upload und begonnene Verarbeitung in App Store Connect. Tag v0.27.0 / Commit 8192b499cdb97ef230195b06a5f74a8a6d656cad vor der Archivierung auf GitHub geprüft. Signiertes Release-Archiv mit geprüften Versionswerten und CloudKit-Entitlements. Automatische Buildnummernverwaltung beim Upload deaktiviert. Vorgesehen für den eigenen Test. SwiftData-/CloudKit-Schema V4 unverändert.
 
