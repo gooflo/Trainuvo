@@ -70,4 +70,12 @@ struct TrainingProgressDay: Identifiable {
             return left == right ? $0.date < $1.date : left < right
         }
     }
+
+    static func weightDomain(for visibleDays: [TrainingProgressDay], target: Double?) -> ClosedRange<Double> {
+        let weights = visibleDays.map(\.weight)
+        let minimum = weights.min() ?? target ?? 0
+        let maximum = weights.max() ?? minimum
+        let padding = max(1, (maximum - minimum) * 0.1)
+        return max(0, minimum - padding)...min(maximum + padding, .greatestFiniteMagnitude)
+    }
 }

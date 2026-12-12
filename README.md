@@ -2,7 +2,7 @@
 
 Trainuvo dokumentiert Krafttraining, Satzübungen und weitere Aktivitäten. Beim Krafttraining zeigt die App den Fortschritt gegenüber persönlichen Zielgewichten.
 
-**Interner Entwicklungsstand: 0.27.1 – Vorabversion**
+**Interner Entwicklungsstand: 0.27.2 – Vorabversion**
 
 ## Übungstypen
 
@@ -29,7 +29,7 @@ Jeder Eintrag speichert seinen Typ. Beim Wechsel des Übungstyps bleiben bestehe
 - Nach erfolgreichem CSV-Import schließt sich der Importdialog automatisch; eine einmalige Erfolgsmeldung erscheint in den Einstellungen bzw. der Übungsansicht. Fehler lassen den Import geöffnet.
 - Nach erfolgreichem Datei-Export schließen Dateinamendialog und Exportansicht automatisch bis zu den Einstellungen bzw. der Übungsansicht. Beim Abbrechen des Teilen-Menüs bleibt die Exportbearbeitung offen.
 
-- Gewichtsdiagramm in der Kraftübungsansicht: höchstes Arbeitsgewicht je lokalem Kalendertag, Zeitraum 1/3/6 Monate, 1 Jahr oder Alles (Standard 1 Monat), Zielgewicht als gestrichelte Linie. Horizontal wischen verschiebt den Zeitraum, Zwei-Finger-Zoom verändert den Ausschnitt (mindestens sieben Tage). Die Zeitraumwahl setzt den Ausschnitt zurück. Antippen zeigt alle Trainings des Tages mit Satzvorgabe und Bewertung.
+- Das Gewichtsdiagramm in der Kraftübungsansicht zeigt das höchste Arbeitsgewicht je lokalem Kalendertag. Die kg-Skala passt sich den sichtbaren Werten mit etwas Rand an. Das Zielgewicht erscheint als grüne, gestrichelte Linie innerhalb der Skala. Außerhalb zeigt ein Pfeil neben der Zielangabe die Richtung. Der Zeitraum kann auf 1, 3 oder 6 Monate, 1 Jahr, Alles oder einen eigenen Bereich eingestellt werden (Standard 1 Monat). Horizontal wischen verschiebt den Zeitraum, Zwei-Finger-Zoom verändert den Ausschnitt (mindestens sieben Tage). Antippen zeigt alle Trainings des Tages mit Satzvorgabe und Bewertung.
 
 - Übungen mit optionalem Zielgewicht und geordneten Standardsatzgruppen anlegen, bearbeiten und löschen.
 - Zielkarten auf der Startseite in einer selbst festgelegten Reihenfolge anzeigen.
@@ -57,7 +57,7 @@ Seit 0.16.0 trennt die Startseite „Trainings“ durch horizontale Linien von d
 
 Bei Krafttraining und Satzübungen kannst du in der Trainingserfassung einzelne Sätze direkt in der Zeile abhaken: 1×5 zeigt ein Kästchen, 3×5 drei und 5×5 oder 5×3 fünf. Erneutes Antippen entfernt das Häkchen. Speichern übernimmt den Status, Abbrechen verwirft Änderungen. Neue Trainings starten leer; alte Trainings werden nicht automatisch abgehakt. Bei mehr als fünf Sätzen seitlich durch die Kästchen scrollen. Freitext ohne eindeutige Sätze×Wiederholungen und Andere zeigen keine Checkboxen. Der Abhakstatus ändert keine Gewichte oder Fortschrittsberechnungen.
 
-Die Hilfe unter **?** zeigt die Versionsangaben aus dem App-Bundle. Für den aktuellen Build lautet die Zeile **Version 1.0.0 (21), v0.27.1**.
+Die Hilfe unter **?** zeigt die Versionsangaben aus dem App-Bundle. Für den aktuellen Build lautet die Zeile **Version 1.0.0 (22), v0.27.2**.
 
 Nach „Text kopieren“ bestätigt die App „Text in die Zwischenablage kopiert“.
 
@@ -155,6 +155,8 @@ Der nach Tagen gruppierte Verlauf auf der Startseite trägt die Überschrift „
 Vor dem Teilen von Textdatei, Excel und JSON erscheint die Dateinamen-Eingabe analog Cashuvo. Standard ist Trainuvo_Export.txt, Trainuvo_Export.xlsx bzw. Trainuvo_Export.json. Der Name ist frei änderbar; die feste Dateiendung steht rechts daneben und wird automatisch ergänzt. Eine bereits eingegebene passende Endung wird nicht doppelt angehängt. Abbrechen verwirft den Dialog. Leere Namen, Pfadtrenner, Doppelpunkte und Steuerzeichen sind nicht erlaubt. Text kopieren benötigt keinen Dateinamen.
 
 Aktueller TestFlight-Upload **1.0.0 (21)** / intern **0.27.1**, Tag `v0.27.1`, Commit `826f833`, für den eigenen Test vorgesehen. Export-Compliance: App Uses Non-Exempt Encryption = NO. Archivierung und Upload erfolgen auf dem Mac.
+
+Nächster TestFlight-Upload **1.0.0 (22)** / intern **0.27.2**, für den eigenen Test vorgesehen.
 
 
 ## iCloud ab 0.13.0

@@ -26,6 +26,11 @@ Neue und zurückgestellte Einträge stehen unter **Open**. Umgesetzte Einträge 
 
 ## Done
 
+### t65 – Sichtbare Gewichte skalieren und Ziel grün markieren (Prio 3)
+
+- In 0.27.2 für TestFlight 1.0.0 (22) umgesetzt. Beim Ändern des sichtbaren Zeitraums passt sich die kg-Skala an. Das Ziel erscheint innerhalb der Skala als grüne gestrichelte Linie und außerhalb mit einem Richtungspfeil neben der Zielangabe.
+- Signierter Simulator-Build und alle 82 Unit-Tests erfolgreich. Auf dem iPhone 17 Pro Max (iOS 27.2) mit synthetischen Daten geprüft: 60 und 65 kg im sichtbaren Monat, 140 kg außerhalb, grüne Linie bei 63 kg und Pfeil nach oben bei 90 kg. Die Gestenprüfung steht aus. In Xcode auf dem iPhone zu älteren Trainings wischen und hineinzoomen. Die Skala muss den jeweils sichtbaren Werten folgen.
+
 ### t64 – Gewichtsdiagramm mit einem Monat öffnen (Prio 3, abgenommen)
 
 - Implementiert in 0.27.1 für TestFlight 1.0.0 (21). Das Gewichtsdiagramm öffnet mit „1 Monat“ und zeigt den kalendarischen Zeitraum bis einschließlich heute.

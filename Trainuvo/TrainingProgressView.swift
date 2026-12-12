@@ -32,6 +32,8 @@ struct TrainingProgressView: View {
     var body: some View {
         let points = days
         let visible = visibleDays(points)
+        let weightDomain = TrainingProgressDay.weightDomain(for: visible, target: target)
+        let visibleTarget = target.flatMap { weightDomain.contains($0) ? $0 : nil }
         VStack(alignment: .leading, spacing: 16) {
             Picker("Zeitraum", selection: Binding<TrainingProgressPeriod?>(
                 get: { period },
@@ -62,10 +64,25 @@ struct TrainingProgressView: View {
                 Text("Keine Krafttrainings im gewählten Zeitraum.")
                     .foregroundStyle(.secondary)
             } else {
-                weightChart(points)
+                weightChart(points, visible: visible, weightDomain: weightDomain, visibleTarget: visibleTarget)
                 if let target {
-                    LabeledContent("Zielgewicht (gestrichelte Linie)", value: TrainingFormat.weight(target))
-                        .font(.caption)
+                    LabeledContent {
+                        Text(TrainingFormat.weight(target))
+                    } label: {
+                        if visibleTarget != nil {
+                            Text("Zielgewicht (gestrichelte Linie)")
+                        } else {
+                            let above = target > weightDomain.upperBound
+                            Label {
+                                Text("Zielgewicht")
+                            } icon: {
+                                Image(systemName: above ? "arrow.up" : "arrow.down")
+                                    .foregroundStyle(.green)
+                            }
+                            .accessibilityLabel(above ? Text("Zielgewicht oberhalb der Skala") : Text("Zielgewicht unterhalb der Skala"))
+                        }
+                    }
+                    .font(.caption)
                 }
                 if let day = selectedDay(in: visible) {
                     dailyDetails(day)
@@ -127,11 +144,19 @@ struct TrainingProgressView: View {
         applyWindow(.preset(value, firstDay: points.first?.date, now: Date(), calendar: calendar))
     }
 
-    private func weightChart(_ points: [TrainingProgressDay]) -> some View {
-        let visible = visibleDays(points)
+    private func weightChart(
+        _ points: [TrainingProgressDay],
+        visible: [TrainingProgressDay],
+        weightDomain: ClosedRange<Double>,
+        visibleTarget: Double?
+    ) -> some View {
         let selected = selectedDay(in: visible)
-        let maximum = max(points.map(\.weight).max() ?? 0, target ?? 0)
         return Chart {
+            if let visibleTarget {
+                RuleMark(y: .value("Zielgewicht", visibleTarget))
+                    .foregroundStyle(Color.green)
+                    .lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 4]))
+            }
             ForEach(points) { day in
                 LineMark(x: .value("Datum", day.date), y: .value("Arbeitsgewicht", day.weight))
                     .foregroundStyle(Color.blue)
@@ -139,11 +164,6 @@ struct TrainingProgressView: View {
                 PointMark(x: .value("Datum", day.date), y: .value("Arbeitsgewicht", day.weight))
                     .foregroundStyle(Color.blue)
                     .symbolSize(day.id == selected?.id ? 65 : 18)
-            }
-            if let target {
-                RuleMark(y: .value("Zielgewicht", target))
-                    .foregroundStyle(Color.secondary)
-                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [5, 4]))
             }
             if let selected {
                 RuleMark(x: .value("Ausgewählter Tag", selected.date))
@@ -155,7 +175,7 @@ struct TrainingProgressView: View {
         .chartScrollableAxes(.horizontal)
         .chartXVisibleDomain(length: visibleLength)
         .chartScrollPosition(x: $scrollPosition)
-        .chartYScale(domain: 0...max(1, maximum * 1.1))
+        .chartYScale(domain: weightDomain)
         .chartXAxis {
             AxisMarks(values: .automatic(desiredCount: 3)) { _ in
                 AxisGridLine()

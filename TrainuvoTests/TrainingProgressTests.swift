@@ -110,4 +110,21 @@ struct TrainingProgressTests {
         #expect(days.first?.entries.count == 2)
         #expect(days.first?.weight == 45)
     }
+
+    @Test func weightDomainFollowsVisibleWeightsWithoutExpandingToTarget() {
+        let days = [40.0, 60, 80].enumerated().map { index, weight in
+            TrainingProgressDay(date: date(2026, 11, 16 + index), entries: [], weight: weight)
+        }
+        #expect(TrainingProgressDay.weightDomain(for: Array(days.suffix(2)), target: 200) == 58...82)
+        #expect(TrainingProgressDay.weightDomain(for: Array(days.prefix(2)), target: 50) == 38...62)
+    }
+
+    @Test func weightDomainLeavesSpaceForFlatAndEmptyRanges() {
+        let day = TrainingProgressDay(date: date(2026, 11, 16), entries: [], weight: 60)
+        let zero = TrainingProgressDay(date: date(2026, 11, 17), entries: [], weight: 0)
+        #expect(TrainingProgressDay.weightDomain(for: [day], target: nil) == 59...61)
+        #expect(TrainingProgressDay.weightDomain(for: [zero], target: nil) == 0...1)
+        #expect(TrainingProgressDay.weightDomain(for: [], target: 100) == 99...101)
+        #expect(TrainingProgressDay.weightDomain(for: [], target: nil) == 0...1)
+    }
 }

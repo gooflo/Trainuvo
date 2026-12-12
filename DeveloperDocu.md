@@ -1,6 +1,10 @@
 # Trainuvo – Entwicklerdokumentation
 
-Interne Version **0.27.1**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+Interne Version **0.27.2**. Dauerhafte Regeln stehen in [AGENTS.md](AGENTS.md) und [AGENTS_general.md](AGENTS_general.md).
+
+## Gewichtsskala und Ziellinie im Trainingsverlauf (t65)
+
+`TrainingProgressView` verwendet für die y-Achse die kleinsten und größten Tagesmaxima im aktuell sichtbaren Datumsfenster. `TrainingProgressDay.weightDomain` ergänzt auf beiden Seiten 10 % der Spannweite, mindestens 1 kg, mit Untergrenze bei 0 kg. Ein Fenster ohne Trainings verwendet das Zielgewicht als Mittelpunkt oder 0–1 kg bei fehlendem Ziel. Liegt das Ziel im Achsenbereich, zeichnet Swift Charts eine grüne gestrichelte `RuleMark` auf Zielhöhe. Außerhalb der Skala zeigt die Zielangabe einen grünen Richtungspfeil mit passender VoiceOver-Beschriftung. Die y-Achse passt sich auch beim horizontalen Wischen und Zoomen an.
 
 ## Einrichtung und Build
 
@@ -27,7 +31,7 @@ Für **⌘ R**, **⌘ U** und entsprechende `xcodebuild`-Aufrufe die Xcode-Signi
 | TrainingEditors.swift | Eingabeentwürfe, Validierung und explizites Speichern |
 | Item.swift / TrainingDayNote.swift | Verweise auf die in TrainingModels.swift versionierten Modelle |
 
-Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.27.1) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Anzeige: Version 1.0.0 (21), v0.27.1. Fehlende Metadaten erscheinen als „–“. TestFlight-Zuordnung und bestätigte Uploads stehen in [AppStoreRelease.md](AppStoreRelease.md).
+Die interne Version ist in der Build-Einstellung TRAINUVO_INTERNAL_VERSION (aktuell 0.27.2) hinterlegt. Trainuvo-Info.plist enthält ausdrücklich TrainuvoInternalVersion mit $(TRAINUVO_INTERNAL_VERSION); Xcode expandiert den Wert beim Build. Die Hilfe liest TrainuvoInternalVersion, CFBundleShortVersionString und CFBundleVersion aus Bundle.main. Anzeige: Version 1.0.0 (22), v0.27.2. Fehlende Metadaten erscheinen als „–“. TestFlight-Zuordnung und bestätigte Uploads stehen in [AppStoreRelease.md](AppStoreRelease.md).
 
 ### Satzgruppen in der Tagesübersicht t61
 
